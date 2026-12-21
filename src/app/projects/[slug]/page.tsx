@@ -1,0 +1,328 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Accordion } from "@/components/Accordion";
+import { SaveButton } from "@/components/Collection";
+import { CropImage } from "@/components/CropImage";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { projectFacts } from "@/components/ProjectBody";
+import { Reveal } from "@/components/Reveal";
+import { designNotes } from "@/data/design-notes";
+import { crops, materials, projects } from "@/data/studio-content";
+
+export function generateStaticParams() {
+  return projects.map(p => ({ slug: p.id }));
+}
+
+function findProject(slug: string) {
+  return projects.find(p => p.id === slug);
+}
+
+export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
+  const project = findProject((await params).slug);
+  if (!project) return { title: "Project not found" };
+  const description = project.concept.split(". ")[0] + ".";
+  const image = crops[project.preview].src;
+  return {
+    title: project.name,
+    description,
+    alternates: { canonical: `/projects/${project.id}` },
+    openGraph: {
+      title: `${project.name} · Atrium`,
+      description,
+      url: `/projects/${project.id}`,
+      images: [{ url: image, alt: crops[project.preview].caption }],
+    },
+  };
+}
+
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+  return (
+    <Suspense fallback={<div className="min-h-svh bg-obsidian" aria-hidden />}>
+      <ProjectContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "params">) {
+  const { slug } = await params;
+  const index = projects.findIndex(p => p.id === slug);
+  if (index === -1) notFound();
+  const project = projects[index];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  const notes = designNotes[project.preview];
+
+  return (
+    <div id="top">
+      <Navbar page="projects" />
+      <main id="main" className="pt-[76px]">
+        <article className="mx-auto max-w-[1320px] px-6 pb-16 pt-8 md:px-10 md:pb-24 md:pt-14">
+          {/* 01 · Hero & Cover */}
+          <nav aria-label="Breadcrumb" className="mono-label text-ink-2">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li><Link href="/projects" className="hover:text-oak">Projects</Link></li>
+              <li aria-hidden>/</li>
+              <li aria-current="page" className="text-ink">{project.name}</li>
+            </ol>
+          </nav>
+
+          <Reveal>
+            <header className="mt-6 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="mono-label text-oak">{project.year} · {project.type} · {project.location}</p>
+                <h1 className="font-display-tight mt-4 text-[clamp(2.6rem,7vw,5.75rem)] font-medium">{project.name}</h1>
+              </div>
+              <SaveButton project={project} className="mb-2 border border-hairline" />
+            </header>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <CropImage
+              crop={project.preview}
+              sizes="(min-width: 1320px) 1240px, 100vw"
+              className="mt-8 aspect-[16/10] rounded-[clamp(18px,2vw,28px)] md:mt-10 md:aspect-[21/10]"
+              priority
+            />
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="mono-label text-ink-3">{crops[project.preview].caption}</p>
+              {project.gallery.length === 1 && <p className="mono-label text-ink-3">AI concept visualisation</p>}
+            </div>
+          </Reveal>
+
+          {/* 02 · Project Overview & Metadata */}
+          <section aria-labelledby="overview-h" className="mt-10 md:mt-14">
+            <h2 id="overview-h" className="sr-only">Project overview</h2>
+            <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+              {projectFacts(project).map(([k, v]) => (
+                <div key={k} className="rounded-2xl bg-light p-4 ring-1 ring-hairline">
+                  <dt className="mono-label text-ink-3">{k}</dt>
+                  <dd className="mono-label mt-1.5 text-ink">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          {/* 03 · At a Glance (Key Numbers) */}
+          <Reveal className="mt-12 md:mt-16">
+            <section aria-labelledby="glance-h" className="rounded-3xl bg-deep p-7 text-light md:p-10">
+              <p id="glance-h" className="mono-label text-mustard">At a glance</p>
+              <dl className="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
+                {project.metrics.map(m => (
+                  <div key={m.label} className="border-t border-white/20 pt-4">
+                    <dd className="font-display-tight text-[clamp(2rem,3.6vw,3.25rem)] font-medium text-light">{m.value}</dd>
+                    <dt className="mt-2 text-xs text-light/75 md:text-sm">{m.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </Reveal>
+
+          {/* 04 · Problem, Insight & Concept */}
+          <section aria-labelledby="concept-h" className="mt-14 md:mt-20">
+            <p className="mono-label text-oak">01 · Context &amp; direction</p>
+            <h2 id="concept-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+              Problem, insight &amp; concept
+            </h2>
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+              {[
+                { label: "The challenge", body: project.challenge },
+                { label: "Spatial insight", body: project.insight },
+                { label: "Architectural concept", body: project.concept },
+              ].map((block, i) => (
+                <Reveal key={block.label} delay={i * 0.06} className="rounded-2xl bg-light p-6 ring-1 ring-hairline md:p-7">
+                  <p className="mono-label text-oak">{block.label}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-2 md:text-base">{block.body}</p>
+                </Reveal>
+              ))}
+            </div>
+
+            {notes && notes.length > 0 && (
+              <div className="mt-8 rounded-2xl bg-light px-6 py-2 ring-1 ring-hairline md:px-8">
+                <p className="mono-label pt-4 text-ink-3">On-site design notes</p>
+                {notes.map(note => (
+                  <Accordion key={note.title} label={note.title} className="border-b border-hairline last:border-b-0">
+                    <p className="pb-4 text-sm leading-relaxed text-ink-2">{note.detail}</p>
+                  </Accordion>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* 05 · Visual Direction, Moodboard & Material / Color System */}
+          <section aria-labelledby="system-h" className="mt-16 grid gap-10 border-t border-hairline pt-14 lg:grid-cols-2 lg:gap-16 md:mt-24 md:pt-20">
+            <Reveal>
+              <p className="mono-label text-oak">02 · Visual direction &amp; moodboard</p>
+              <h2 id="system-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
+                Atmosphere &amp; material palette
+              </h2>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {project.mood.map(tag => (
+                  <li key={tag} className="rounded-full border border-hairline bg-light px-4 py-2 text-xs text-ink md:text-sm">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mono-label mt-8 text-ink-3">Tactile material samples</p>
+              <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
+                {project.materials.map(([id, backgroundPosition, backgroundSize]) => {
+                  const m = materials.find(x => x.id === id);
+                  if (!m) return null;
+                  return (
+                    <li key={id} className="overflow-hidden rounded-2xl bg-light ring-1 ring-hairline">
+                      <Link href={`/materials#${id}`} className="group block hover:text-oak">
+                        <span
+                          className="block aspect-[2/1] border-b border-hairline transition-transform duration-700 group-hover:scale-105"
+                          aria-hidden
+                          style={{ backgroundImage: `url("${crops[project.preview].src}")`, backgroundPosition, backgroundSize }}
+                        />
+                        <span className="block p-3 text-sm">{m.name}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <p className="mono-label text-oak">03 · Color &amp; surface system</p>
+              <h3 className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
+                Tonal hierarchy
+              </h3>
+              <ul className="mt-6 grid gap-3">
+                {project.colorSystem.map(c => (
+                  <li key={c.name} className="flex items-center gap-4 rounded-2xl bg-light p-4 ring-1 ring-hairline">
+                    <span
+                      aria-hidden
+                      className="h-12 w-12 shrink-0 rounded-xl ring-1 ring-black/10"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-medium text-ink">{c.name}</span>
+                        <span className="mono-label text-ink-3">{c.hex}</span>
+                      </div>
+                      <p className="mt-0.5 text-sm text-ink-2">{c.role}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </section>
+
+          {/* 06 · Spatial Flow & Key Features */}
+          <section aria-labelledby="features-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
+            <p className="mono-label text-oak">04 · Spatial flow spotlight</p>
+            <h2 id="features-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+              Key architectural moves
+            </h2>
+            <ol className="mt-8 grid gap-5 md:grid-cols-3">
+              {project.highlights.map((h, i) => (
+                <Reveal as="li" key={h.title} delay={i * 0.06} className="rounded-2xl bg-plaster/75 p-6 ring-1 ring-hairline md:p-7">
+                  <span className="mono-label text-oak">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-4 text-xl font-medium tracking-tight text-ink">{h.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-2">{h.detail}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </section>
+
+          {/* 07 · Photography / Space Showcase */}
+          {project.gallery.length > 1 && (
+            <section aria-labelledby="gallery-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
+              <p className="mono-label text-oak">05 · Completed space showcase</p>
+              <h2 id="gallery-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+                Detail photography
+              </h2>
+              <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+                {project.gallery.map((id, i) => (
+                  <Reveal as="li" key={`${id}-${i}`} delay={Math.min(i * 0.05, 0.25)} className={i === 0 ? "col-span-2 md:col-span-3" : ""}>
+                    <CropImage
+                      crop={id}
+                      sizes={i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw"}
+                      className={i === 0 ? "aspect-[16/9] rounded-2xl" : "aspect-[4/3] rounded-2xl"}
+                    />
+                    <p className="mono-label mt-2 text-ink-3">
+                      {String(i + 1).padStart(2, "0")} · {crops[id].caption}
+                    </p>
+                  </Reveal>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* 08 · Technical & Acoustic Performance + 09 · Outcome & Impact */}
+          <section aria-labelledby="tech-h" className="mt-16 grid gap-8 border-t border-hairline pt-14 lg:grid-cols-[1.2fr_1fr] md:mt-24 md:pt-20">
+            <Reveal>
+              <p className="mono-label text-oak">Engineering &amp; performance</p>
+              <h2 id="tech-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
+                Lighting, acoustics &amp; build detail
+              </h2>
+              <p className="mt-4 flex flex-wrap items-baseline gap-4">
+                <span className="font-display-tight text-3xl text-oak">{project.lighting.temperature}</span>
+                <span className="max-w-[44ch] text-sm text-ink-2">{project.lighting.note}</span>
+              </p>
+              <dl className="mt-6 divide-y divide-hairline border-y border-hairline">
+                {project.technical.map(t => (
+                  <div key={t.label} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                    <dt className="mono-label text-ink-3">{t.label}</dt>
+                    <dd className="text-sm leading-relaxed text-ink-2">{t.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+
+            <Reveal delay={0.08} className="flex flex-col justify-between rounded-3xl bg-light p-7 ring-1 ring-hairline md:p-9">
+              <div>
+                <p className="mono-label text-oak">Outcome &amp; impact</p>
+                <p className="mt-5 font-accent text-[clamp(1.7rem,2.6vw,2.35rem)] leading-snug text-ink">
+                  “{project.outcome}”
+                </p>
+              </div>
+              <div className="mt-8 border-t border-hairline pt-5">
+                <p className="mono-label text-ink-3">Delivered in {project.duration} · {project.location}</p>
+              </div>
+            </Reveal>
+          </section>
+
+          {/* 10 · CTA */}
+          <Reveal className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-plaster p-8 md:mt-20 md:p-12">
+            <div>
+              <p className="mono-label text-oak">Planning something similar?</p>
+              <p className="font-display-tight mt-3 text-3xl font-medium md:text-4xl">Let’s talk about your space.</p>
+            </div>
+            <Link href="/contact" className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak">
+              Start a project
+            </Link>
+          </Reveal>
+        </article>
+
+        {/* 11 · Previous / Next Project */}
+        <nav aria-label="More projects" className="border-t border-hairline">
+          <div className="mx-auto grid max-w-[1320px] sm:grid-cols-2">
+            {[{ p: prev, label: "Previous project", Icon: ArrowLeft }, { p: next, label: "Next project", Icon: ArrowRight }].map(({ p, label, Icon }, i) => (
+              <Link
+                key={label}
+                href={`/projects/${p.id}`}
+                className={`group flex items-center gap-5 px-6 py-8 transition-colors hover:bg-plaster md:px-10 ${i ? "border-t border-hairline sm:flex-row-reverse sm:border-l sm:border-t-0 sm:text-right" : ""}`}
+              >
+                <CropImage crop={p.preview} sizes="96px" className="h-20 w-24 shrink-0 rounded-xl" />
+                <span className="flex-1">
+                  <span className={`mono-label flex items-center gap-2 text-ink-2 ${i ? "sm:justify-end" : ""}`}>
+                    {i === 0 && <Icon size={14} aria-hidden />}{label}{i === 1 && <Icon size={14} aria-hidden />}
+                  </span>
+                  <span className="font-display-tight mt-2 block text-2xl font-medium group-hover:text-oak">{p.name}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </main>
+      <Footer />
+    </div>
+  );
+}
