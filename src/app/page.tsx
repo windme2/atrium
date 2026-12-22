@@ -1,3 +1,51 @@
+import { Commission } from "@/components/Commission";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Disciplines } from "@/components/Disciplines";
+import { Hero } from "@/components/Hero";
+import { Navbar } from "@/components/Navbar";
+import { Process } from "@/components/Process";
+import { Reveal } from "@/components/Reveal";
+import { SelectedSpaces } from "@/components/SelectedSpaces";
+import { Sample } from "@/components/Sample";
+import { SectionHeader } from "@/components/SectionHeader";
+import { StudioPreview } from "@/components/StudioPreview";
+import { materials, sections } from "@/data/studio-content";
+
 export default function Home() {
-  return <main id="main" />;
+  return (
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <SelectedSpaces preview />
+        <Disciplines />
+        <Process />
+        <section id="materials" className="bg-light py-12 md:py-20">
+          <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionHeader {...sections.materials} />
+              <Link href="/materials" className="more-link">View materials <ArrowRight size={16} /></Link>
+            </div>
+            <div className="mt-7 grid grid-cols-2 gap-4 md:mt-12 md:grid-cols-4 md:gap-6">
+              {materials.map((m, i) => (
+                <Reveal key={m.id} delay={i * 0.06}>
+                  <Link href={`/materials#${m.id}`} className="group block">
+                    <span className="block overflow-hidden rounded-2xl">
+                      <Sample material={m} className="block aspect-[1.65] w-full transition-transform duration-700 group-hover:scale-105" />
+                    </span>
+                    <span className="mt-3 block text-sm tracking-tight transition-colors group-hover:text-oak md:text-lg">{m.name}</span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+        <StudioPreview />
+        <Commission />
+      </main>
+      <Footer />
+    </>
+  );
 }
