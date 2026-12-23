@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atrium
 
-## Getting Started
+### An interior design studio site you can browse end to end, from the first scroll to the project brief in your hands.
 
-First, run the development server:
+Atrium is a demo website for a fictional architectural interior design studio in Bangkok and Tokyo. It is built to feel like a real studio launch: six case-study projects, a material palette, a services explorer, a four-stage process, legal pages and a contact form that turns your enquiry into a downloadable brief. Nothing leaves the browser. Saved projects live in `localStorage`, and the form sends nothing unless you point it at your own endpoint.
+
+![Hero](docs/hero.jpg)
+
+| Projects | Project page | Services |
+| --- | --- | --- |
+| ![Project index with type filters](docs/projects.jpg) | ![Sathorn Boardroom case study](docs/project.jpg) | ![Services explorer](docs/services.jpg) |
+
+## Features
+
+**Browse the work**
+
+- The home page opens on a slideshow of four projects that advances on its own and can be paged by hand.
+- The home page runs in order: hero, selected projects, services, process, materials, a short studio introduction and the contact form.
+- **Selected projects** previews three pairs of work; `/projects` lists all six and filters by type (workspace, residential, hospitality, exhibition).
+- Each project has its own statically generated page with key facts, the design concept, annotated design notes, the materials used, a gallery and links to the previous and next project.
+- Save any project to your **collection** from a card or its page. The collection persists in the browser and is attached to your enquiry as inspiration.
+
+**Materials, services and process**
+
+- The material palette covers board-formed concrete, white oak, blackened steel and wool, each with origin, finish and care notes at `/materials`.
+- The services explorer switches between spatial architecture, lighting and acoustics, and bespoke furniture, and lists three engagement models.
+- The process section walks through four stages, from brief to handover, with deliverables and a typical timeline for each.
+
+**Enquire and trust**
+
+- The contact form builds a plain-text brief in the browser that you can read and download. Set an endpoint and the same form submits for real.
+- `/studio` covers the story, principles, craft, recognition and both offices. `/privacy` and `/terms` are PDPA-style pages with a table of contents.
+
+**Polish**
+
+- A floating glass navbar that tracks the section you are in, a scroll-progress bar and slow, non-bouncy transitions. `prefers-reduced-motion` switches animation off.
+- Skip link, visible focus rings, keyboard-operable menus and dialogs, and semantic landmarks throughout.
+
+![Services](docs/services.jpg)
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack, Cache Components, Partial Prefetching) and React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animation | Motion (`framer-motion`) |
+| Icons | `lucide-react` |
+| Typography | Inter Variable, self-hosted through Fontsource, so no font requests leave the site |
+
+The studio, its people, its address, the legal entity and every project are fictional. Photographs are placeholders.
+
+## Getting started
+
+This project requires Node.js 22.12 or later and pnpm. To install the pinned pnpm version, run `npm install --global pnpm@10.28.0`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Build for production |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Lint with ESLint |
+| `pnpm typecheck` | Type-check with TypeScript |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+There is no test suite yet. `pnpm lint`, `pnpm typecheck` and `pnpm build` are the checks to run before shipping a change.
 
-## Learn More
+### Configuration
 
-To learn more about Next.js, take a look at the following resources:
+All variables are optional and read at build time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical address for metadata, Open Graph and structured data. Defaults to `https://atrium.example`. |
+| `NEXT_PUBLIC_STUDIO_EMAIL` | Studio contact address shown in the footer, contact page and legal pages. |
+| `NEXT_PUBLIC_INQUIRY_ENDPOINT` | Where the contact form POSTs its JSON. Must be an `https://` URL or a same-origin path such as `/api/enquiry`. Anything else is ignored. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
+**Demo, not indexed.** Every page sends `noindex, nofollow` through metadata and an `X-Robots-Tag` header, and `robots.txt` disallows all crawlers. Remove these from `src/app/layout.tsx`, `next.config.ts` and `src/app/robots.ts` before launch. Have the privacy policy and terms reviewed by a lawyer before using them on a real site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Security headers.** `next.config.ts` sends a Content-Security-Policy (`default-src 'self'`, no framing, no plugins, form posts only to the same origin), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS, and turns off the `X-Powered-By` header. The CSP allows inline scripts because Next.js injects its bootstrap inline; tighten it with nonces if you add a backend. When `NEXT_PUBLIC_INQUIRY_ENDPOINT` is set, its origin is added to `connect-src` automatically. JSON-LD is serialised with `<` escaped, and external links carry `rel="noopener noreferrer"`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**The form.** Without an endpoint, submitting the form shows the brief as text and offers it as a `.txt` download built from a `data:` URL, so nothing is stored or sent. Fields are length-limited, but that is a convenience, not validation: a real endpoint must validate and rate-limit on the server.
+
+**Content lives in two files.** `src/data/studio-content.ts` holds the brand, navigation, materials, projects, services, process, studio and legal copy. `src/data/design-notes.ts` holds the annotated hotspots shown on project pages. To add a project, add an entry to `projects` and, if it needs a new photograph, to `crops`; the index, filters, home preview, slideshow and static project page pick it up.
+
+**The collection.** Saved projects are stored as an array of project ids under `atrium.saved` in `localStorage` and re-resolved against the built-in project list on load, so a tampered or stale value can never inject content. It is kept in a small context provider (`src/components/Providers.tsx`); the server render always starts empty so the pre-rendered HTML and first client render match.
+
+**Rendering.** Most routes are pre-rendered. Project pages are generated from `generateStaticParams`, and unknown slugs fall through to `notFound()`.
+
+## Where things are
+
+- `src/app/` holds the route folders, shared layout, global styles, `robots.txt`, icon and the error and not-found pages.
+- `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
+- `src/data/` holds all copy and project data.
+- `src/lib/motion.ts` holds the shared easing curve and class helper.
+- `public/images/` holds the project photography and the 1200×630 Open Graph image; `docs/` holds the README screenshots.
+
+## License
+
+© 2026 Atrium by windyoncloud. All rights reserved.
