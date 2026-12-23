@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { brand, projects, studio } from "@/data/studio-content";
 
-const description = "Meet Atrium, an interior design studio in Bangkok and Tokyo: our story, principles, craft workshops and studios.";
+const description = "Meet Atrium, an interior design studio in Bangkok, Thailand: our story, principles, craft workshops and studios.";
 
 export const metadata = {
   title: "Studio",
@@ -105,19 +105,19 @@ export default function StudioPage() {
         <section aria-labelledby="offices-h" className="bg-deep py-16 text-light md:py-24">
           <div className="mx-auto grid max-w-[1320px] gap-12 px-6 md:px-10 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <p className="mono-label text-mustard">Studios</p>
-              <h2 id="offices-h" className="font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">Bangkok &amp; Tokyo</h2>
-              <p className="mt-6 max-w-[40ch] text-light/80">We work across Southeast Asia and Japan, and take on selected projects elsewhere.</p>
+              <p className="mono-label text-mustard">Studio</p>
+              <h2 id="offices-h" className="font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">Bangkok, Thailand</h2>
+              <p className="mt-6 max-w-[40ch] text-light/80">We work across Southeast Asia and take on selected projects elsewhere.</p>
               <h3 className="mono-label mt-10 text-mustard">Sectors</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {studio.sectors.map(s => <li key={s} className="rounded-full border border-white/25 px-4 py-2 text-sm">{s}</li>)}
               </ul>
             </div>
-            <ul className="grid gap-6 sm:grid-cols-2">
-              {studio.offices.map((o, i) => (
+            <ul className="grid gap-6">
+              {studio.offices.map(o => (
                 <li key={o.city} className="group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl border border-white/20 p-7 md:min-h-[360px]">
                   <Image
-                    src={i === 0 ? "/images/hero-boardroom.webp" : "/images/ledge.webp"}
+                    src="/images/hero-boardroom.webp"
                     alt=""
                     fill
                     quality={90}
@@ -126,7 +126,7 @@ export default function StudioPage() {
                   />
                   <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep via-deep/70 to-deep/25" />
                   <p className="mono-label relative z-10 text-mustard">
-                    {String(i + 1).padStart(2, "0")} · {i === 0 ? "Head studio" : "Japan studio"}
+                    Head studio
                   </p>
                   <div className="relative z-10 mt-auto pt-16">
                     <h3 className="font-display-tight text-3xl font-medium text-light md:text-4xl">{o.city}</h3>

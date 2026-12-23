@@ -18,7 +18,7 @@ function safeEndpoint(value: string | undefined): string | null {
 export const brand = {
   name: "ATRIUM",
   displayName: "Atrium",
-  offices: "BKK / TYO",
+  offices: "BKK",
   tagline: "Quiet spaces, lasting form",
   description:
     "Atrium is an architectural interior design studio crafting minimalist workspaces, hospitality venues and private residences from raw concrete, natural timber and calibrated light.",
@@ -248,25 +248,25 @@ export const projects: readonly Project[] = [
     gallery: ["room", "pendant", "table", "chair", "window", "floor"],
   },
   {
-    id: "setagaya-ledge-house",
+    id: "ledge-house",
     year: 2025,
     name: "Ledge House",
     type: "RESIDENTIAL",
     area: 310,
-    location: "Setagaya, Tokyo",
+    location: "Ekkamai, Bangkok",
     concept:
       "A three-storey family residence organised around a double-height plaster wall. Oak ledges replace furniture where possible, and light is held low and warm after sunset.",
     challenge:
       "A narrow urban plot surrounded by neighbouring eaves left the ground level dim and fragmented into small, disconnected rooms.",
     insight:
-      "Replacing freestanding storage with continuous architectural oak ledges and opening the rear elevation to a pocket maple garden pulls light and calm across the entire floorplate.",
+      "Replacing freestanding storage with continuous architectural oak ledges and opening the rear elevation to a pocket garden pulls light and calm across the entire floorplate.",
     metrics: [
       { value: "310 m²", label: "Three-storey residence" },
       { value: "0", label: "Ceiling downlights in living" },
       { value: "2700K", label: "Low-level evening light" },
       { value: "52 wks", label: "Full turnkey delivery" },
     ],
-    mood: ["Hand-trowelled lime plaster", "Pocket maple garden", "Low horizon seating", "Filtered morning sun"],
+    mood: ["Hand-trowelled lime plaster", "Pocket garden", "Low horizon seating", "Filtered morning sun"],
     colorSystem: [
       { name: "Warm Lime Plaster", hex: "#D8CEBE", role: "Double-height light reflector" },
       { name: "Gifu White Oak", hex: "#AF8F6E", role: "Cantilevered ledges & joinery" },
@@ -288,7 +288,7 @@ export const projects: readonly Project[] = [
       },
     ],
     technical: [
-      { label: "Thermal & glazing", value: "Triple-glazed thermally broken steel-look frames for Tokyo winter insulation." },
+      { label: "Thermal & glazing", value: "Low-E double-glazed, thermally broken steel-look frames to cut Bangkok heat gain." },
       { label: "Lighting strategy", value: "100% indirect cove, floor and table lighting at 2700K for calm evening transition." },
       { label: "Joinery tolerance", value: "1.5 mm shadow-gap reveals milled in Gifu and assembled on site." },
     ],
@@ -417,12 +417,12 @@ export const projects: readonly Project[] = [
     gallery: ["pavilion"],
   },
   {
-    id: "meguro-founders-floor",
+    id: "founders-floor",
     year: 2023,
     name: "Founders' Floor",
     type: "WORKSPACE",
     area: 860,
-    location: "Meguro, Tokyo",
+    location: "Phrom Phong, Bangkok",
     concept:
       "A full-floor headquarters for a fintech founder group: eight steel-framed meeting rooms around an open oak commons, with acoustic ceilings hidden in plaster.",
     challenge:
@@ -458,7 +458,7 @@ export const projects: readonly Project[] = [
     ],
     technical: [
       { label: "Acoustic ceiling", value: "Seamless spray-applied acoustic plaster (NRC 0.75) across the entire 860 m² commons." },
-      { label: "Circadian automation", value: "Astronomical clock DALI system shifting colour temperature smoothly with Tokyo sunset." },
+      { label: "Circadian automation", value: "Astronomical clock DALI system shifting colour temperature smoothly with Bangkok sunset." },
       { label: "Cable management", value: "Concealed steel floor boxes aligned beneath every desk leg for zero trailing wires." },
     ],
     outcome:
@@ -662,10 +662,10 @@ export const studio = {
   eyebrow: "Studio",
   heading: "A small studio for quiet, lasting rooms.",
   intro:
-    "Atrium was founded in Bangkok in 2014 by an architect and a furniture maker who wanted interiors to age as well as the buildings around them. Today a team of designers works between Bangkok and Tokyo, taking on a limited number of projects each year so that every room is drawn, detailed and supervised by the people who designed it.",
+    "Atrium was founded in Bangkok in 2014 by an architect and a furniture maker who wanted interiors to age as well as the buildings around them. Today a team of designers works from our Bangkok studio, taking on a limited number of projects each year so that every room is drawn, detailed and supervised by the people who designed it.",
   stats: [
     { value: "2014", label: "Founded in Bangkok" },
-    { value: "2", label: "Studios in Bangkok & Tokyo" },
+    { value: "400+", label: "Material samples in our archive" },
     { value: "60+", label: "Completed interiors" },
     { value: "14", label: "Designers & makers" },
   ],
@@ -712,7 +712,6 @@ export const studio = {
   ],
   offices: [
     { city: "Bangkok", address: brand.address, note: "Head studio, material library and model workshop." },
-    { city: "Tokyo", address: ["2-14-7 Kamimeguro, Meguro-ku", "Tokyo 153-0051, Japan"], note: "Residential and workplace projects across Japan." },
   ],
   sectors: ["Corporate workplaces", "Private residences", "Restaurants & bars", "Hotels & members' clubs", "Galleries & exhibitions", "Retail flagships"],
 } as const;

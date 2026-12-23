@@ -59,7 +59,7 @@ const jsonLd = {
       url: brand.siteUrl,
       image: `${brand.siteUrl}${heroImage.src}`,
       serviceType: "Interior Design",
-      areaServed: ["Bangkok", "Tokyo", "Singapore"],
+      areaServed: ["Bangkok", "Singapore"],
       parentOrganization: { "@id": `${brand.siteUrl}/#org` },
       address: {
         "@type": "PostalAddress",

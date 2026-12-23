@@ -138,6 +138,7 @@ section[id] {
 
 
 :root { --edge: clamp(24px, 5.4vw, 140px); }
+html { scrollbar-gutter: stable; }
 button, select { cursor:pointer; }
 .section-title, #commission-h, #contact-h, #spaces .group .font-display-tight, #monograph-title {
   font-family:var(--font-display);
@@ -169,6 +170,7 @@ button, select { cursor:pointer; }
   transition:height .45s;
 }
 .transparent .nav-row { height:104px; border-bottom:1px solid #ffffff40; }
+@media(max-width:1023px) { .nav-row, .transparent .nav-row { height:76px; } }
 .wordmark {
   display:flex;
   gap:12px;

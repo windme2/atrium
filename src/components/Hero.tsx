@@ -8,7 +8,7 @@ import { crops, projects } from "@/data/studio-content";
 import { SaveButton } from "./Collection";
 import { MonographDrawer } from "./MonographDrawer";
 
-const slides = ["sathorn-boardroom", "setagaya-ledge-house", "ember-ash-dining", "tie-rod-pavilion"]
+const slides = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"]
   .map(id => projects.find(project => project.id === id)!);
 
 export function Hero() {
@@ -77,7 +77,7 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow">Interior design studio</p>
           <h1>Quiet spaces<br />Lasting form</h1>
-          <p className="hero-sub">Homes, workplaces and restaurants in Bangkok and Tokyo, shaped by natural light and honest materials.</p>
+          <p className="hero-sub">Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.</p>
           <a href="#spaces" className="project-link">Explore projects</a>
         </div>
 

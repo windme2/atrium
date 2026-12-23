@@ -95,7 +95,6 @@ const sections: LegalSection[] = [
       <>
         <p>We never sell personal data. We share it only where needed, with:</p>
         <ul>
-          <li>Our Tokyo studio, when a project or enquiry is handled by that team;</li>
           <li>Contractors, workshops and consultants engaged on your project, limited to what they need to build it;</li>
           <li>Service providers for hosting, email, file storage and accounting, under written data-processing terms;</li>
           <li>Authorities, when required by law.</li>
@@ -108,7 +107,7 @@ const sections: LegalSection[] = [
     title: "International transfers",
     body: (
       <p>
-        Some data may be processed in Japan, Singapore or other countries where our studio or service providers operate. Where we
+        Some data may be processed in Singapore or other countries where our studio or service providers operate. Where we
         transfer personal data outside Thailand we do so in line with Sections 28–29 of the PDPA, using destinations with adequate
         protection standards or appropriate safeguards such as contractual commitments.
       </p>

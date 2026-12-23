@@ -73,8 +73,8 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           <Reveal>
             <header className="mt-6 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="mono-label text-oak">{project.year} · {project.type} · {project.location}</p>
-                <h1 className="font-display-tight mt-4 text-[clamp(2.6rem,7vw,5.75rem)] font-medium">{project.name}</h1>
+                <h1 className="font-display-tight text-[clamp(2.6rem,7vw,5.75rem)] font-medium">{project.name}</h1>
+                <p className="mono-label mt-4 text-oak">{project.year} · {project.type} · {project.location}</p>
               </div>
               <SaveButton project={project} className="mb-2 border border-hairline" />
             </header>

@@ -23,7 +23,7 @@ export function Footer() {
           <div>
             <Wordmark footer />
             <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-light/80 md:text-base">
-              Interior design studio based in Bangkok and Tokyo. We design homes, workplaces and restaurants around natural light, tactile materials and the routines of everyday life.
+              Interior design studio based in Bangkok, Thailand. We design homes, workplaces and restaurants around natural light, tactile materials and the routines of everyday life.
             </p>
             <a className="mt-3 inline-block [overflow-wrap:anywhere]" href={`mailto:${brand.email}`}>{brand.email}</a>
           </div>

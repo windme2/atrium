@@ -2,7 +2,7 @@
 
 ### An interior design studio site you can browse end to end, from the first scroll to the project brief in your hands.
 
-Atrium is a demo website for a fictional architectural interior design studio in Bangkok and Tokyo. It is built to feel like a real studio launch: six case-study projects, a material palette, a services explorer, a four-stage process, legal pages and a contact form that turns your enquiry into a downloadable brief. Nothing leaves the browser. Saved projects live in `localStorage`, and the form sends nothing unless you point it at your own endpoint.
+Atrium is a demo website for a fictional architectural interior design studio in Bangkok. It is built to feel like a real studio launch: six case-study projects, a material palette, a services explorer, a four-stage process, legal pages and a contact form that turns your enquiry into a downloadable brief. Nothing leaves the browser. Saved projects live in `localStorage`, and the form sends nothing unless you point it at your own endpoint.
 
 ![Hero](docs/hero.jpg)
 
@@ -29,7 +29,7 @@ Atrium is a demo website for a fictional architectural interior design studio in
 **Enquire and trust**
 
 - The contact form builds a plain-text brief in the browser that you can read and download. Set an endpoint and the same form submits for real.
-- `/studio` covers the story, principles, craft, recognition and both offices. `/privacy` and `/terms` are PDPA-style pages with a table of contents.
+- `/studio` covers the story, principles, craft, recognition and the Bangkok studio. `/privacy` and `/terms` are PDPA-style pages with a table of contents.
 
 **Polish**
 
