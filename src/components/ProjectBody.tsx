@@ -3,7 +3,7 @@ import { Accordion } from "./Accordion";
 import { CropImage } from "./CropImage";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, type Project } from "@/data/studio-content";
-import { cn } from "@/lib/motion";
+import { cn, galleryCols } from "@/lib/motion";
 
 interface ProjectBodyProps {
   project: Project;
@@ -31,7 +31,7 @@ export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = fal
   const notes = designNotes[project.preview];
   return (
     <>
-      {project.gallery.length === 1 && <p className="mono-label mt-3 text-ink-2">AI concept visualisation</p>}
+      <p className="mono-label mt-3 text-ink-2">AI concept visualisation</p>
       <dl className={cn("mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3", wide && "lg:grid-cols-6")}>
         {projectFacts(project).map(([k, v]) => (
           <div key={k} className="rounded-2xl bg-light p-4 ring-1 ring-hairline">
@@ -84,10 +84,10 @@ export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = fal
 
       {project.gallery.length > 1 && (
         <>
-          <H className="mono-label mt-12 text-ink-3">PHOTOGRAPHY</H>
-          <ul className={cn("mt-4 grid grid-cols-2 gap-3", wide && "md:grid-cols-3 md:gap-5")}>
+          <H className="mono-label mt-12 text-ink-3">DETAILS</H>
+          <ul className={cn("mt-4 grid grid-cols-2 gap-3", wide && "md:gap-5", wide && galleryCols(project.gallery.length - 1) === 3 && "md:grid-cols-3")}>
             {project.gallery.map((id, i) => (
-              <li key={`${id}-${i}`} className={i === 0 ? (wide ? "col-span-2 md:col-span-3" : "col-span-2") : ""}>
+              <li key={`${id}-${i}`} className={i === 0 ? cn("col-span-2", wide && galleryCols(project.gallery.length - 1) === 3 && "md:col-span-3") : ""}>
                 <CropImage
                   crop={id}
                   sizes={wide ? (i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw") : "(min-width: 760px) 340px, 50vw"}

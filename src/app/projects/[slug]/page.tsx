@@ -15,6 +15,7 @@ import { Stagger, StaggerItem } from "@/components/Stagger";
 import { TextReveal } from "@/components/TextReveal";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, projects } from "@/data/studio-content";
+import { cn, galleryCols } from "@/lib/motion";
 
 export function generateStaticParams() {
   return projects.map(p => ({ slug: p.id }));
@@ -96,7 +97,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
             </ViewTransition>
             <Reveal delay={0.08} className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <p className="mono-label text-ink-3">{crops[project.preview].caption}</p>
-              {project.gallery.length === 1 && <p className="mono-label text-ink-3">AI concept visualisation</p>}
+              <p className="mono-label text-ink-3">AI concept visualisation</p>
             </Reveal>
           </div>
 
@@ -241,13 +242,13 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           {/* 07 · Photography / Space Showcase */}
           {project.gallery.length > 1 && (
             <section aria-labelledby="gallery-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
-              <p className="mono-label text-oak">05 · Completed space showcase</p>
+              <p className="mono-label text-oak">05 · Details of the space</p>
               <TextReveal as="h2" id="gallery-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
-                Detail photography
+                Spatial details
               </TextReveal>
-              <Stagger as="ul" className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+              <Stagger as="ul" className={cn("mt-8 grid grid-cols-2 gap-4 md:gap-5", galleryCols(project.gallery.length - 1) === 3 && "md:grid-cols-3")}>
                 {project.gallery.map((id, i) => (
-                  <StaggerItem as="li" key={`${id}-${i}`} className={i === 0 ? "col-span-2 md:col-span-3" : ""}>
+                  <StaggerItem as="li" key={`${id}-${i}`} className={i === 0 ? cn("col-span-2", galleryCols(project.gallery.length - 1) === 3 && "md:col-span-3") : ""}>
                     <CropImage
                       crop={id}
                       sizes={i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw"}

@@ -156,6 +156,27 @@ export const crops = {
   chair: { src: heroImage.src, x: 59, y: 50, zoom: 2.4, caption: "The single focal chair, muted mustard wool" },
   window: { src: heroImage.src, x: 36, y: 38, zoom: 2.1, caption: "Twilight glazing in blackened steel" },
   floor: { src: heroImage.src, x: 55, y: 94, zoom: 2, caption: "Warm light pooled on polished screed" },
+  // Detail crops of the single visualisation behind each project. Captions describe only what is visible.
+  ledgeChair: { src: "/images/ledge.webp", x: 44, y: 66, zoom: 2.8, caption: "Leather lounge chair on a woven jute rug" },
+  ledgeTable: { src: "/images/ledge.webp", x: 74, y: 70, zoom: 2.8, caption: "Cracked reclaimed-timber coffee table" },
+  ledgeGarden: { src: "/images/ledge.webp", x: 85, y: 35, zoom: 2, caption: "Garden-facing glazing and linen curtain" },
+  ledgePlaster: { src: "/images/ledge.webp", x: 66, y: 30, zoom: 1.8, caption: "Hand-finished plaster catching leaf shadow" },
+  diningCounter: { src: "/images/dining.webp", x: 82, y: 70, zoom: 2, caption: "Illuminated counter facing the open kitchen" },
+  diningConcrete: { src: "/images/dining.webp", x: 72, y: 25, zoom: 1.8, caption: "Board-formed concrete canopy" },
+  diningBanquette: { src: "/images/dining.webp", x: 15, y: 80, zoom: 1.9, caption: "Channel-tufted wool banquette" },
+  diningTable: { src: "/images/dining.webp", x: 40, y: 88, zoom: 2, caption: "Table setting with linen napkins and stemware" },
+  pavilionSkylight: { src: "/images/pavilion.webp", x: 62, y: 14, zoom: 1.8, caption: "Skylight framing the tree canopy" },
+  pavilionVessels: { src: "/images/pavilion.webp", x: 20, y: 70, zoom: 2.2, caption: "Large ceramic vessels on oak plinths" },
+  pavilionTieHoles: { src: "/images/pavilion.webp", x: 8, y: 22, zoom: 2.4, caption: "Tie-hole pattern in the cast concrete wall" },
+  pavilionVista: { src: "/images/pavilion.webp", x: 68, y: 62, zoom: 2.4, caption: "A framed view through to the garden" },
+  officeDesks: { src: "/images/office.webp", x: 25, y: 75, zoom: 1.8, caption: "Oak desk with task light and stone planter" },
+  officeGlass: { src: "/images/office.webp", x: 85, y: 35, zoom: 2, caption: "Steel-framed meeting room with a paper pendant" },
+  officeCeiling: { src: "/images/office.webp", x: 45, y: 10, zoom: 1.8, caption: "Exposed concrete beams and black track lighting" },
+  officeFloor: { src: "/images/office.webp", x: 75, y: 85, zoom: 1.8, caption: "Oak floor in afternoon light" },
+  courtyardLounge: { src: "/images/courtyard.webp", x: 62, y: 75, zoom: 1.9, caption: "Sunken lounge in stone-toned upholstery" },
+  courtyardGarden: { src: "/images/courtyard.webp", x: 68, y: 40, zoom: 1.9, caption: "Courtyard planting behind sliding glass" },
+  courtyardSteps: { src: "/images/courtyard.webp", x: 22, y: 72, zoom: 2, caption: "Stepped edge down into the lounge" },
+  courtyardDining: { src: "/images/courtyard.webp", x: 10, y: 48, zoom: 2.3, caption: "Oak dining table beyond the concrete column" },
 } as const satisfies Record<string, Crop>;
 
 export type CropId = keyof typeof crops;
@@ -301,7 +322,7 @@ export const projects: readonly Project[] = [
     lighting: { temperature: "2700K", note: "Layered low-level light; no ceiling downlights in living areas." },
     duration: "52 weeks",
     preview: "ledge",
-    gallery: ["ledge"],
+    gallery: ["ledge", "ledgeChair", "ledgeTable", "ledgeGarden", "ledgePlaster"],
   },
   {
     id: "ember-ash-dining",
@@ -358,7 +379,7 @@ export const projects: readonly Project[] = [
     lighting: { temperature: "2200–2700K", note: "Dimmable amber pools over each cover, nothing overhead." },
     duration: "34 weeks",
     preview: "dining",
-    gallery: ["dining"],
+    gallery: ["dining", "diningCounter", "diningConcrete", "diningBanquette", "diningTable"],
   },
   {
     id: "tie-rod-pavilion",
@@ -414,7 +435,7 @@ export const projects: readonly Project[] = [
     lighting: { temperature: "3000K", note: "Track-free; light is recessed into the steel grid for gallery-grade neutrality." },
     duration: "18 weeks",
     preview: "pavilion",
-    gallery: ["pavilion"],
+    gallery: ["pavilion", "pavilionSkylight", "pavilionVessels", "pavilionTieHoles", "pavilionVista"],
   },
   {
     id: "founders-floor",
@@ -471,7 +492,7 @@ export const projects: readonly Project[] = [
     lighting: { temperature: "2700K / 4000K", note: "Tunable circadian lighting; warm after 17:00 to echo twilight." },
     duration: "40 weeks",
     preview: "office",
-    gallery: ["office"],
+    gallery: ["office", "officeDesks", "officeGlass", "officeCeiling", "officeFloor"],
   },
   {
     id: "soi-26-courtyard",
@@ -528,7 +549,7 @@ export const projects: readonly Project[] = [
     lighting: { temperature: "2700K", note: "Daylight borrowed from the courtyard; wall lamps only after dark." },
     duration: "48 weeks",
     preview: "courtyard",
-    gallery: ["courtyard"],
+    gallery: ["courtyard", "courtyardLounge", "courtyardGarden", "courtyardSteps", "courtyardDining"],
   },
 ];
 
@@ -638,6 +659,56 @@ export const processSteps: readonly ProcessStep[] = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
+/* FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/** Plain text only: the same strings feed the visible list and the FAQPage JSON-LD. */
+export const faq: readonly FaqItem[] = [
+  {
+    question: "How long does a project take?",
+    answer:
+      "From first brief to handover, roughly 24 to 59 weeks. The four stages run 2–3 weeks of brief and site study, 4–6 weeks of concept, 6–10 weeks of technical drawings and 12–40 weeks on site. Most of the spread comes from the size of the build.",
+  },
+  {
+    question: "What happens after I send a brief?",
+    answer: `We reply within ${brand.responseSla.toLowerCase()}. A short conversation about location, timeline and ambitions comes first; if we are a good fit, the next step is a brief and site study.`,
+  },
+  {
+    question: "How do you handle budget?",
+    answer:
+      "A budget framework is agreed in the brief and site study, before any design is drawn. The concept stage ends with a cost plan, and the technical stage produces a tender package so contractors price the same information.",
+  },
+  {
+    question: "Can you take on only part of a project?",
+    answer:
+      "Yes. Full-scope turnkey covers concept through site supervision and styling. Design & technical covers the spatial concept, material board and tender documentation. Spatial refresh covers lighting, acoustics and bespoke furniture for an existing shell.",
+  },
+  {
+    question: "Can we use our own architect or contractor?",
+    answer:
+      "Yes. Under the design & technical model we hand over drawings and a tender package that your contractor can build from, and we coordinate with your architect during design.",
+  },
+  {
+    question: "Which kinds of space do you design?",
+    answer: "Corporate workplaces, private residences, restaurants and bars, hotels and members' clubs, galleries and exhibitions, and retail flagships.",
+  },
+  {
+    question: "Do you work outside Bangkok?",
+    answer:
+      "Case by case. Ember & Ash Dining in Singapore was designed from our Bangkok studio. Tell us the location in your brief and we will confirm how design and site supervision would work.",
+  },
+  {
+    question: "Can I see the material library?",
+    answer: `Yes, by appointment at the Bangkok studio (${brand.hours}). The archive holds more than 400 full-scale samples that we test under 2700K and daylight lamps.`,
+  },
+];
+
+/* ------------------------------------------------------------------ */
 /* Commission                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -666,7 +737,7 @@ export const studio = {
   stats: [
     { value: "2014", label: "Founded in Bangkok" },
     { value: "400+", label: "Material samples in our archive" },
-    { value: "60+", label: "Completed interiors" },
+    { value: "60+", label: "Completed interiors since 2014" },
     { value: "14", label: "Designers & makers" },
   ],
   principles: [

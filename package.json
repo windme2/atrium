@@ -2,7 +2,7 @@
   "name": "atrium",
   "version": "0.1.0",
   "private": true,
-  "description": "Atrium: a demo website for a fictional architectural interior design studio in Bangkok and Tokyo.",
+  "description": "Atrium: a demo website for a fictional architectural interior design studio in Bangkok.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22.12"

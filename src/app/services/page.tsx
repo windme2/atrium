@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Disciplines } from "@/components/Disciplines";
 import { Process } from "@/components/Process";
+import { Faq } from "@/components/Faq";
 
 const description = "Spatial architecture, lighting and acoustics, bespoke furniture and end-to-end delivery from Atrium.";
 
@@ -20,6 +21,7 @@ export default function ServicesPage() {
       <main id="main" className="pt-[76px]">
         <Disciplines standalone />
         <Process />
+        <Faq className="bg-obsidian py-16 md:py-24" />
         <section aria-label="Start a project" className="bg-light py-16 md:py-20">
           <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-6 px-6 md:px-10">
             <div>

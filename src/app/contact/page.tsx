@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Commission } from "@/components/Commission";
+import { Faq } from "@/components/Faq";
 
 export const metadata = {
   title: "Contact",
@@ -15,6 +16,7 @@ export default function ContactPage() {
       <Navbar page="contact" />
       <main id="main" className="pt-[76px]">
         <Commission standalone />
+        <Faq className="bg-obsidian py-16 md:py-24" />
       </main>
       <Footer />
     </div>
