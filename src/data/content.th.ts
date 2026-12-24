@@ -139,7 +139,7 @@ export const thFaq = (hasEndpoint: boolean, sla: string, hours: string): FaqItem
   },
 ];
 
-/** Alt text and captions for the six full-frame images. Detail crops stay English until the project pages are translated. */
+/** Alt text and captions for every image crop. Names of materials and technical terms stay English. */
 export const thCaptions = {
   courtyard: "Sunken lounge รอบคอร์ตยาร์ดที่ปลูกต้นไม้",
   office: "โต๊ะทำงานไม้โอ๊กและห้องประชุมกรอบเหล็ก",
@@ -147,6 +147,31 @@ export const thCaptions = {
   dining: "เคาน์เตอร์ร้านอาหารทรงโค้งและ banquette ผ้าขนสัตว์",
   ledge: "ชั้นไม้โอ๊กรับแสงแดดและห้องนั่งเล่นที่หันออกสู่สวน",
   room: "ห้องประชุมยามบลูอาวร์",
+  table: "โต๊ะ white oak และเก้าอี้สีชาร์โคล",
+  pendant: "โคมแขวน 2700K เหนือคอนกรีต board-formed",
+  chair: "เก้าอี้ตัวเดียวที่เป็นจุดโฟกัส หุ้มผ้าขนสัตว์สีมัสตาร์ดนุ่ม",
+  window: "กระจกยามค่ำในกรอบเหล็กรมดำ",
+  floor: "แสงอุ่นทอดบนพื้น screed ขัดมัน",
+  ledgeChair: "เก้าอี้ lounge หนังบนพรมใยปอทอ",
+  ledgeTable: "โต๊ะกาแฟไม้รีไซเคิลที่มีรอยแตก",
+  ledgeGarden: "กระจกที่หันออกสู่สวนและผ้าม่านลินิน",
+  ledgePlaster: "ปูนฉาบที่ปาดด้วยมือรับเงาใบไม้",
+  diningCounter: "เคาน์เตอร์ที่ส่องสว่างหันเข้าหาครัวเปิด",
+  diningConcrete: "บัวคอนกรีต board-formed",
+  diningBanquette: "Banquette ผ้าขนสัตว์ลายร่อง",
+  diningTable: "โต๊ะที่จัดผ้าเช็ดปากลินินและแก้ว",
+  pavilionSkylight: "Skylight โอบเรือนยอดไม้",
+  pavilionVessels: "ภาชนะเซรามิกขนาดใหญ่บนแท่นไม้โอ๊ก",
+  pavilionTieHoles: "ลายรู tie-hole บนผนังคอนกรีตหล่อ",
+  pavilionVista: "ภาพกรอบมองทะลุไปยังสวน",
+  officeDesks: "โต๊ะไม้โอ๊กพร้อมโคมตั้งโต๊ะและกระถางหิน",
+  officeGlass: "ห้องประชุมกรอบเหล็กพร้อมโคมแขวนกระดาษ",
+  officeCeiling: "คานคอนกรีตเปลือยและรางไฟสีดำ",
+  officeFloor: "พื้นไม้โอ๊กยามแดดบ่าย",
+  courtyardLounge: "Sunken lounge หุ้มเบาะโทนหิน",
+  courtyardGarden: "พรรณไม้ในคอร์ตยาร์ดหลังประตูกระจกบานเลื่อน",
+  courtyardSteps: "ขั้นบันไดลงสู่ lounge",
+  courtyardDining: "โต๊ะอาหารไม้โอ๊กถัดจากเสาคอนกรีต",
 };
 
 export const thCommission = {

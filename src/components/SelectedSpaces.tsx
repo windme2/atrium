@@ -8,7 +8,8 @@ import { SaveButton } from "./Collection";
 import { ViewTransition } from "react";
 import { CropImage } from "./CropImage";
 import { SectionHeader } from "./SectionHeader";
-import { projectFilters, projects, type ProjectFilter } from "@/data/studio-content";
+import { projectFilters, type ProjectFilter } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
 import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -18,9 +19,10 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
   const { t, c, href } = useLocale();
   const [filter, setFilter] = useState<ProjectFilter>("ALL");
 
+  const projects = c.projects;
   const visible = useMemo(
     () => (preview ? projects.slice(0, 3) : filter === "ALL" ? projects : projects.filter(p => p.type === filter)),
-    [filter, preview],
+    [filter, preview, projects],
   );
 
   return (
@@ -98,7 +100,7 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
                   </motion.span>
                   <span className="font-display-tight mt-5 block text-2xl font-medium text-ink md:text-[1.75rem]">{p.name}</span>
                   <span className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
-                    {[p.year, p.type, `${p.area} SQM`, p.location].map(t => (
+                    {[p.year, p.type, fmt(t.spaces.sqm, { area: p.area }), p.location].map(t => (
                       <span key={t} className="mono-label text-ink-2">
                         {t}
                       </span>

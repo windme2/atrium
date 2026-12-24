@@ -9,14 +9,16 @@ import { CropImage } from "@/components/CropImage";
 import { Footer } from "@/components/Footer";
 import { Magnetic } from "@/components/Magnetic";
 import { Navbar } from "@/components/Navbar";
-import { projectFacts } from "@/components/ProjectBody";
 import { Reveal } from "@/components/Reveal";
 import { Stagger, StaggerItem } from "@/components/Stagger";
 import { TextReveal } from "@/components/TextReveal";
-import { designNotes } from "@/data/design-notes";
-import { crops, materials, projects } from "@/data/studio-content";
+import { crops, projects } from "@/data/studio-content";
 import { defaultLocale, hasLocale, localizePath } from "@/i18n/config";
+import { fmt } from "@/i18n/config";
+import { getContent } from "@/i18n/content";
+import { getDictionary } from "@/i18n/dictionaries";
 import { alternatesFor } from "@/i18n/metadata";
+import { firstSentence, projectFacts } from "@/i18n/project";
 import { getLocale } from "@/i18n/server";
 import { cn, galleryCols, galleryItemSpan } from "@/lib/utils";
 
@@ -24,16 +26,12 @@ export function generateStaticParams() {
   return projects.map(p => ({ slug: p.id }));
 }
 
-function findProject(slug: string) {
-  return projects.find(p => p.id === slug);
-}
-
 export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
   const { lang: rawLang, slug } = await params;
   const lang = hasLocale(rawLang) ? rawLang : defaultLocale;
-  const project = findProject(slug);
-  if (!project) return { title: "Project not found" };
-  const description = project.concept.split(". ")[0] + ".";
+  const project = getContent(lang).projects.find(p => p.id === slug);
+  if (!project) return { title: getDictionary(lang).project.notFound };
+  const description = project.summary ?? firstSentence(project.concept);
   const image = crops[project.preview].src;
   return {
     title: project.name,
@@ -44,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
       description,
       url: localizePath(lang, `/projects/${project.id}`),
       locale: lang === "th" ? "th_TH" : "en_US",
-      images: [{ url: image, alt: crops[project.preview].caption }],
+      images: [{ url: image, alt: getContent(lang).captions[project.preview] ?? crops[project.preview].caption }],
     },
   };
 }
@@ -59,20 +57,20 @@ export default function ProjectPage({ params }: PageProps<"/[lang]/projects/[slu
 
 async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug]">, "params">) {
   const { slug } = await params;
-  const { lang, t, href } = await getLocale();
-  const index = projects.findIndex(p => p.id === slug);
+  const { t, c, href, caption } = await getLocale();
+  const index = c.projects.findIndex(p => p.id === slug);
   if (index === -1) notFound();
-  const project = projects[index];
-  const prev = projects[(index - 1 + projects.length) % projects.length];
-  const next = projects[(index + 1) % projects.length];
-  const notes = designNotes[project.preview];
+  const all = c.projects;
+  const project = all[index];
+  const prev = all[(index - 1 + all.length) % all.length];
+  const next = all[(index + 1) % all.length];
+  const notes = c.designNotes[project.preview];
   const threeGalleryColumns = galleryCols(project.gallery.length - 1) === 3;
 
   return (
     <div id="top">
       <Navbar page="projects" />
-      {/* Project copy is English-only for now: mark it so screen readers and fonts treat it as English. */}
-      <main id="main" lang={lang === "en" ? undefined : "en"} className="pt-[76px]">
+      <main id="main" className="pt-[76px]">
         <article className="mx-auto max-w-[1320px] px-6 pb-16 pt-8 md:px-10 md:pb-24 md:pt-14">
           {/* 01 · Hero & Cover */}
           <nav aria-label="Breadcrumb" className="mono-label text-ink-2">
@@ -106,6 +104,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
             <ViewTransition name={`project-${project.id}`} share="project-morph" default="none">
               <CropImage
                 crop={project.preview}
+                alt={caption(project.preview)}
                 sizes="(min-width: 1320px) 1240px, 100vw"
                 className="mt-8 aspect-[16/10] rounded-[clamp(18px,2vw,28px)] md:mt-10 md:aspect-[21/10]"
                 priority
@@ -113,8 +112,8 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
               />
             </ViewTransition>
             <Reveal delay={0.08} className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="mono-label text-ink-3">{crops[project.preview].caption}</p>
-              <p className="mono-label text-ink-3">AI concept visualisation</p>
+              <p className="mono-label text-ink-3">{caption(project.preview)}</p>
+              <p className="mono-label text-ink-3">{t.project.aiNote}</p>
             </Reveal>
           </div>
 
@@ -124,7 +123,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
               Project overview
             </TextReveal>
             <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-              {projectFacts(project).map(([k, v]) => (
+              {projectFacts(project, t).map(([k, v]) => (
                 <div key={k} className="rounded-2xl bg-light p-4 ring-1 ring-hairline">
                   <dt className="mono-label text-ink-3">{k}</dt>
                   <dd className="mono-label mt-1.5 text-ink">{v}</dd>
@@ -137,7 +136,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
           <Reveal className="mt-12 md:mt-16">
             <section aria-labelledby="glance-h" className="rounded-3xl bg-deep p-7 text-light md:p-10">
               <p id="glance-h" className="mono-label text-mustard">
-                At a glance
+                {t.project.glance}
               </p>
               <dl className="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
                 {project.metrics.map(m => (
@@ -152,15 +151,15 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
 
           {/* 04 · Problem, Insight & Concept */}
           <section aria-labelledby="concept-h" className="mt-14 md:mt-20">
-            <p className="mono-label text-oak">01 · Context &amp; direction</p>
+            <p className="mono-label text-oak">{t.project.contextEyebrow}</p>
             <TextReveal as="h2" id="concept-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
               Problem, insight &amp; concept
             </TextReveal>
             <Stagger className="mt-8 grid gap-5 lg:grid-cols-3">
               {[
-                { label: "The challenge", body: project.challenge },
-                { label: "Spatial insight", body: project.insight },
-                { label: "Architectural concept", body: project.concept },
+                { label: t.project.challenge, body: project.challenge },
+                { label: t.project.insight, body: project.insight },
+                { label: t.project.concept, body: project.concept },
               ].map(block => (
                 <StaggerItem key={block.label} className="rounded-2xl bg-light p-6 ring-1 ring-hairline md:p-7">
                   <p className="mono-label text-oak">{block.label}</p>
@@ -171,7 +170,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
 
             {notes && notes.length > 0 && (
               <div className="mt-8 rounded-2xl bg-light px-6 py-2 ring-1 ring-hairline md:px-8">
-                <p className="mono-label pt-4 text-ink-3">On-site design notes</p>
+                <p className="mono-label pt-4 text-ink-3">{t.project.siteNotes}</p>
                 {notes.map(note => (
                   <Accordion key={note.title} label={note.title} className="border-b border-hairline last:border-b-0">
                     <p className="pb-4 text-sm leading-relaxed text-ink-2">{note.detail}</p>
@@ -187,7 +186,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
             className="mt-16 grid gap-10 border-t border-hairline pt-14 lg:grid-cols-2 lg:gap-16 md:mt-24 md:pt-20"
           >
             <Reveal>
-              <p className="mono-label text-oak">02 · Visual direction &amp; moodboard</p>
+              <p className="mono-label text-oak">{t.project.visualEyebrow}</p>
               <TextReveal as="h2" id="system-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
                 Atmosphere &amp; material palette
               </TextReveal>
@@ -199,10 +198,10 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
                 ))}
               </ul>
 
-              <p className="mono-label mt-8 text-ink-3">Tactile material samples</p>
+              <p className="mono-label mt-8 text-ink-3">{t.project.samples}</p>
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
                 {project.materials.map(([id, backgroundPosition, backgroundSize]) => {
-                  const m = materials.find(x => x.id === id);
+                  const m = c.materials.find(x => x.id === id);
                   if (!m) return null;
                   return (
                     <li key={id} className="overflow-hidden rounded-2xl bg-light ring-1 ring-hairline">
@@ -221,7 +220,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
             </Reveal>
 
             <Reveal delay={0.08}>
-              <p className="mono-label text-oak">03 · Color &amp; surface system</p>
+              <p className="mono-label text-oak">{t.project.colourEyebrow}</p>
               <h3 className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">Tonal hierarchy</h3>
               <ul className="mt-6 grid gap-3">
                 {project.colorSystem.map(c => (
@@ -242,7 +241,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
 
           {/* 06 · Spatial Flow & Key Features */}
           <section aria-labelledby="features-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
-            <p className="mono-label text-oak">04 · Spatial flow spotlight</p>
+            <p className="mono-label text-oak">{t.project.flowEyebrow}</p>
             <TextReveal as="h2" id="features-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
               Key architectural moves
             </TextReveal>
@@ -260,7 +259,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
           {/* 07 · Spatial details */}
           {project.gallery.length > 1 && (
             <section aria-labelledby="gallery-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
-              <p className="mono-label text-oak">05 · Details of the space</p>
+              <p className="mono-label text-oak">{t.project.detailsEyebrow}</p>
               <TextReveal as="h2" id="gallery-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
                 Spatial details
               </TextReveal>
@@ -269,11 +268,12 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
                   <StaggerItem as="li" key={`${id}-${i}`} className={galleryItemSpan(i, project.gallery.length, threeGalleryColumns)}>
                     <CropImage
                       crop={id}
+                      alt={caption(id)}
                       sizes={i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw"}
                       className={i === 0 ? "aspect-[16/9] rounded-2xl" : "aspect-[4/3] rounded-2xl"}
                     />
                     <p className="mono-label mt-2 text-ink-3">
-                      {String(i + 1).padStart(2, "0")} · {crops[id].caption}
+                      {String(i + 1).padStart(2, "0")} · {caption(id)}
                     </p>
                   </StaggerItem>
                 ))}
@@ -287,7 +287,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
             className="mt-16 grid gap-8 border-t border-hairline pt-14 lg:grid-cols-[1.2fr_1fr] md:mt-24 md:pt-20"
           >
             <Reveal>
-              <p className="mono-label text-oak">Engineering &amp; performance</p>
+              <p className="mono-label text-oak">{t.project.engineeringEyebrow}</p>
               <TextReveal as="h2" id="tech-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
                 Lighting, acoustics &amp; build detail
               </TextReveal>
@@ -307,12 +307,15 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
 
             <Reveal delay={0.08} className="flex flex-col justify-between rounded-3xl bg-light p-7 ring-1 ring-hairline md:p-9">
               <div>
-                <p className="mono-label text-oak">Outcome &amp; impact</p>
+                <p className="mono-label text-oak">{t.project.outcome}</p>
                 <p className="mt-5 font-accent text-[clamp(1.7rem,2.6vw,2.35rem)] leading-snug text-ink">“{project.outcome}”</p>
               </div>
               <div className="mt-8 border-t border-hairline pt-5">
                 <p className="mono-label text-ink-3">
-                  {project.durationScope === "build" ? "Built in" : "Delivered in"} {project.duration} · {project.location}
+                  {fmt(project.durationScope === "build" ? t.project.built : t.project.delivered, {
+                    duration: project.duration,
+                    location: project.location,
+                  })}
                 </p>
               </div>
             </Reveal>
@@ -321,7 +324,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
           {/* 10 · CTA */}
           <Reveal className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-plaster p-8 md:mt-20 md:p-12">
             <div>
-              <p className="mono-label text-oak">Planning something similar?</p>
+              <p className="mono-label text-oak">{t.project.similar}</p>
               <p className="font-display-tight mt-3 text-3xl font-medium md:text-4xl">Let’s talk about your space.</p>
             </div>
             <Magnetic>
@@ -329,25 +332,25 @@ async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug
                 href={href("/contact")}
                 className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak"
               >
-                Start a project
+                {t.project.start}
               </Link>
             </Magnetic>
           </Reveal>
         </article>
 
         {/* 11 · Previous / Next Project */}
-        <nav aria-label="More projects" className="border-t border-hairline">
+        <nav aria-label={t.project.more} className="border-t border-hairline">
           <div className="mx-auto grid max-w-[1320px] sm:grid-cols-2">
             {[
-              { p: prev, label: "Previous project", Icon: ArrowLeft },
-              { p: next, label: "Next project", Icon: ArrowRight },
+              { p: prev, label: t.hero.prev, Icon: ArrowLeft },
+              { p: next, label: t.hero.next, Icon: ArrowRight },
             ].map(({ p, label, Icon }, i) => (
               <Link
                 key={label}
                 href={href(`/projects/${p.id}`)}
                 className={`group flex items-center gap-5 px-6 py-8 transition-colors hover:bg-plaster md:px-10 ${i ? "border-t border-hairline sm:flex-row-reverse sm:border-l sm:border-t-0 sm:text-right" : ""}`}
               >
-                <CropImage crop={p.preview} sizes="96px" className="h-20 w-24 shrink-0 rounded-xl" />
+                <CropImage crop={p.preview} alt="" sizes="96px" className="h-20 w-24 shrink-0 rounded-xl" />
                 <span className="flex-1">
                   <span className={`mono-label flex items-center gap-2 text-ink-2 ${i ? "sm:justify-end" : ""}`}>
                     {i === 0 && <Icon size={14} aria-hidden />}

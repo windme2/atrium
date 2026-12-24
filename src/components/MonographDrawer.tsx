@@ -19,7 +19,7 @@ interface MonographDrawerProps {
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
-  const { lang, t, href } = useLocale();
+  const { t, href, caption } = useLocale();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dragControls = useDragControls();
@@ -115,6 +115,7 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
 
             <CropImage
               crop={project.gallery[0]}
+              alt={caption(project.gallery[0])}
               sizes="(min-width: 760px) 760px, 100vw"
               className="mx-4 mt-4 aspect-[16/10] shrink-0 rounded-3xl"
               priority
@@ -124,7 +125,7 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
               <h2 id="monograph-title" className="font-display-tight text-[clamp(2.2rem,4.5vw,3.5rem)] font-medium text-ink">
                 {project.name}
               </h2>
-              <ProjectBody project={project} lang={lang} heading="h3" onNavigate={onClose} />
+              <ProjectBody project={project} heading="h3" onNavigate={onClose} />
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link
                   href={href(`/projects/${project.id}`)}

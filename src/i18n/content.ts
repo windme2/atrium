@@ -1,3 +1,4 @@
+import { designNotes as englishDesignNotes } from "@/data/design-notes";
 import {
   brand,
   commission,
@@ -6,6 +7,7 @@ import {
   faq,
   materials,
   processSteps,
+  projects,
   sections,
   studio,
   type CropId,
@@ -13,7 +15,9 @@ import {
   type FaqItem,
   type Material,
   type ProcessStep,
+  type Project,
 } from "@/data/studio-content";
+import { thDesignNotes, thProjects } from "@/data/projects.th";
 import {
   thCaptions,
   thCommission,
@@ -27,6 +31,8 @@ import {
 } from "@/data/content.th";
 import type { Locale } from "./config";
 import { th as thDictionary } from "./dictionaries/th";
+
+export type DesignNotes = typeof englishDesignNotes;
 
 type Studio = {
   eyebrow: string;
@@ -50,11 +56,25 @@ export interface Content {
   commission: { eyebrow: string; headline: string; projectTypes: readonly string[] };
   sections: Record<"spaces" | "materials" | "disciplines" | "process", { eyebrow: string; heading: string }>;
   studio: Studio;
+  projects: readonly Project[];
+  designNotes: DesignNotes;
   /** Localized captions / alt text by crop id; anything missing falls back to the English caption. */
   captions: Partial<Record<CropId, string>>;
 }
 
-const english: Content = { materials, disciplines, engagementModels, processSteps, faq, commission, sections, studio, captions: {} };
+const english: Content = {
+  materials,
+  disciplines,
+  engagementModels,
+  processSteps,
+  faq,
+  commission,
+  sections,
+  studio,
+  projects,
+  designNotes: englishDesignNotes,
+  captions: {},
+};
 
 /** Headings, titles and names stay English on Thai pages; only descriptive copy is translated. */
 const thai: Content = {
@@ -81,6 +101,31 @@ const thai: Content = {
     offices: studio.offices.map(o => ({ city: o.city, address: thStudio.officeAddress, note: thStudio.officeNote })),
     sectors: thStudio.sectors,
   },
+  projects: projects.map(p => {
+    const th = thProjects[p.id];
+    if (!th) return p;
+    return {
+      ...p,
+      summary: th.summary,
+      concept: th.concept,
+      challenge: th.challenge,
+      insight: th.insight,
+      metrics: th.metrics,
+      mood: th.mood,
+      colorSystem: p.colorSystem.map((c, i) => ({ ...c, role: th.colorRoles[i] ?? c.role })),
+      highlights: p.highlights.map((h, i) => ({ title: h.title, detail: th.highlights[i] ?? h.detail })),
+      technical: th.technical,
+      outcome: th.outcome,
+      lighting: { ...p.lighting, note: th.lightingNote },
+      duration: th.duration,
+    };
+  }),
+  designNotes: Object.fromEntries(
+    Object.entries(englishDesignNotes).map(([crop, notes]) => [
+      crop,
+      notes.map((note, i) => ({ ...note, detail: thDesignNotes[crop as CropId]?.[i] ?? note.detail })),
+    ]),
+  ) as DesignNotes,
   captions: thCaptions,
 };
 

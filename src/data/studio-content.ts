@@ -206,6 +206,8 @@ export interface Project {
   lighting: { temperature: string; note: string };
   duration: string;
   durationScope?: "build";
+  /** One sentence for meta descriptions; falls back to the first sentence of `concept`. */
+  summary?: string;
   preview: CropId;
   gallery: readonly CropId[];
 }

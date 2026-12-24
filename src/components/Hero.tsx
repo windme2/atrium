@@ -3,8 +3,8 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { crops, projects } from "@/data/studio-content";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { crops } from "@/data/studio-content";
 import { SaveButton } from "./Collection";
 import { Magnetic } from "./Magnetic";
 import { MonographDrawer } from "./MonographDrawer";
@@ -19,9 +19,7 @@ const copyItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.85, ease } },
 };
 
-const slides = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"].map(id =>
-  projects.find(project => project.id === id)!,
-);
+const slideIds = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -30,7 +28,8 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
-  const { t, caption } = useLocale();
+  const { t, c, caption } = useLocale();
+  const slides = useMemo(() => slideIds.map(id => c.projects.find(project => project.id === id)!), [c.projects]);
   const inView = useInView(ref, { amount: 0.5 });
   const playing = !reduce;
 
@@ -42,7 +41,7 @@ export function Hero() {
       }
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [inView, playing, open, index]);
+  }, [inView, playing, open, index, slides.length]);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
