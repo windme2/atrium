@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -7,9 +7,12 @@ import { Accordion } from "@/components/Accordion";
 import { SaveButton } from "@/components/Collection";
 import { CropImage } from "@/components/CropImage";
 import { Footer } from "@/components/Footer";
+import { Magnetic } from "@/components/Magnetic";
 import { Navbar } from "@/components/Navbar";
 import { projectFacts } from "@/components/ProjectBody";
 import { Reveal } from "@/components/Reveal";
+import { Stagger, StaggerItem } from "@/components/Stagger";
+import { TextReveal } from "@/components/TextReveal";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, projects } from "@/data/studio-content";
 
@@ -80,22 +83,26 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
             </header>
           </Reveal>
 
-          <Reveal delay={0.08}>
-            <CropImage
-              crop={project.preview}
-              sizes="(min-width: 1320px) 1240px, 100vw"
-              className="mt-8 aspect-[16/10] rounded-[clamp(18px,2vw,28px)] md:mt-10 md:aspect-[21/10]"
-              priority
-            />
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            {/* No Reveal here: the cover must be visible on the first frame so the card can morph into it. */}
+            <ViewTransition name={`project-${project.id}`} share="project-morph" default="none">
+              <CropImage
+                crop={project.preview}
+                sizes="(min-width: 1320px) 1240px, 100vw"
+                className="mt-8 aspect-[16/10] rounded-[clamp(18px,2vw,28px)] md:mt-10 md:aspect-[21/10]"
+                priority
+                parallax
+              />
+            </ViewTransition>
+            <Reveal delay={0.08} className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <p className="mono-label text-ink-3">{crops[project.preview].caption}</p>
               {project.gallery.length === 1 && <p className="mono-label text-ink-3">AI concept visualisation</p>}
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {/* 02 · Project Overview & Metadata */}
           <section aria-labelledby="overview-h" className="mt-10 md:mt-14">
-            <h2 id="overview-h" className="sr-only">Project overview</h2>
+            <TextReveal as="h2" id="overview-h" className="sr-only">Project overview</TextReveal>
             <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
               {projectFacts(project).map(([k, v]) => (
                 <div key={k} className="rounded-2xl bg-light p-4 ring-1 ring-hairline">
@@ -124,21 +131,21 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           {/* 04 · Problem, Insight & Concept */}
           <section aria-labelledby="concept-h" className="mt-14 md:mt-20">
             <p className="mono-label text-oak">01 · Context &amp; direction</p>
-            <h2 id="concept-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+            <TextReveal as="h2" id="concept-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
               Problem, insight &amp; concept
-            </h2>
-            <div className="mt-8 grid gap-5 lg:grid-cols-3">
+            </TextReveal>
+            <Stagger className="mt-8 grid gap-5 lg:grid-cols-3">
               {[
                 { label: "The challenge", body: project.challenge },
                 { label: "Spatial insight", body: project.insight },
                 { label: "Architectural concept", body: project.concept },
-              ].map((block, i) => (
-                <Reveal key={block.label} delay={i * 0.06} className="rounded-2xl bg-light p-6 ring-1 ring-hairline md:p-7">
+              ].map((block) => (
+                <StaggerItem key={block.label} className="rounded-2xl bg-light p-6 ring-1 ring-hairline md:p-7">
                   <p className="mono-label text-oak">{block.label}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-2 md:text-base">{block.body}</p>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
 
             {notes && notes.length > 0 && (
               <div className="mt-8 rounded-2xl bg-light px-6 py-2 ring-1 ring-hairline md:px-8">
@@ -156,9 +163,9 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           <section aria-labelledby="system-h" className="mt-16 grid gap-10 border-t border-hairline pt-14 lg:grid-cols-2 lg:gap-16 md:mt-24 md:pt-20">
             <Reveal>
               <p className="mono-label text-oak">02 · Visual direction &amp; moodboard</p>
-              <h2 id="system-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
+              <TextReveal as="h2" id="system-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
                 Atmosphere &amp; material palette
-              </h2>
+              </TextReveal>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {project.mood.map(tag => (
                   <li key={tag} className="rounded-full border border-hairline bg-light px-4 py-2 text-xs text-ink md:text-sm">
@@ -217,30 +224,30 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           {/* 06 · Spatial Flow & Key Features */}
           <section aria-labelledby="features-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
             <p className="mono-label text-oak">04 · Spatial flow spotlight</p>
-            <h2 id="features-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+            <TextReveal as="h2" id="features-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
               Key architectural moves
-            </h2>
-            <ol className="mt-8 grid gap-5 md:grid-cols-3">
+            </TextReveal>
+            <Stagger as="ol" className="mt-8 grid gap-5 md:grid-cols-3">
               {project.highlights.map((h, i) => (
-                <Reveal as="li" key={h.title} delay={i * 0.06} className="rounded-2xl bg-plaster/75 p-6 ring-1 ring-hairline md:p-7">
+                <StaggerItem as="li" key={h.title} className="rounded-2xl bg-plaster/75 p-6 ring-1 ring-hairline md:p-7">
                   <span className="mono-label text-oak">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-4 text-xl font-medium tracking-tight text-ink">{h.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-2">{h.detail}</p>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </ol>
+            </Stagger>
           </section>
 
           {/* 07 · Photography / Space Showcase */}
           {project.gallery.length > 1 && (
             <section aria-labelledby="gallery-h" className="mt-16 border-t border-hairline pt-14 md:mt-24 md:pt-20">
               <p className="mono-label text-oak">05 · Completed space showcase</p>
-              <h2 id="gallery-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
+              <TextReveal as="h2" id="gallery-h" className="font-display-tight mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium">
                 Detail photography
-              </h2>
-              <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+              </TextReveal>
+              <Stagger as="ul" className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
                 {project.gallery.map((id, i) => (
-                  <Reveal as="li" key={`${id}-${i}`} delay={Math.min(i * 0.05, 0.25)} className={i === 0 ? "col-span-2 md:col-span-3" : ""}>
+                  <StaggerItem as="li" key={`${id}-${i}`} className={i === 0 ? "col-span-2 md:col-span-3" : ""}>
                     <CropImage
                       crop={id}
                       sizes={i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw"}
@@ -249,9 +256,9 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
                     <p className="mono-label mt-2 text-ink-3">
                       {String(i + 1).padStart(2, "0")} · {crops[id].caption}
                     </p>
-                  </Reveal>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </section>
           )}
 
@@ -259,9 +266,9 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
           <section aria-labelledby="tech-h" className="mt-16 grid gap-8 border-t border-hairline pt-14 lg:grid-cols-[1.2fr_1fr] md:mt-24 md:pt-20">
             <Reveal>
               <p className="mono-label text-oak">Engineering &amp; performance</p>
-              <h2 id="tech-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
+              <TextReveal as="h2" id="tech-h" className="font-display-tight mt-3 text-[clamp(1.9rem,3.5vw,2.9rem)] font-medium">
                 Lighting, acoustics &amp; build detail
-              </h2>
+              </TextReveal>
               <p className="mt-4 flex flex-wrap items-baseline gap-4">
                 <span className="font-display-tight text-3xl text-oak">{project.lighting.temperature}</span>
                 <span className="max-w-[44ch] text-sm text-ink-2">{project.lighting.note}</span>
@@ -295,9 +302,11 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
               <p className="mono-label text-oak">Planning something similar?</p>
               <p className="font-display-tight mt-3 text-3xl font-medium md:text-4xl">Let’s talk about your space.</p>
             </div>
-            <Link href="/contact" className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak">
-              Start a project
-            </Link>
+            <Magnetic>
+              <Link href="/contact" className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak">
+                Start a project
+              </Link>
+            </Magnetic>
           </Reveal>
         </article>
 

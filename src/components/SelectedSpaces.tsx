@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SaveButton } from "./Collection";
+import { ViewTransition } from "react";
 import { CropImage } from "./CropImage";
 import { SectionHeader } from "./SectionHeader";
 import { projectFilters, projects, sections, type ProjectFilter } from "@/data/studio-content";
@@ -75,11 +76,13 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
                     whileInView={reducedMotion ? undefined : { clipPath: ["inset(0 0 9% 0 round var(--frame-radius))", "inset(0 0 0% 0 round var(--frame-radius))"] }}
                     viewport={{ once: true, amount: 0.12 }}
                     transition={{ duration: 0.85, ease }}>
-                    <CropImage
-                      crop={p.preview}
-                      sizes="(min-width:1320px) 398px, (min-width:1024px) calc((100vw - 128px) / 3), (min-width:640px) 50vw, 100vw"
-                      className="aspect-[3/2] w-full transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <ViewTransition name={`project-${p.id}`} share="project-morph" default="none">
+                      <CropImage
+                        crop={p.preview}
+                        sizes="(min-width:1320px) 398px, (min-width:1024px) calc((100vw - 128px) / 3), (min-width:640px) 50vw, 100vw"
+                        className="aspect-[3/2] w-full transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </ViewTransition>
                   </motion.span>
                   <span className="font-display-tight mt-5 block text-2xl font-medium text-ink md:text-[1.75rem]">
                     {p.name}

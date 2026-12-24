@@ -270,11 +270,6 @@ button, select { cursor:pointer; }
 }
 .hero-sub { max-width:44ch; font-size:clamp(15px,1.25vw,18px); line-height:1.6; color:#fffaf1d9; margin:0 0 34px; }
 
-@keyframes arrive { from { opacity:0; transform:translateY(22px); } }
-.hero-copy > *, .featured span span { animation:arrive .85s cubic-bezier(.2,.65,.3,1) backwards; }
-.hero-copy h1 { animation-delay:.1s; }
-.hero-sub { animation-delay:.16s; }
-.hero-copy a { animation-delay:.22s; }
 .hero-controls {
   position:absolute;
   bottom:clamp(32px,5.5svh,76px);
@@ -358,10 +353,9 @@ button, select { cursor:pointer; }
   line-height:17px;
   border-radius:50%;
 }
-@keyframes mark { from {transform:scale(.68);opacity:.4} }
-.saved-count,.save-button[aria-pressed=true] span { animation:mark .38s ease-out; }
 body:has(dialog[open]) { overflow:hidden; }
 .collection {
+  touch-action:pan-y;
   margin:0 0 0 auto;
   width:min(100%,480px);
   height:100dvh;
@@ -371,9 +365,7 @@ body:has(dialog[open]) { overflow:hidden; }
   background:var(--bg-obsidian);
   overscroll-behavior:contain;
 }
-.collection[open] { animation:drawer .48s cubic-bezier(.22,1,.36,1); }
 .collection::backdrop { background:#140f0a77; backdrop-filter:blur(5px); }
-@keyframes drawer { from { transform:translateX(100%); } }
 
 @media(max-width:680px) {
   .hero-controls > div:last-child {gap:10px;}
@@ -386,9 +378,6 @@ body:has(dialog[open]) { overflow:hidden; }
 }
 @media(max-width:359px) {
   .hero-save {display:none;}
-}
-@media(prefers-reduced-motion:reduce) {
-  .hero-copy > * { animation:none; }
 }
 
 .material-row {
@@ -412,10 +401,6 @@ body:has(dialog[open]) { overflow:hidden; }
   box-shadow:0 10px 28px #22180c30;
 }
 .material-row:nth-child(even) .material-sample { right:auto; left:-4%; }
-.material-copy summary::-webkit-details-marker { display:none; }
-.material-copy summary svg { transition:transform .35s; }
-.material-copy details[open] svg { transform:rotate(45deg); }
-.material-copy details[open] dl { animation:arrive .4s ease-out; }
 
 :is(#disciplines, #process) h2.font-display-tight {
   font-family:var(--font-sans);
@@ -511,7 +496,6 @@ body:has(dialog[open]) { overflow:hidden; }
   .material-copy h3 {font-size:34px;}
   .material-copy p + h3 {margin-top:8px;}
   #materials .material-row {gap:18px;}
-  .material-copy details {margin-top:16px;}
 }
 
 @media(max-width:374px) {
@@ -538,4 +522,44 @@ body:has(dialog[open]) { overflow:hidden; }
   .legal-prose table, .legal-prose tbody, .legal-prose tr, .legal-prose td { display:block; }
   .legal-prose thead { display:none; }
   .legal-prose td:first-child { color:var(--text-primary); padding-bottom:0; border:0; }
+}
+
+/* ── View transitions (page changes) ─────────────────────────────────────────
+   The boundary lives in the root layout (see layout.tsx): it sits at a fixed position, so a
+   navigation reads as an update of its content. Per-page boundaries never fired in Next.
+   Old page leaves quickly, new page arrives a beat later and slightly softer.
+   Header is a fixed reference point, so it never animates. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* Never swallow clicks while a transition is running. */
+::view-transition { pointer-events: none; }
+
+@keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-rise { from { transform: translateY(8px); } to { transform: translateY(0); } }
+
+::view-transition-old(.page-swap) { animation: 160ms ease-in both vt-fade reverse; }
+::view-transition-new(.page-swap) {
+  animation:
+    260ms ease-out 100ms both vt-fade,
+    420ms cubic-bezier(.22, 1, .36, 1) 100ms both vt-rise;
+}
+
+/* Project card → project cover morph. */
+::view-transition-group(.project-morph) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+::view-transition-image-pair(.project-morph) { animation-name: vt-morph-soften; }
+@keyframes vt-morph-soften { 40% { filter: blur(2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

@@ -6,10 +6,10 @@ import { Disciplines } from "@/components/Disciplines";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { Process } from "@/components/Process";
-import { Reveal } from "@/components/Reveal";
 import { SelectedSpaces } from "@/components/SelectedSpaces";
 import { Sample } from "@/components/Sample";
 import { SectionHeader } from "@/components/SectionHeader";
+import { Stagger, StaggerItem } from "@/components/Stagger";
 import { StudioPreview } from "@/components/StudioPreview";
 import { materials, sections } from "@/data/studio-content";
 
@@ -28,18 +28,18 @@ export default function Home() {
               <SectionHeader {...sections.materials} />
               <Link href="/materials" className="more-link">View materials <ArrowRight size={16} /></Link>
             </div>
-            <div className="mt-7 grid grid-cols-2 gap-4 md:mt-12 md:grid-cols-4 md:gap-6">
-              {materials.map((m, i) => (
-                <Reveal key={m.id} delay={i * 0.06}>
+            <Stagger className="mt-7 grid grid-cols-2 gap-4 md:mt-12 md:grid-cols-4 md:gap-6">
+              {materials.map((m) => (
+                <StaggerItem key={m.id}>
                   <Link href={`/materials#${m.id}`} className="group block">
                     <span className="block overflow-hidden rounded-2xl">
                       <Sample material={m} className="block aspect-[1.65] w-full transition-transform duration-700 group-hover:scale-105" />
                     </span>
                     <span className="mt-3 block text-sm tracking-tight transition-colors group-hover:text-oak md:text-lg">{m.name}</span>
                   </Link>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </section>
         <StudioPreview />

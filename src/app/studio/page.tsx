@@ -3,7 +3,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CountUp } from "@/components/CountUp";
+import { Parallax } from "@/components/Parallax";
 import { Reveal } from "@/components/Reveal";
+import { Stagger, StaggerItem } from "@/components/Stagger";
+import { TextReveal } from "@/components/TextReveal";
 import { brand, projects, studio } from "@/data/studio-content";
 
 const description = "Meet Atrium, an interior design studio in Bangkok, Thailand: our story, principles, craft workshops and studios.";
@@ -21,13 +25,15 @@ export default function StudioPage() {
       <Navbar page="studio" />
       <main id="main" className="pt-[76px]">
         <section id="studio" aria-labelledby="studio-h" className="mx-auto max-w-[1320px] px-6 pb-16 pt-10 md:px-10 md:pb-24 md:pt-16">
-          <Reveal className="max-w-4xl">
-            <p className="mono-label text-ink-2">{studio.eyebrow}</p>
-            <h1 id="studio-h" className="font-display-tight mt-4 text-[clamp(2.6rem,6.2vw,5.5rem)] font-medium">{studio.heading}</h1>
-          </Reveal>
+          <div className="max-w-4xl">
+            <Reveal><p className="mono-label text-ink-2">{studio.eyebrow}</p></Reveal>
+            <TextReveal as="h1" id="studio-h" className="font-display-tight mt-4 text-[clamp(2.6rem,6.2vw,5.5rem)] font-medium">{studio.heading}</TextReveal>
+          </div>
           <div className="mt-10 grid gap-10 md:mt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[clamp(18px,2vw,28px)] bg-plaster">
-              <Image src="/images/pavilion.webp" alt="Ceramics displayed beneath a skylight in an Atrium exhibition space" fill preload quality={90} sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+              <Parallax>
+                <Image src="/images/pavilion.webp" alt="Ceramics displayed beneath a skylight in an Atrium exhibition space" fill preload quality={90} sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+              </Parallax>
             </div>
             <Reveal className="flex flex-col justify-between gap-10">
               <p className="text-lg leading-relaxed text-ink-2 md:text-xl">{studio.intro}</p>
@@ -35,7 +41,7 @@ export default function StudioPage() {
                 {studio.stats.map(s => (
                   <div key={s.label} className="border-b border-hairline py-5 odd:pr-4 even:border-l even:pl-5">
                     <dt className="mono-label text-ink-2">{s.label}</dt>
-                    <dd className="font-display-tight mt-2 text-4xl font-medium md:text-5xl">{s.value}</dd>
+                    <dd className="font-display-tight mt-2 text-4xl font-medium md:text-5xl"><CountUp value={s.value} /></dd>
                   </div>
                 ))}
               </dl>
@@ -46,16 +52,16 @@ export default function StudioPage() {
         <section aria-labelledby="principles-h" className="bg-light py-16 md:py-24">
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
             <p className="mono-label text-ink-2">Principles</p>
-            <h2 id="principles-h" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">How we work</h2>
-            <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-hairline ring-1 ring-hairline sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
+            <TextReveal as="h2" id="principles-h" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">How we work</TextReveal>
+            <Stagger as="ol" className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-hairline ring-1 ring-hairline sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
               {studio.principles.map((p, i) => (
-                <Reveal as="li" key={p.title} delay={i * 0.06} className="bg-light p-7 md:p-8">
+                <StaggerItem as="li" key={p.title} className="bg-light p-7 md:p-8">
                   <span className="mono-label text-oak">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-display-tight mt-8 text-2xl font-medium">{p.title}</h3>
                   <p className="mt-4 text-ink-2">{p.body}</p>
-                </Reveal>
+                </StaggerItem>
               ))}
-            </ol>
+            </Stagger>
           </div>
         </section>
 
@@ -64,39 +70,39 @@ export default function StudioPage() {
             <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <div>
                 <p className="mono-label text-ink-2">Craft &amp; workshops</p>
-                <h2 id="craft-h" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium">
+                <TextReveal as="h2" id="craft-h" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium">
                   Tested in light before it reaches site
-                </h2>
-                <ul className="mt-10 grid gap-4">
-                  {studio.craft.map((c, i) => (
-                    <Reveal as="li" key={c.title} delay={i * 0.06} className="rounded-2xl border border-hairline bg-light p-6">
+                </TextReveal>
+                <Stagger as="ul" className="mt-10 grid gap-4">
+                  {studio.craft.map((c) => (
+                    <StaggerItem as="li" key={c.title} className="rounded-2xl border border-hairline bg-light p-6">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <h3 className="text-xl font-medium tracking-tight">{c.title}</h3>
                         <span className="mono-label text-oak">{c.location}</span>
                       </div>
                       <p className="mt-3 text-sm leading-relaxed text-ink-2">{c.detail}</p>
-                    </Reveal>
+                    </StaggerItem>
                   ))}
-                </ul>
+                </Stagger>
               </div>
 
               <div>
                 <p className="mono-label text-ink-2">Selected recognition</p>
-                <h2 className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium">
+                <TextReveal as="h2" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium">
                   Press &amp; awards
-                </h2>
-                <ol className="mt-10 divide-y divide-hairline border-y border-hairline">
-                  {studio.recognition.map((item, i) => (
-                    <Reveal as="li" key={item.award} delay={i * 0.06} className="grid gap-1 py-5 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-4">
+                </TextReveal>
+                <Stagger as="ol" className="mt-10 divide-y divide-hairline border-y border-hairline">
+                  {studio.recognition.map((item) => (
+                    <StaggerItem as="li" key={item.award} className="grid gap-1 py-5 sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-4">
                       <span className="mono-label text-oak">{item.year}</span>
                       <div>
                         <p className="font-medium text-ink">{item.award}</p>
                         <p className="mt-0.5 text-sm text-ink-2">{item.category}</p>
                       </div>
                       <span className="mono-label text-ink-3">{item.project}</span>
-                    </Reveal>
+                    </StaggerItem>
                   ))}
-                </ol>
+                </Stagger>
               </div>
             </div>
           </div>
@@ -106,7 +112,7 @@ export default function StudioPage() {
           <div className="mx-auto grid max-w-[1320px] gap-12 px-6 md:px-10 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <p className="mono-label text-mustard">Studio</p>
-              <h2 id="offices-h" className="font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">Bangkok, Thailand</h2>
+              <TextReveal as="h2" id="offices-h" className="font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">Bangkok, Thailand</TextReveal>
               <p className="mt-6 max-w-[40ch] text-light/80">We work across Southeast Asia and take on selected projects elsewhere.</p>
               <h3 className="mono-label mt-10 text-mustard">Sectors</h3>
               <ul className="mt-4 flex flex-wrap gap-2">

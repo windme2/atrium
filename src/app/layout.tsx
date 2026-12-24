@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import "@fontsource-variable/inter/index.css";
 import { Providers } from "@/components/Providers";
 import { brand, heroImage } from "@/data/studio-content";
@@ -74,7 +75,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a
           href="#main"
@@ -82,7 +83,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Providers>{children}</Providers>
+        <Providers>
+          {/* Page-change crossfade. Lives here, not in each page: see the view-transition notes in globals.css. */}
+          <ViewTransition default="page-swap">{children}</ViewTransition>
+        </Providers>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

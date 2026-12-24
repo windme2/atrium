@@ -34,6 +34,7 @@ Atrium is a demo website for a fictional architectural interior design studio in
 **Polish**
 
 - A floating glass navbar that tracks the section you are in, a scroll-progress bar and slow, non-bouncy transitions. `prefers-reduced-motion` switches animation off.
+- Motion with a purpose, all on slow, non-bouncy easing: staggered reveals, word-by-word headline reveals, gentle image parallax, count-up stats, a page crossfade, a project card that morphs into its cover (View Transitions), subtle magnetic call-to-action buttons (mouse only, 8px at most) and drawers you can swipe closed on touch. The header stays fixed during page changes.
 - Skip link, visible focus rings, keyboard-operable menus and dialogs, and semantic landmarks throughout.
 
 ![Services](docs/services.jpg)
@@ -101,7 +102,7 @@ All variables are optional and read at build time.
 - `src/app/` holds the route folders, shared layout, global styles, `robots.txt`, icon and the error and not-found pages.
 - `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
 - `src/data/` holds all copy and project data.
-- `src/lib/motion.ts` holds the shared easing curve and class helper.
+- `src/lib/motion.ts` holds the shared easing curve, swipe-dismiss thresholds and class helper. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/layout.tsx` with its CSS in `globals.css`.
 - `public/images/` holds the project photography and the 1200×630 Open Graph image; `docs/` holds the README screenshots.
 
 ## License

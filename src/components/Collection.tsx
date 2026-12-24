@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useDragControls } from "framer-motion";
 import { Bookmark, X } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { ease, SWIPE_DISMISS } from "@/lib/motion";
 import type { Project } from "@/data/studio-content";
 import { CropImage } from "./CropImage";
 import { useCollection } from "./Providers";
@@ -16,7 +17,13 @@ export function SaveButton({ project, className = "" }: { project: Project; clas
       aria-pressed={active} aria-label={`Save ${project.name}`}
       title={active ? "Remove from saved projects" : "Save project"}
       onClick={() => toggle(project)}>
-      <motion.span key={String(active)} initial={false} whileTap={{scale:0.78}}>
+      <motion.span
+        key={String(active)}
+        initial={active ? { scale: 0.68, opacity: 0.4 } : false}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.38, ease: "easeOut" }}
+        whileTap={{ scale: 0.78 }}
+      >
         <Bookmark size={20} strokeWidth={1.5} fill={active ? "currentColor" : "none"} />
       </motion.span>
     </button>
@@ -26,17 +33,44 @@ export function SaveButton({ project, className = "" }: { project: Project; clas
 export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
   const { saved } = useCollection();
   const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const dragControls = useDragControls();
   function close() { dialog.current?.close(); }
 
   return (
     <>
       <button type="button" className="save-button relative" aria-haspopup="dialog"
         aria-label={`Saved projects (${saved.length})`} title="Saved projects"
-        onClick={() => { closeNav(); dialog.current?.showModal(); }}>
+        onClick={() => { closeNav(); setOpen(true); dialog.current?.showModal(); }}>
         <Bookmark size={20} strokeWidth={1.5} />
-        {saved.length > 0 && <span key={saved.length} className="saved-count">{saved.length}</span>}
+        {saved.length > 0 && (
+          <motion.span
+            key={saved.length}
+            className="saved-count"
+            initial={{ scale: 0.68, opacity: 0.4 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.38, ease: "easeOut" }}
+          >
+            {saved.length}
+          </motion.span>
+        )}
       </button>
-      <dialog ref={dialog} className="collection" aria-labelledby="collection-title"
+      <motion.dialog ref={dialog} className="collection" aria-labelledby="collection-title"
+        initial={false}
+        animate={{ x: open ? 0 : "100%" }}
+        transition={{ duration: 0.48, ease }}
+        onClose={() => setOpen(false)}
+        // Swipe right to dismiss. Touch and pen only: mouse drags would fight text selection.
+        drag="x"
+        dragListener={false}
+        dragControls={dragControls}
+        dragDirectionLock
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={{ left: 0, right: 0.5 }}
+        onPointerDown={event => { if (event.pointerType !== "mouse") dragControls.start(event); }}
+        onDragEnd={(_, info) => {
+          if (info.offset.x > SWIPE_DISMISS.distance || info.velocity.x > SWIPE_DISMISS.velocity) close();
+        }}
         onClick={event => { if (event.target === dialog.current) close(); }}>
         <div className="min-h-full p-6 sm:p-9">
           <div className="flex items-center justify-between">
@@ -63,7 +97,7 @@ export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
             {saved.length ? "Start a project" : "Explore projects"}
           </Link>
         </div>
-      </dialog>
+      </motion.dialog>
     </>
   );
 }

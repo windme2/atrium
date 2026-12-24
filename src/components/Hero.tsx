@@ -6,7 +6,16 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { crops, projects } from "@/data/studio-content";
 import { SaveButton } from "./Collection";
+import { Magnetic } from "./Magnetic";
 import { MonographDrawer } from "./MonographDrawer";
+import { TextReveal } from "./TextReveal";
+import { ease } from "@/lib/motion";
+
+const copy = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } };
+const copyItem = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease } },
+};
 
 const slides = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"]
   .map(id => projects.find(project => project.id === id)!);
@@ -74,12 +83,14 @@ export function Hero() {
           })}
         </motion.div>
 
-        <div className="hero-copy">
-          <p className="eyebrow">Interior design studio</p>
-          <h1>Quiet spaces<br />Lasting form</h1>
-          <p className="hero-sub">Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.</p>
-          <a href="#spaces" className="project-link">Explore projects</a>
-        </div>
+        <motion.div className="hero-copy" variants={copy} initial="hidden" animate="show">
+          <motion.p variants={copyItem} className="eyebrow">Interior design studio</motion.p>
+          <TextReveal as="h1" inherit>{"Quiet spaces\nLasting form"}</TextReveal>
+          <motion.p variants={copyItem} className="hero-sub">Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.</motion.p>
+          <motion.div variants={copyItem}>
+            <Magnetic><a href="#spaces" className="project-link">Explore projects</a></Magnetic>
+          </motion.div>
+        </motion.div>
 
         <div className="hero-controls">
           <div className="hero-pager" role="group" aria-label="Featured projects">
@@ -96,10 +107,15 @@ export function Hero() {
             <SaveButton project={project} className="hero-save" />
             <button type="button" ref={trigger} className="featured" aria-haspopup="dialog" onClick={() => setOpen(true)}>
               <span aria-live={playing ? "off" : "polite"}>
-                <span key={project.id}>
+                <motion.span
+                  key={project.id}
+                  initial={{ opacity: 0, y: 22 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.85, ease }}
+                >
                   {project.name}
                   <small>{project.location} &nbsp; / &nbsp; {project.year}</small>
-                </span>
+                </motion.span>
               </span>
             </button>
           </div>

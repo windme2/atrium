@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Parallax } from "./Parallax";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { studio } from "@/data/studio-content";
@@ -10,14 +11,16 @@ export function StudioPreview() {
     <section id="studio" aria-labelledby="studio-h" className="bg-obsidian py-12 md:py-24">
       <div className="mx-auto grid max-w-[1320px] items-center gap-8 px-6 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[clamp(18px,2vw,28px)] bg-plaster">
-          <Image
-            src="/images/pavilion.webp"
-            alt="Ceramics displayed beneath a skylight in an Atrium exhibition space"
-            fill
-            quality={90}
-            sizes="(min-width: 1024px) 700px, 100vw"
-            className="object-cover"
-          />
+          <Parallax>
+            <Image
+              src="/images/pavilion.webp"
+              alt="Ceramics displayed beneath a skylight in an Atrium exhibition space"
+              fill
+              quality={90}
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="object-cover"
+            />
+          </Parallax>
         </Reveal>
         <div>
           <div id="studio-h">

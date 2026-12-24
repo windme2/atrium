@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { TextReveal } from "./TextReveal";
 import { cn } from "@/lib/motion";
 
 interface SectionHeaderProps {
@@ -11,13 +12,15 @@ interface SectionHeaderProps {
 export function SectionHeader({ eyebrow, heading, pageTitle, className }: SectionHeaderProps) {
   const Title = pageTitle ? "h1" : "h2";
   return (
-    <Reveal className={cn("max-w-3xl", className)}>
-      <p className="mono-label inline-flex text-ink-2">
-        {eyebrow}
-      </p>
-      <Title className="section-title font-display-tight mt-3 text-[clamp(2.4rem,5vw,4.5rem)] font-medium text-ink">
+    <div className={cn("max-w-3xl", className)}>
+      <Reveal>
+        <p className="mono-label inline-flex text-ink-2">
+          {eyebrow}
+        </p>
+      </Reveal>
+      <TextReveal as={Title} className="section-title font-display-tight mt-3 text-[clamp(2.4rem,5vw,4.5rem)] font-medium text-ink">
         {heading}
-      </Title>
-    </Reveal>
+      </TextReveal>
+    </div>
   );
 }

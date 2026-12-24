@@ -8,6 +8,7 @@ import { useState, type FormEvent } from "react";
 import { useCollection } from "./Providers";
 import { SaveButton } from "./Collection";
 import { Reveal } from "./Reveal";
+import { TextReveal } from "./TextReveal";
 import { brand, commission } from "@/data/studio-content";
 import { ease } from "@/lib/motion";
 
@@ -67,12 +68,13 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
         {/* Left */}
         <Reveal className="text-light">
           <p className="mono-label inline-flex">{commission.eyebrow}</p>
-          <Title
+          <TextReveal
+            as={Title}
             id={sectionId + "-h"}
             className="font-display-tight mt-5 text-[clamp(2.6rem,5.4vw,5rem)] font-medium text-light"
           >
             {commission.headline}
-          </Title>
+          </TextReveal>
 
           <dl className="mt-10 max-w-md border-t border-white/30 [overflow-wrap:anywhere]">
             <div className="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 border-b border-white/30 py-4">

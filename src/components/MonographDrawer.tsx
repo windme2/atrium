@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { SaveButton } from "./Collection";
 import { CropImage } from "./CropImage";
 import { ProjectBody } from "./ProjectBody";
 import type { Project } from "@/data/studio-content";
-import { ease } from "@/lib/motion";
+import { ease, SWIPE_DISMISS } from "@/lib/motion";
 
 interface MonographDrawerProps {
   project: Project | null;
@@ -20,6 +20,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dragControls = useDragControls();
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -75,11 +76,22 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="monograph-title"
-            className="drawer-scroll absolute inset-y-0 right-0 flex w-full max-w-[760px] flex-col overflow-y-auto rounded-l-[2rem] border-l border-hairline bg-obsidian"
+            className="drawer-scroll absolute inset-y-0 right-0 flex w-full max-w-[760px] touch-pan-y flex-col overflow-y-auto rounded-l-[2rem] border-l border-hairline bg-obsidian"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.7, ease }}
+            // Swipe right to dismiss. Touch and pen only: mouse drags would fight text selection.
+            drag="x"
+            dragListener={false}
+            dragControls={dragControls}
+            dragDirectionLock
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={{ left: 0, right: 0.5 }}
+            onPointerDown={e => { if (e.pointerType !== "mouse") dragControls.start(e); }}
+            onDragEnd={(_, info) => {
+              if (info.offset.x > SWIPE_DISMISS.distance || info.velocity.x > SWIPE_DISMISS.velocity) onClose();
+            }}
           >
             <div className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b border-hairline bg-obsidian/90 px-6 backdrop-blur-md md:px-10">
               <p className="mono-label text-ink-2">

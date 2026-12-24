@@ -1,21 +1,23 @@
 import Image from "next/image";
 import { crops, type CropId } from "@/data/studio-content";
 import { cn } from "@/lib/motion";
+import { Parallax } from "./Parallax";
 
 interface CropImageProps {
   crop: CropId;
   sizes: string;
   className?: string;
   priority?: boolean;
+  /** Drift the image against the scroll inside its frame. */
+  parallax?: boolean;
 }
 
 /** Renders a framed crop of the project image. */
-export function CropImage({ crop, sizes, className, priority }: CropImageProps) {
+export function CropImage({ crop, sizes, className, priority, parallax }: CropImageProps) {
   const c = crops[crop];
   const origin = `${c.x}% ${c.y}%`;
-  return (
-    <div className={cn("relative overflow-hidden bg-plaster", className)}>
-      <Image
+  const image = (
+    <Image
         src={c.src}
         alt={c.caption}
         fill
@@ -24,7 +26,11 @@ export function CropImage({ crop, sizes, className, priority }: CropImageProps) 
         preload={priority}
         className="object-cover"
         style={{ objectPosition: origin, transform: `scale(${c.zoom})`, transformOrigin: origin }}
-      />
+    />
+  );
+  return (
+    <div className={cn("relative overflow-hidden bg-plaster", className)}>
+      {parallax ? <Parallax>{image}</Parallax> : image}
     </div>
   );
 }
