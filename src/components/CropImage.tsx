@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { crops, type CropId } from "@/data/studio-content";
-import { cn } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 import { Parallax } from "./Parallax";
 
 interface CropImageProps {
@@ -18,19 +18,15 @@ export function CropImage({ crop, sizes, className, priority, parallax }: CropIm
   const origin = `${c.x}% ${c.y}%`;
   const image = (
     <Image
-        src={c.src}
-        alt={c.caption}
-        fill
-        sizes={c.zoom > 1 ? "100vw" : sizes}
-        quality={90}
-        preload={priority}
-        className="object-cover"
-        style={{ objectPosition: origin, transform: `scale(${c.zoom})`, transformOrigin: origin }}
+      src={c.src}
+      alt={c.caption}
+      fill
+      sizes={c.zoom > 1 ? "100vw" : sizes}
+      quality={90}
+      preload={priority}
+      className="object-cover"
+      style={{ objectPosition: origin, transform: `scale(${c.zoom})`, transformOrigin: origin }}
     />
   );
-  return (
-    <div className={cn("relative overflow-hidden bg-plaster", className)}>
-      {parallax ? <Parallax>{image}</Parallax> : image}
-    </div>
-  );
+  return <div className={cn("relative overflow-hidden bg-plaster", className)}>{parallax ? <Parallax>{image}</Parallax> : image}</div>;
 }

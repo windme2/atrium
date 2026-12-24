@@ -3,7 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
-import { cn, ease } from "@/lib/motion";
+import { ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 interface AccordionProps {
   label: string;
@@ -24,7 +25,7 @@ export function Accordion({ label, children, className, buttonClassName, default
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(v => !v)}
         className={cn(
           "group flex w-full items-center justify-between gap-4 py-4 text-left text-sm transition-colors hover:text-oak",
           buttonClassName,
@@ -51,12 +52,7 @@ export function Accordion({ label, children, className, buttonClassName, default
             transition={{ duration: 0.42, ease }}
             className="overflow-hidden"
           >
-            <motion.div
-              initial={{ y: -6 }}
-              animate={{ y: 0 }}
-              exit={{ y: -4 }}
-              transition={{ duration: 0.36, ease }}
-            >
+            <motion.div initial={{ y: -6 }} animate={{ y: 0 }} exit={{ y: -4 }} transition={{ duration: 0.36, ease }}>
               {children}
             </motion.div>
           </motion.div>

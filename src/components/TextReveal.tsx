@@ -28,9 +28,7 @@ interface TextRevealProps {
 export function TextReveal({ as = "h2", id, className, children, inherit }: TextRevealProps) {
   const Tag = motion[as];
   const lines = children.split("\n").map(line => line.split(" "));
-  const trigger = inherit
-    ? {}
-    : { initial: "hidden", whileInView: "show", viewport: { once: true, margin: "0px 0px -8% 0px" } };
+  const trigger = inherit ? {} : { initial: "hidden", whileInView: "show", viewport: { once: true, margin: "0px 0px -8% 0px" } };
   return (
     <Tag id={id} className={className} variants={container} {...trigger}>
       <span className="sr-only">{children.replace(/\n/g, " ")}</span>

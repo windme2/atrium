@@ -21,7 +21,9 @@ export function Providers({ children }: { children: ReactNode }) {
       try {
         const ids = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
         if (Array.isArray(ids)) setSaved(projects.filter(p => ids.includes(p.id)));
-      } catch { /* Browsing with storage disabled still supports session saves. */ }
+      } catch {
+        /* Browsing with storage disabled still supports session saves. */
+      }
     }
     restore();
     window.addEventListener("storage", restore);
@@ -35,7 +37,9 @@ export function Providers({ children }: { children: ReactNode }) {
     setSaved(next);
     try {
       localStorage.setItem(storageKey, JSON.stringify(next.map(p => p.id)));
-    } catch { /* Keep in memory. */ }
+    } catch {
+      /* Keep in memory. */
+    }
   }
 
   return (

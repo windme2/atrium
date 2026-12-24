@@ -17,8 +17,9 @@ const copyItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.85, ease } },
 };
 
-const slides = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"]
-  .map(id => projects.find(project => project.id === id)!);
+const slides = ["sathorn-boardroom", "ledge-house", "ember-ash-dining", "tie-rod-pavilion"].map(id =>
+  projects.find(project => project.id === id)!,
+);
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -58,7 +59,9 @@ export function Hero() {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
         }}
-        onTouchStart={e => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+        onTouchStart={e => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }}
         onTouchEnd={e => {
           const delta = touch.current.x - e.changedTouches[0].clientX;
           if (Math.abs(delta) > Math.max(65, Math.abs(touch.current.y - e.changedTouches[0].clientY))) move(Math.sign(delta));
@@ -84,24 +87,49 @@ export function Hero() {
         </motion.div>
 
         <motion.div className="hero-copy" variants={copy} initial="hidden" animate="show">
-          <motion.p variants={copyItem} className="eyebrow">Interior design studio</motion.p>
-          <TextReveal as="h1" inherit>{"Quiet spaces\nLasting form"}</TextReveal>
-          <motion.p variants={copyItem} className="hero-sub">Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.</motion.p>
+          <motion.p variants={copyItem} className="eyebrow">
+            Interior design studio
+          </motion.p>
+          <TextReveal as="h1" inherit>
+            {"Quiet spaces\nLasting form"}
+          </TextReveal>
+          <motion.p variants={copyItem} className="hero-sub">
+            Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.
+          </motion.p>
           <motion.div variants={copyItem}>
-            <Magnetic><a href="#spaces" className="project-link">Explore projects</a></Magnetic>
+            <Magnetic>
+              <a href="#spaces" className="project-link">
+                Explore projects
+              </a>
+            </Magnetic>
           </motion.div>
         </motion.div>
 
         <div className="hero-controls">
           <div className="hero-pager" role="group" aria-label="Featured projects">
-            <span className="count" aria-hidden>{String(index + 1).padStart(2, "0")}<i>/</i>{String(slides.length).padStart(2, "0")}</span>
+            <span className="count" aria-hidden>
+              {String(index + 1).padStart(2, "0")}
+              <i>/</i>
+              {String(slides.length).padStart(2, "0")}
+            </span>
             <div className="ticks">
               {slides.map((s, i) => (
-                <button key={s.id} type="button" aria-label={`Show ${s.name}`} aria-current={i === index} className={i === index ? "on" : undefined} onClick={() => setIndex(i)} />
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Show ${s.name}`}
+                  aria-current={i === index}
+                  className={i === index ? "on" : undefined}
+                  onClick={() => setIndex(i)}
+                />
               ))}
             </div>
-            <button type="button" className="step" aria-label="Previous project" onClick={() => move(-1)}><ArrowLeft aria-hidden /></button>
-            <button type="button" className="step" aria-label="Next project" onClick={() => move(1)}><ArrowRight aria-hidden /></button>
+            <button type="button" className="step" aria-label="Previous project" onClick={() => move(-1)}>
+              <ArrowLeft aria-hidden />
+            </button>
+            <button type="button" className="step" aria-label="Next project" onClick={() => move(1)}>
+              <ArrowRight aria-hidden />
+            </button>
           </div>
           <div className="ml-auto flex items-center gap-4">
             <SaveButton project={project} className="hero-save" />
@@ -114,7 +142,9 @@ export function Hero() {
                   transition={{ duration: 0.85, ease }}
                 >
                   {project.name}
-                  <small>{project.location} &nbsp; / &nbsp; {project.year}</small>
+                  <small>
+                    {project.location} &nbsp; / &nbsp; {project.year}
+                  </small>
                 </motion.span>
               </span>
             </button>

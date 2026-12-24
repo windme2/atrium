@@ -23,7 +23,9 @@ export function CountUp({ value }: { value: string }) {
     const controls = animate(0, target, {
       duration: 1.6,
       ease,
-      onUpdate: v => { el.textContent = Math.round(v) + suffix; },
+      onUpdate: v => {
+        el.textContent = Math.round(v) + suffix;
+      },
     });
     return () => controls.stop();
   }, [inView, counts, target, suffix]);
@@ -32,7 +34,9 @@ export function CountUp({ value }: { value: string }) {
   return (
     <>
       <span className="sr-only">{value}</span>
-      <span ref={ref} aria-hidden className="tabular-nums">{value}</span>
+      <span ref={ref} aria-hidden className="tabular-nums">
+        {value}
+      </span>
     </>
   );
 }

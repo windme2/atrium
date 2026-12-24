@@ -25,7 +25,10 @@ export function Magnetic({ children, max = 8, className }: MagneticProps) {
   const sy = useSpring(y, spring);
 
   const clamp = (v: number) => Math.max(-max, Math.min(max, v));
-  const reset = () => { x.set(0); y.set(0); };
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
     <motion.span

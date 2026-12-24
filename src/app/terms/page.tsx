@@ -17,8 +17,8 @@ const sections: LegalSection[] = [
     title: "About these terms",
     body: (
       <p>
-        These terms apply to your use of this website, operated by {legal.company} (“Atrium”, “we”, “us”). By using the site you
-        agree to them. If you do not agree, please do not use the site.
+        These terms apply to your use of this website, operated by {legal.company} (“Atrium”, “we”, “us”). By using the site you agree to
+        them. If you do not agree, please do not use the site.
       </p>
     ),
   },
@@ -27,8 +27,8 @@ const sections: LegalSection[] = [
     title: "Demonstration website",
     body: (
       <p>
-        This website is a demonstration. The enquiry form does not send or store messages, and submitting it does not create any
-        request, booking or agreement with Atrium. Studio details, figures and people shown may be illustrative.
+        This website is a demonstration. The enquiry form does not send or store messages, and submitting it does not create any request,
+        booking or agreement with Atrium. Studio details, figures and people shown may be illustrative.
       </p>
     ),
   },
@@ -54,12 +54,12 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          All content on this site, including text, photographs, drawings, visualisations, the Atrium name and logo, and the site
-          design, belongs to Atrium or its licensors and is protected by copyright and trademark law.
+          All content on this site, including text, photographs, drawings, visualisations, the Atrium name and logo, and the site design,
+          belongs to Atrium or its licensors and is protected by copyright and trademark law.
         </p>
         <p>
-          You may view and share links to pages for personal, non-commercial reference, such as discussing a project with us. You may
-          not copy, modify, republish, train AI models on, or commercially use any content without our written permission.
+          You may view and share links to pages for personal, non-commercial reference, such as discussing a project with us. You may not
+          copy, modify, republish, train AI models on, or commercially use any content without our written permission.
         </p>
         <p>Some images are marked as AI concept visualisations. They illustrate design intent and do not show completed, built spaces.</p>
       </>
@@ -79,15 +79,20 @@ const sections: LegalSection[] = [
   {
     id: "links",
     title: "Third-party links",
-    body: <p>Links to other websites, such as social media profiles, are provided for convenience. We are not responsible for their content or privacy practices.</p>,
+    body: (
+      <p>
+        Links to other websites, such as social media profiles, are provided for convenience. We are not responsible for their content or
+        privacy practices.
+      </p>
+    ),
   },
   {
     id: "disclaimer",
     title: "Disclaimer",
     body: (
       <p>
-        We aim to keep the site accurate and available, but it is provided “as is” and “as available”. To the extent permitted by
-        law, we make no warranty that it will be uninterrupted, error-free or free of harmful components.
+        We aim to keep the site accurate and available, but it is provided “as is” and “as available”. To the extent permitted by law, we
+        make no warranty that it will be uninterrupted, error-free or free of harmful components.
       </p>
     ),
   },
@@ -97,28 +102,37 @@ const sections: LegalSection[] = [
     body: (
       <p>
         To the extent permitted by Thai law, Atrium is not liable for indirect or consequential loss, or for loss of profit, data or
-        opportunity, arising from your use of the site or reliance on its content. Nothing in these terms limits liability that
-        cannot be limited by law, including liability for fraud, wilful misconduct or gross negligence.
+        opportunity, arising from your use of the site or reliance on its content. Nothing in these terms limits liability that cannot be
+        limited by law, including liability for fraud, wilful misconduct or gross negligence.
       </p>
     ),
   },
   {
     id: "privacy",
     title: "Privacy",
-    body: <p>Our <Link href="/privacy">Privacy Policy</Link> explains how we handle personal data under the PDPA.</p>,
+    body: (
+      <p>
+        Our <Link href="/privacy">Privacy Policy</Link> explains how we handle personal data under the PDPA.
+      </p>
+    ),
   },
   {
     id: "law",
     title: "Governing law",
-    body: <p>These terms are governed by the laws of the Kingdom of Thailand. The courts of Bangkok have exclusive jurisdiction over any dispute arising from them.</p>,
+    body: (
+      <p>
+        These terms are governed by the laws of the Kingdom of Thailand. The courts of Bangkok have exclusive jurisdiction over any dispute
+        arising from them.
+      </p>
+    ),
   },
   {
     id: "changes",
     title: "Changes and contact",
     body: (
       <p>
-        We may update these terms by posting a new version on this page. Continued use of the site after an update means you accept
-        the revised terms. Questions? Email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        We may update these terms by posting a new version on this page. Continued use of the site after an update means you accept the
+        revised terms. Questions? Email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
       </p>
     ),
   },

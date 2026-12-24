@@ -6,7 +6,11 @@ export const metadata = {
   title: "Projects",
   description: "Explore Atrium interiors for homes, workplaces, restaurants and exhibitions.",
   alternates: { canonical: "/projects" },
-  openGraph: { title: "Projects · Atrium", url: "/projects", description: "Explore Atrium interiors for homes, workplaces, restaurants and exhibitions." },
+  openGraph: {
+    title: "Projects · Atrium",
+    url: "/projects",
+    description: "Explore Atrium interiors for homes, workplaces, restaurants and exhibitions.",
+  },
 };
 
 export default function ProjectsPage() {

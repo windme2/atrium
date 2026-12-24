@@ -8,9 +8,14 @@ import { CollectionMenu } from "./Collection";
 import { ScrollProgress } from "./ScrollProgress";
 import { Wordmark } from "./Wordmark";
 import { brand, nav } from "@/data/studio-content";
-import { cn, ease } from "@/lib/motion";
+import { ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
-export function Navbar({ page = "home" }: { page?: "home" | "projects" | "services" | "studio" | "materials" | "contact" | "legal" | "none" }) {
+export function Navbar({
+  page = "home",
+}: {
+  page?: "home" | "projects" | "services" | "studio" | "materials" | "contact" | "legal" | "none";
+}) {
   const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -43,8 +48,13 @@ export function Navbar({ page = "home" }: { page?: "home" | "projects" | "servic
       const nodes = [toggleRef.current, ...panel.querySelectorAll<HTMLElement>("a[href]")].filter((n): n is HTMLElement => !!n);
       const first = nodes[0];
       const last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     const wide = window.matchMedia("(min-width: 1024px)");
     const onWide = () => wide.matches && setOpen(false);
@@ -59,8 +69,7 @@ export function Navbar({ page = "home" }: { page?: "home" | "projects" | "servic
     };
   }, [open]);
 
-  const destination = (item: (typeof nav)[number]) =>
-    page === "home" && item.route === "/contact" ? item.href : item.route;
+  const destination = (item: (typeof nav)[number]) => (page === "home" && item.route === "/contact" ? item.href : item.route);
   const startHref = page === "home" ? "#commission" : "/contact";
   const onDark = page === "home" && !pastHero && !open;
 
@@ -70,7 +79,11 @@ export function Navbar({ page = "home" }: { page?: "home" | "projects" | "servic
       <div className="nav-row">
         <Wordmark onClick={() => setOpen(false)} />
         <nav aria-label="Primary" className="hidden lg:flex gap-5 xl:gap-9">
-          {nav.map(item => <Link key={item.href} href={destination(item)} aria-current={page !== "home" && item.route === "/" + page ? "page" : undefined}>{item.label}</Link>)}
+          {nav.map(item => (
+            <Link key={item.href} href={destination(item)} aria-current={page !== "home" && item.route === "/" + page ? "page" : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <div className="flex items-center gap-3">
           <CollectionMenu closeNav={() => setOpen(false)} />
@@ -84,7 +97,7 @@ export function Navbar({ page = "home" }: { page?: "home" | "projects" | "servic
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen(v => !v)}
           >
             <motion.span
               key={open ? "close" : "open"}
@@ -163,7 +176,9 @@ export function Navbar({ page = "home" }: { page?: "home" | "projects" | "servic
                 <div className="col-span-2 min-w-0">
                   <dt className="mono-label text-ink-3">Email</dt>
                   <dd className="mt-1.5 [overflow-wrap:anywhere]">
-                    <a href={`mailto:${brand.email}`} className="underline decoration-hairline underline-offset-4">{brand.email}</a>
+                    <a href={`mailto:${brand.email}`} className="underline decoration-hairline underline-offset-4">
+                      {brand.email}
+                    </a>
                   </dd>
                 </div>
                 <div>

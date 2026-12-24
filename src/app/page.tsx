@@ -26,10 +26,12 @@ export default function Home() {
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeader {...sections.materials} />
-              <Link href="/materials" className="more-link">View materials <ArrowRight size={16} /></Link>
+              <Link href="/materials" className="more-link">
+                View materials <ArrowRight size={16} />
+              </Link>
             </div>
             <Stagger className="mt-7 grid grid-cols-2 gap-4 md:mt-12 md:grid-cols-4 md:gap-6">
-              {materials.map((m) => (
+              {materials.map(m => (
                 <StaggerItem key={m.id}>
                   <Link href={`/materials#${m.id}`} className="group block">
                     <span className="block overflow-hidden rounded-2xl">

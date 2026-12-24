@@ -50,7 +50,7 @@ const jsonLd = {
       logo: `${brand.siteUrl}/atrium.svg`,
       email: brand.email,
       foundingDate: String(brand.founded),
-      sameAs: brand.socials.map((s) => s.href),
+      sameAs: brand.socials.map(s => s.href),
     },
     {
       "@type": ["ProfessionalService", "LocalBusiness"],
@@ -87,10 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Page-change crossfade. Lives here, not in each page: see the view-transition notes in globals.css. */}
           <ViewTransition default="page-swap">{children}</ViewTransition>
         </Providers>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

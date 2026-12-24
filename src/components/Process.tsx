@@ -5,13 +5,13 @@ import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { SectionHeader } from "./SectionHeader";
 import { processSteps, sections } from "@/data/studio-content";
-import { cn, ease } from "@/lib/motion";
+import { ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 export function Process() {
   const [active, setActive] = useState(0);
   const step = processSteps[active];
-  const move = (delta: number) =>
-    setActive((i) => (i + delta + processSteps.length) % processSteps.length);
+  const move = (delta: number) => setActive(i => (i + delta + processSteps.length) % processSteps.length);
 
   return (
     <section id="process" className="bg-obsidian py-12 md:py-24" aria-labelledby="process-h">
@@ -20,9 +20,7 @@ export function Process() {
           <div id="process-h">
             <SectionHeader eyebrow={sections.process.eyebrow} heading={sections.process.heading} />
           </div>
-          <p className="mono-label text-ink-2">
-            Select a stage to view deliverables
-          </p>
+          <p className="mono-label text-ink-2">Select a stage to view deliverables</p>
         </div>
 
         <div className="mt-7 md:mt-14">
@@ -99,9 +97,7 @@ export function Process() {
                       >
                         {s.title}
                       </span>
-                      <span className="mono-label mt-4 block text-ink-3">
-                        {on ? "Viewing details" : `View stage · ${s.timeline}`}
-                      </span>
+                      <span className="mono-label mt-4 block text-ink-3">{on ? "Viewing details" : `View stage · ${s.timeline}`}</span>
                     </div>
                   </button>
                 </li>
@@ -111,7 +107,11 @@ export function Process() {
         </div>
 
         {/* Spec strip */}
-        <div id="process-detail" aria-live="polite" className="mt-5 overflow-hidden rounded-[1.75rem] bg-light ring-1 ring-hairline md:mt-8">
+        <div
+          id="process-detail"
+          aria-live="polite"
+          className="mt-5 overflow-hidden rounded-[1.75rem] bg-light ring-1 ring-hairline md:mt-8"
+        >
           <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3.5 md:px-8 md:py-4">
             <p className="mono-label text-oak">
               Stage {String(active + 1).padStart(2, "0")} of {String(processSteps.length).padStart(2, "0")} · {step.title}
@@ -150,12 +150,10 @@ export function Process() {
                 <dd className="mt-1.5 text-xl text-ink md:mt-2">{step.timeline}</dd>
               </div>
               <div className="border-t border-hairline p-5 md:border-t-0 md:p-8">
-                <dt className="mono-label text-ink-3">
-                  DELIVERABLES
-                </dt>
+                <dt className="mono-label text-ink-3">DELIVERABLES</dt>
                 <dd>
                   <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                    {step.deliverables.map((d) => (
+                    {step.deliverables.map(d => (
                       <li key={d} className="text-[0.95rem] text-ink-2">
                         · {d}
                       </li>

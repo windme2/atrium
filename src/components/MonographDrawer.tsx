@@ -88,7 +88,9 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
             dragDirectionLock
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={{ left: 0, right: 0.5 }}
-            onPointerDown={e => { if (e.pointerType !== "mouse") dragControls.start(e); }}
+            onPointerDown={e => {
+              if (e.pointerType !== "mouse") dragControls.start(e);
+            }}
             onDragEnd={(_, info) => {
               if (info.offset.x > SWIPE_DISMISS.distance || info.velocity.x > SWIPE_DISMISS.velocity) onClose();
             }}
@@ -117,16 +119,17 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
             />
 
             <div className="px-6 pb-16 pt-10 md:px-10">
-              <h2
-                id="monograph-title"
-                className="font-display-tight text-[clamp(2.2rem,4.5vw,3.5rem)] font-medium text-ink"
-              >
+              <h2 id="monograph-title" className="font-display-tight text-[clamp(2.2rem,4.5vw,3.5rem)] font-medium text-ink">
                 {project.name}
               </h2>
               <ProjectBody project={project} heading="h3" onNavigate={onClose} />
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={`/projects/${project.id}`} onClick={onClose} className="inline-block rounded-full bg-deep px-6 py-3 text-light">View full project</Link>
-                <Link href="#commission" onClick={onClose} className="inline-block rounded-full border border-deep px-6 py-3">Start a project</Link>
+                <Link href={`/projects/${project.id}`} onClick={onClose} className="inline-block rounded-full bg-deep px-6 py-3 text-light">
+                  View full project
+                </Link>
+                <Link href="#commission" onClick={onClose} className="inline-block rounded-full border border-deep px-6 py-3">
+                  Start a project
+                </Link>
               </div>
             </div>
           </motion.div>

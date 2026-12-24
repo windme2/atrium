@@ -205,6 +205,7 @@ export interface Project {
   materials: readonly [MaterialId, string, string][];
   lighting: { temperature: string; note: string };
   duration: string;
+  durationScope?: "build";
   preview: CropId;
   gallery: readonly CropId[];
 }
@@ -239,15 +240,18 @@ export const projects: readonly Project[] = [
     highlights: [
       {
         title: "Acoustic glass threshold",
-        detail: "Double-glazed 25 mm blackened-steel partitions isolate executive meetings from the open floor while keeping natural daylight deep inside the plan.",
+        detail:
+          "Double-glazed 25 mm blackened-steel partitions isolate executive meetings from the open floor while keeping natural daylight deep inside the plan.",
       },
       {
         title: "Concealed table technology",
-        detail: "Power, HDMI and conference microphones sit flush beneath flush-cut oak hatches, keeping the 5.4 metre tabletop completely free of clutter.",
+        detail:
+          "Power, HDMI and conference microphones sit flush beneath flush-cut oak hatches, keeping the 5.4 metre tabletop completely free of clutter.",
       },
       {
         title: "Dusk-calibrated lighting",
-        detail: "A custom linear pendant washes faces softly at 2700K while wall washers graze the tie-rod concrete, eliminating screen reflections.",
+        detail:
+          "A custom linear pendant washes faces softly at 2700K while wall washers graze the tie-rod concrete, eliminating screen reflections.",
       },
     ],
     technical: [
@@ -301,7 +305,8 @@ export const projects: readonly Project[] = [
       },
       {
         title: "Glare-free lime plaster",
-        detail: "Mineral plaster finished by hand absorbs harsh specular reflections and softens the shifting leaf shadows from the courtyard.",
+        detail:
+          "Mineral plaster finished by hand absorbs harsh specular reflections and softens the shifting leaf shadows from the courtyard.",
       },
       {
         title: "Garden-first sightlines",
@@ -313,8 +318,7 @@ export const projects: readonly Project[] = [
       { label: "Lighting strategy", value: "100% indirect cove, floor and table lighting at 2700K for calm evening transition." },
       { label: "Joinery tolerance", value: "1.5 mm shadow-gap reveals milled in Gifu and assembled on site." },
     ],
-    outcome:
-      "Transformed a tight urban site into a sunlit, quiet family home where daylight and seasonal garden views lead every room.",
+    outcome: "Transformed a tight urban site into a sunlit, quiet family home where daylight and seasonal garden views lead every room.",
     materials: [
       ["oak", "57.3% 61.7%", "628%"],
       ["steel", "90.0% 22.1%", "1125%"],
@@ -410,7 +414,8 @@ export const projects: readonly Project[] = [
     highlights: [
       {
         title: "Deep daylight oculus",
-        detail: "Thick cast-concrete roof edges frame the tree canopy and turn tropical sunlight into a slow-moving sundial across the gallery.",
+        detail:
+          "Thick cast-concrete roof edges frame the tree canopy and turn tropical sunlight into a slow-moving sundial across the gallery.",
       },
       {
         title: "Single-harvest oak plinths",
@@ -426,14 +431,14 @@ export const projects: readonly Project[] = [
       { label: "Floor reflectance", value: "Honed matte screed tuned to lift shadow detail around low vessels without glare." },
       { label: "Demountable system", value: "Bolted steel grid and dry-pinned oak plinths engineered for 48-hour pack-down." },
     ],
-    outcome:
-      "Hosted over 34,000 visitors across the biennale season and was relocated intact as a permanent craft gallery in Chiang Mai.",
+    outcome: "Hosted over 34,000 visitors across the biennale season and was relocated intact as a permanent craft gallery in Chiang Mai.",
     materials: [
       ["concrete", "2.0% 34.6%", "568%"],
       ["oak", "50.0% 73.2%", "1286%"],
     ],
     lighting: { temperature: "3000K", note: "Track-free; light is recessed into the steel grid for gallery-grade neutrality." },
     duration: "18 weeks",
+    durationScope: "build",
     preview: "pavilion",
     gallery: ["pavilion", "pavilionSkylight", "pavilionVessels", "pavilionTieHoles", "pavilionVista"],
   },
@@ -523,7 +528,8 @@ export const projects: readonly Project[] = [
     highlights: [
       {
         title: "Sunken conversation pit",
-        detail: "Stepping down 450 mm brings eye level flush with the courtyard soil and ferns, turning the garden into an active living wall.",
+        detail:
+          "Stepping down 450 mm brings eye level flush with the courtyard soil and ferns, turning the garden into an active living wall.",
       },
       {
         title: "Passive tropical cooling",
@@ -539,8 +545,7 @@ export const projects: readonly Project[] = [
       { label: "Moisture protection", value: "Breathable matte silane concrete seal prevents tropical dampness without sheen." },
       { label: "Drainage & planting", value: "Sub-grade gravel retention bed with native shade-tolerant ferns and moss." },
     ],
-    outcome:
-      "Cut daytime cooling load significantly and gave the homeowners a quiet tropical sanctuary steps from Sukhumvit.",
+    outcome: "Cut daytime cooling load significantly and gave the homeowners a quiet tropical sanctuary steps from Sukhumvit.",
     materials: [
       ["concrete", "13.2% 69.5%", "581%"],
       ["oak", "10.8% 39.0%", "1125%"],
@@ -672,11 +677,13 @@ export const faq: readonly FaqItem[] = [
   {
     question: "How long does a project take?",
     answer:
-      "From first brief to handover, roughly 24 to 59 weeks. The four stages run 2–3 weeks of brief and site study, 4–6 weeks of concept, 6–10 weeks of technical drawings and 12–40 weeks on site. Most of the spread comes from the size of the build.",
+      "Allow roughly 24 to 59 weeks for a full-scope project, from the first brief through handover. The four stages run 2–3 weeks of brief and site study, 4–6 weeks of concept, 6–10 weeks of technical drawings and 12–40 weeks on site. We confirm the schedule based on the scope and size of the build.",
   },
   {
     question: "What happens after I send a brief?",
-    answer: `We reply within ${brand.responseSla.toLowerCase()}. A short conversation about location, timeline and ambitions comes first; if we are a good fit, the next step is a brief and site study.`,
+    answer: brand.inquiryEndpoint
+      ? `We reply within ${brand.responseSla.toLowerCase()}. We start with a short conversation about location, timeline and ambitions. If we are a good fit, the next step is a brief and site study.`
+      : "In this demo, the contact form prepares a preview of your brief and lets you download it as a text file. Your details stay in your browser.",
   },
   {
     question: "How do you handle budget?",
@@ -695,7 +702,8 @@ export const faq: readonly FaqItem[] = [
   },
   {
     question: "Which kinds of space do you design?",
-    answer: "Corporate workplaces, private residences, restaurants and bars, hotels and members' clubs, galleries and exhibitions, and retail flagships.",
+    answer:
+      "Corporate workplaces, private residences, restaurants and bars, hotels and members' clubs, galleries and exhibitions, and retail flagships.",
   },
   {
     question: "Do you work outside Bangkok?",
@@ -762,17 +770,20 @@ export const studio = {
     {
       title: "Material archive",
       location: "Bangkok studio",
-      detail: "Over 400 full-scale stone, lime plaster, cast concrete, timber and wool samples tested under 2700K and daylight lamps before specification.",
+      detail:
+        "Over 400 full-scale stone, lime plaster, cast concrete, timber and wool samples tested under 2700K and daylight lamps before specification.",
     },
     {
       title: "Timber & steel workshops",
       location: "Gifu & Bangkok",
-      detail: "Direct partnerships with family-run millwork and blackened-steel fabricators allow us to prototype 1:1 joints before site installation.",
+      detail:
+        "Direct partnerships with family-run millwork and blackened-steel fabricators allow us to prototype 1:1 joints before site installation.",
     },
     {
       title: "Lighting mock-up bay",
       location: "In-house darkroom",
-      detail: "Every pendant, cove and wall-washer is tested against the project's actual concrete or plaster sample to verify glare and shadow falloff.",
+      detail:
+        "Every pendant, cove and wall-washer is tested against the project's actual concrete or plaster sample to verify glare and shadow falloff.",
     },
   ],
   recognition: [
@@ -781,10 +792,15 @@ export const studio = {
     { year: "2024", award: "Wallpaper* Design Directory", category: "Hospitality Interiors", project: "Ember & Ash Dining" },
     { year: "2024", award: "ASA Architectural Design Award", category: "Exhibition & Cultural", project: "Tie-Rod Pavilion" },
   ],
-  offices: [
-    { city: "Bangkok", address: brand.address, note: "Head studio, material library and model workshop." },
+  offices: [{ city: "Bangkok", address: brand.address, note: "Head studio, material library and model workshop." }],
+  sectors: [
+    "Corporate workplaces",
+    "Private residences",
+    "Restaurants & bars",
+    "Hotels & members' clubs",
+    "Galleries & exhibitions",
+    "Retail flagships",
   ],
-  sectors: ["Corporate workplaces", "Private residences", "Restaurants & bars", "Hotels & members' clubs", "Galleries & exhibitions", "Retail flagships"],
 } as const;
 
 /* ------------------------------------------------------------------ */

@@ -8,7 +8,8 @@ import { CropImage } from "./CropImage";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { crops, disciplines, engagementModels, sections } from "@/data/studio-content";
-import { cn, ease } from "@/lib/motion";
+import { ease } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 export function Disciplines({ standalone = false }: { standalone?: boolean }) {
   const [active, setActive] = useState(0);
@@ -58,9 +59,7 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
                       className="absolute inset-0 rounded-full bg-deep"
                     />
                   )}
-                  <span className="relative z-10">
-                    {d.shortTitle}
-                  </span>
+                  <span className="relative z-10">{d.shortTitle}</span>
                 </button>
               );
             })}
@@ -86,9 +85,7 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="block text-xl font-medium tracking-tight text-ink">
-                      {d.title}
-                    </span>
+                    <span className="block text-xl font-medium tracking-tight text-ink">{d.title}</span>
                     <span
                       aria-hidden
                       className={cn(
@@ -97,9 +94,7 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
                       )}
                     />
                   </div>
-                  <span className="mt-2 block text-sm leading-relaxed text-ink-2">
-                    {d.subtitle}
-                  </span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-2">{d.subtitle}</span>
                 </button>
               );
             })}
@@ -130,11 +125,7 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
                     transition={{ duration: 0.75, ease }}
                     className="h-full w-full"
                   >
-                    <CropImage
-                      crop={current.image}
-                      sizes="(min-width: 1024px) 660px, 100vw"
-                      className="h-full w-full"
-                    />
+                    <CropImage crop={current.image} sizes="(min-width: 1024px) 660px, 100vw" className="h-full w-full" />
                   </motion.div>
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/85 via-deep/35 to-transparent p-4 pt-12 text-light md:p-8 md:pt-16">
                     <p className="mono-label text-mustard">Ideal for</p>
@@ -145,19 +136,15 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
 
                 <div className="flex flex-col justify-between p-5 sm:p-7 md:p-10 lg:p-12">
                   <div>
-                    <p className="mono-label text-oak">
-                      {current.title}
-                    </p>
+                    <p className="mono-label text-oak">{current.title}</p>
                     <h3 className="font-display-tight mt-2.5 text-[clamp(1.5rem,3vw,2.65rem)] font-medium text-ink md:mt-4">
                       {current.subtitle}
                     </h3>
-                    <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-ink-2 md:mt-4 md:text-base">
-                      {current.description}
-                    </p>
+                    <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-ink-2 md:mt-4 md:text-base">{current.description}</p>
 
                     <p className="mono-label mt-5 text-ink-3 md:mt-8">What’s included</p>
                     <ul className="mt-2.5 divide-y divide-hairline md:mt-4 md:grid md:grid-cols-2 md:gap-3 md:divide-y-0">
-                      {current.items.map((item) => (
+                      {current.items.map(item => (
                         <li
                           key={item}
                           className="flex items-start gap-2.5 py-2.5 text-sm leading-snug text-ink md:rounded-xl md:bg-obsidian/70 md:p-3.5 md:ring-1 md:ring-hairline/70"
@@ -194,11 +181,8 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
           aria-label="Ways to work with Atrium"
           className="mt-4 divide-y divide-hairline overflow-hidden rounded-2xl border border-hairline bg-obsidian/75 md:mt-8 md:grid md:grid-cols-3 md:gap-4 md:divide-y-0 md:overflow-visible md:border-0 md:bg-transparent"
         >
-          {engagementModels.map((m) => (
-            <li
-              key={m.label}
-              className="px-4 py-3.5 md:rounded-2xl md:border md:border-hairline md:bg-obsidian/75 md:px-6 md:py-5"
-            >
+          {engagementModels.map(m => (
+            <li key={m.label} className="px-4 py-3.5 md:rounded-2xl md:border md:border-hairline md:bg-obsidian/75 md:px-6 md:py-5">
               <p className="mono-label text-oak">{m.label}</p>
               <p className="mt-1 text-xs text-ink-2 md:mt-1.5 md:text-sm">{m.detail}</p>
             </li>

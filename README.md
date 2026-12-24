@@ -17,7 +17,7 @@ Atrium is a demo website for a fictional architectural interior design studio in
 - The home page opens on a slideshow of four projects that advances on its own and can be paged by hand.
 - The home page runs in order: hero, selected projects, services, process, materials, a short studio introduction and the contact form.
 - **Selected projects** previews three pairs of work; `/projects` lists all six and filters by type (workspace, residential, hospitality, exhibition).
-- Each project has its own statically generated page with key facts, the design concept, annotated design notes, the materials used, a gallery and links to the previous and next project.
+- Each project has its own statically generated page with key facts, the design concept, annotated design notes, the materials used, a gallery of detail crops and links to the previous and next project.
 - Save any project to your **collection** from a card or its page. The collection persists in the browser and is attached to your enquiry as inspiration.
 
 **Materials, services and process**
@@ -29,15 +29,14 @@ Atrium is a demo website for a fictional architectural interior design studio in
 **Enquire and trust**
 
 - The contact form builds a plain-text brief in the browser that you can read and download. Set an endpoint and the same form submits for real.
+- An eight-question FAQ on `/services` and `/contact` covers timeline, budget, scope, working outside Bangkok and visiting the material library, with `FAQPage` structured data.
 - `/studio` covers the story, principles, craft, recognition and the Bangkok studio. `/privacy` and `/terms` are PDPA-style pages with a table of contents.
 
 **Polish**
 
-- A floating glass navbar that tracks the section you are in, a scroll-progress bar and slow, non-bouncy transitions. `prefers-reduced-motion` switches animation off.
-- Motion with a purpose, all on slow, non-bouncy easing: staggered reveals, word-by-word headline reveals, gentle image parallax, count-up stats, a page crossfade, a project card that morphs into its cover (View Transitions), subtle magnetic call-to-action buttons (mouse only, 8px at most) and drawers you can swipe closed on touch. The header stays fixed during page changes.
+- A floating glass navbar that tracks the section you are in, plus a scroll-progress bar.
+- Motion with a purpose, all on slow, non-bouncy easing: staggered reveals, word-by-word headline reveals, gentle image parallax, count-up stats, a page crossfade, a project card that morphs into its cover (View Transitions), subtle magnetic call-to-action buttons (mouse only, 8px at most) and drawers you can swipe closed on touch. The header stays fixed during page changes. `prefers-reduced-motion` switches animation off.
 - Skip link, visible focus rings, keyboard-operable menus and dialogs, and semantic landmarks throughout.
-
-![Services](docs/services.jpg)
 
 ## Tech stack
 
@@ -46,11 +45,11 @@ Atrium is a demo website for a fictional architectural interior design studio in
 | Framework | Next.js 16 (App Router, Turbopack, Cache Components, Partial Prefetching) and React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Animation | Motion (`framer-motion`) |
+| Animation | Motion (`framer-motion`) and React View Transitions for page changes |
 | Icons | `lucide-react` |
 | Typography | Inter Variable, self-hosted through Fontsource, so no font requests leave the site |
 
-The studio, its people, its address, the legal entity and every project are fictional. Photographs are placeholders.
+The studio, its address, the legal entity and every project are fictional. The imagery is AI-generated: each project is one visualisation, and its gallery is a set of detail crops of that image, labelled as such on the page.
 
 ## Getting started
 
@@ -70,8 +69,9 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm start` | Serve the production build |
 | `pnpm lint` | Lint with ESLint |
 | `pnpm typecheck` | Type-check with TypeScript |
+| `pnpm format` | Format with Prettier (`pnpm format:check` only checks) |
 
-There is no test suite yet. `pnpm lint`, `pnpm typecheck` and `pnpm build` are the checks to run before shipping a change.
+There is no test suite yet. `pnpm lint`, `pnpm typecheck`, `pnpm format:check` and `pnpm build` are the checks to run before shipping a change.
 
 ### Configuration
 
@@ -91,7 +91,7 @@ All variables are optional and read at build time.
 
 **The form.** Without an endpoint, submitting the form shows the brief as text and offers it as a `.txt` download built from a `data:` URL, so nothing is stored or sent. Fields are length-limited, but that is a convenience, not validation: a real endpoint must validate and rate-limit on the server.
 
-**Content lives in two files.** `src/data/studio-content.ts` holds the brand, navigation, materials, projects, services, process, studio and legal copy. `src/data/design-notes.ts` holds the annotated hotspots shown on project pages. To add a project, add an entry to `projects` and, if it needs a new photograph, to `crops`; the index, filters, home preview, slideshow and static project page pick it up.
+**Content lives in two files.** `src/data/studio-content.ts` holds the brand, navigation, materials, projects, services, process, FAQ, studio and legal copy. `src/data/design-notes.ts` holds the annotated hotspots shown on project pages. To add a project, add an entry to `projects` and, if it needs a new photograph, to `crops`; the index, filters, home preview, slideshow and static project page pick it up.
 
 **The collection.** Saved projects are stored as an array of project ids under `atrium.saved` in `localStorage` and re-resolved against the built-in project list on load, so a tampered or stale value can never inject content. It is kept in a small context provider (`src/components/Providers.tsx`); the server render always starts empty so the pre-rendered HTML and first client render match.
 
@@ -100,9 +100,9 @@ All variables are optional and read at build time.
 ## Where things are
 
 - `src/app/` holds the route folders, shared layout, global styles, `robots.txt`, icon and the error and not-found pages.
-- `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
+- `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Faq`, `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
 - `src/data/` holds all copy and project data.
-- `src/lib/motion.ts` holds the shared easing curve, swipe-dismiss thresholds and class helper. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/layout.tsx` with its CSS in `globals.css`.
+- `src/lib/motion.ts` holds the shared easing curve and swipe-dismiss thresholds; `src/lib/utils.ts` holds the class helper and gallery layout helpers. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/layout.tsx` with its CSS in `globals.css`.
 - `public/images/` holds the project photography and the 1200×630 Open Graph image; `docs/` holds the README screenshots.
 
 ## License

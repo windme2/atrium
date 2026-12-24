@@ -1,0 +1,8 @@
+.next
+node_modules
+pnpm-lock.yaml
+public
+docs
+next-env.d.ts
+src/app/globals.css
+*.md

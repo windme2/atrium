@@ -18,7 +18,9 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
           <button type="button" onClick={() => retry()} className="mono-label rounded-full bg-deep px-8 py-4 text-obsidian">
             Try again
           </button>
-          <Link href="/" className="mono-label rounded-full border border-deep px-8 py-4">Home</Link>
+          <Link href="/" className="mono-label rounded-full border border-deep px-8 py-4">
+            Home
+          </Link>
         </div>
       </div>
     </main>

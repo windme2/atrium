@@ -30,8 +30,11 @@ export function LegalPage({ title, intro, sections }: LegalPageProps) {
               <div className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">{intro}</div>
             </div>
 
-            <nav aria-label="Legal documents" className="inline-flex self-start rounded-full bg-plaster p-1 ring-1 ring-hairline lg:self-end">
-              {legal.links.map((l) => {
+            <nav
+              aria-label="Legal documents"
+              className="inline-flex self-start rounded-full bg-plaster p-1 ring-1 ring-hairline lg:self-end"
+            >
+              {legal.links.map(l => {
                 const active = l.label === title;
                 return (
                   <Link

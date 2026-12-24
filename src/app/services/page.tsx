@@ -30,7 +30,10 @@ export default function ServicesPage() {
                 Ready to discuss scope, timeline and budget?
               </p>
             </div>
-            <Link href="/contact" className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak">
+            <Link
+              href="/contact"
+              className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak"
+            >
               Start a project
             </Link>
           </div>

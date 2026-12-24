@@ -3,7 +3,7 @@ import { Accordion } from "./Accordion";
 import { CropImage } from "./CropImage";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, type Project } from "@/data/studio-content";
-import { cn, galleryCols } from "@/lib/motion";
+import { cn, galleryCols, galleryItemSpan } from "@/lib/utils";
 
 interface ProjectBodyProps {
   project: Project;
@@ -22,13 +22,14 @@ export function projectFacts(project: Project) {
     ["AREA", `${project.area} SQM`],
     ["LOCATION", project.location],
     ["LIGHTING", project.lighting.temperature],
-    ["DELIVERY", project.duration],
+    [project.durationScope === "build" ? "BUILD TIME" : "DELIVERY", project.duration],
   ] as const;
 }
 
-/** Specification, concept, palette, lighting and photography for a project. */
+/** Specification, concept, palette, lighting and gallery for a project. */
 export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = false }: ProjectBodyProps) {
   const notes = designNotes[project.preview];
+  const threeGalleryColumns = wide && galleryCols(project.gallery.length - 1) === 3;
   return (
     <>
       <p className="mono-label mt-3 text-ink-2">AI concept visualisation</p>
@@ -85,12 +86,18 @@ export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = fal
       {project.gallery.length > 1 && (
         <>
           <H className="mono-label mt-12 text-ink-3">DETAILS</H>
-          <ul className={cn("mt-4 grid grid-cols-2 gap-3", wide && "md:gap-5", wide && galleryCols(project.gallery.length - 1) === 3 && "md:grid-cols-3")}>
+          <ul className={cn("mt-4 grid grid-cols-2 gap-3", wide && "md:gap-5", threeGalleryColumns && "md:grid-cols-3")}>
             {project.gallery.map((id, i) => (
-              <li key={`${id}-${i}`} className={i === 0 ? cn("col-span-2", wide && galleryCols(project.gallery.length - 1) === 3 && "md:col-span-3") : ""}>
+              <li key={`${id}-${i}`} className={galleryItemSpan(i, project.gallery.length, threeGalleryColumns)}>
                 <CropImage
                   crop={id}
-                  sizes={wide ? (i === 0 ? "(min-width: 1320px) 1240px, 100vw" : "(min-width: 768px) 33vw, 50vw") : "(min-width: 760px) 340px, 50vw"}
+                  sizes={
+                    wide
+                      ? i === 0
+                        ? "(min-width: 1320px) 1240px, 100vw"
+                        : "(min-width: 768px) 33vw, 50vw"
+                      : "(min-width: 760px) 340px, 50vw"
+                  }
                   className={i === 0 ? "aspect-[16/9] rounded-2xl" : "aspect-[4/3] rounded-2xl"}
                 />
                 <p className="mono-label mt-2 text-ink-3">

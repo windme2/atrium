@@ -14,11 +14,7 @@ export function Parallax({ children }: { children: ReactNode }) {
   const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   return (
-    <motion.div
-      ref={ref}
-      className="absolute inset-0 will-change-transform"
-      style={reduce ? undefined : { y, scale: 1.16 }}
-    >
+    <motion.div ref={ref} className="absolute inset-0 will-change-transform" style={reduce ? undefined : { y, scale: 1.16 }}>
       {children}
     </motion.div>
   );

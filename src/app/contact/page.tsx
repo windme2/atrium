@@ -7,7 +7,11 @@ export const metadata = {
   title: "Contact",
   description: "Contact Atrium and prepare a project brief with your saved spaces.",
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact · Atrium", url: "/contact", description: "Contact Atrium and prepare a project brief with your saved spaces." },
+  openGraph: {
+    title: "Contact · Atrium",
+    url: "/contact",
+    description: "Contact Atrium and prepare a project brief with your saved spaces.",
+  },
 };
 
 export default function ContactPage() {

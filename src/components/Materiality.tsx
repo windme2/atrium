@@ -24,10 +24,7 @@ function MaterialRow({ material: m }: { material: Material }) {
             sizes="(min-width:1320px) 620px, (min-width:768px) 48vw, 100vw"
             className="aspect-[16/10] w-full rounded-[clamp(18px,2vw,28px)]"
           />
-          <motion.span
-            style={{ y: reduce ? 0 : swatchY }}
-            className="material-sample block overflow-hidden"
-          >
+          <motion.span style={{ y: reduce ? 0 : swatchY }} className="material-sample block overflow-hidden">
             <Sample material={m} className="block h-full w-full" />
           </motion.span>
         </figure>
@@ -68,7 +65,7 @@ export function Materiality() {
           <SectionHeader pageTitle eyebrow={sections.materials.eyebrow} heading={sections.materials.heading} />
         </div>
         <ol className="mt-12 grid gap-14 md:mt-16 md:gap-20">
-          {materials.map((m) => (
+          {materials.map(m => (
             <MaterialRow key={m.id} material={m} />
           ))}
         </ol>

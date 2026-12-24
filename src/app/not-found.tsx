@@ -17,8 +17,12 @@ export default function NotFound() {
             The page you’re looking for has moved or never existed. Try one of our projects instead.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-6">
-            <Link href="/projects" className="more-link">View projects <ArrowRight size={16} /></Link>
-            <Link href="/" className="more-link">Back to home <ArrowRight size={16} /></Link>
+            <Link href="/projects" className="more-link">
+              View projects <ArrowRight size={16} />
+            </Link>
+            <Link href="/" className="more-link">
+              Back to home <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </main>
