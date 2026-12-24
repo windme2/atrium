@@ -16,7 +16,7 @@ export const metadata = {
   title: "Studio",
   description,
   alternates: { canonical: "/studio" },
-  openGraph: { title: "Studio · Atrium", url: "/studio", description },
+  openGraph: { title: "Studio | Atrium", url: "/studio", description },
 };
 
 export default function StudioPage() {

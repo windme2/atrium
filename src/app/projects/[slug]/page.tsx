@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     description,
     alternates: { canonical: `/projects/${project.id}` },
     openGraph: {
-      title: `${project.name} · Atrium`,
+      title: `${project.name} | Atrium`,
       description,
       url: `/projects/${project.id}`,
       images: [{ url: image, alt: crops[project.preview].caption }],

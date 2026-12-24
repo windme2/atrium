@@ -7,7 +7,7 @@ export const metadata = {
   description: "Explore concrete, oak, steel and wool in Atrium interiors, with finish and care notes.",
   alternates: { canonical: "/materials" },
   openGraph: {
-    title: "Materials · Atrium",
+    title: "Materials | Atrium",
     url: "/materials",
     description: "Explore concrete, oak, steel and wool in Atrium interiors, with finish and care notes.",
   },

@@ -134,8 +134,8 @@ export function Navbar({
                   <motion.li
                     key={item.href}
                     className="border-b border-hairline"
-                    initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    initial={{ opacity: 0, y: 28 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8, transition: { duration: 0.25 } }}
                     transition={{ duration: 0.9, delay: 0.16 + i * 0.07, ease }}
                   >
@@ -143,9 +143,9 @@ export function Navbar({
                       href={destination(item)}
                       onClick={() => setOpen(false)}
                       aria-current={page !== "home" && item.route === "/" + page ? "page" : undefined}
-                      className="group flex min-h-[clamp(4.25rem,10svh,5.75rem)] items-center py-3 aria-[current=page]:text-[var(--logo-arch)]"
+                      className="group flex min-h-[clamp(4.25rem,calc(22svh-6.25rem),7rem)] items-center py-3 aria-[current=page]:text-[var(--logo-arch)]"
                     >
-                      <span className="font-display-tight origin-left text-[clamp(2.125rem,10vw,3rem)] font-medium transition-[transform,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:translate-x-2.5 group-hover:scale-[1.04] group-hover:text-[var(--logo-arch)] group-focus-visible:translate-x-2.5 group-focus-visible:scale-[1.04] group-focus-visible:text-[var(--logo-arch)] group-active:translate-x-2.5 group-active:scale-[1.04] group-active:text-[var(--logo-arch)]">
+                      <span className="font-display-tight text-[clamp(2.25rem,5.4svh,3.5rem)] font-medium transition-[translate,color] duration-[450ms] ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:translate-x-2 group-hover:text-[var(--logo-arch)] group-focus-visible:translate-x-2 group-focus-visible:text-[var(--logo-arch)] group-active:translate-x-2 group-active:text-[var(--logo-arch)]">
                         {item.label}
                       </span>
                     </Link>
@@ -176,7 +176,7 @@ export function Navbar({
                 <div className="col-span-2 min-w-0">
                   <dt className="mono-label text-ink-3">Email</dt>
                   <dd className="mt-1.5 [overflow-wrap:anywhere]">
-                    <a href={`mailto:${brand.email}`} className="underline decoration-hairline underline-offset-4">
+                    <a href={`mailto:${brand.email}`} className="transition-colors hover:text-oak">
                       {brand.email}
                     </a>
                   </dd>

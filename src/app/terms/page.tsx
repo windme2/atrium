@@ -8,7 +8,7 @@ export const metadata = {
   title: "Terms of Service",
   description,
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service · Atrium", url: "/terms", description },
+  openGraph: { title: "Terms of Service | Atrium", url: "/terms", description },
 };
 
 const sections: LegalSection[] = [

@@ -11,7 +11,7 @@ export const metadata = {
   title: "Services",
   description,
   alternates: { canonical: "/services" },
-  openGraph: { title: "Services · Atrium", url: "/services", description },
+  openGraph: { title: "Services | Atrium", url: "/services", description },
 };
 
 export default function ServicesPage() {

@@ -8,7 +8,7 @@ export const metadata = {
   title: "Privacy Policy",
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy Policy · Atrium", url: "/privacy", description },
+  openGraph: { title: "Privacy Policy | Atrium", url: "/privacy", description },
 };
 
 const mail = (address: string) => <a href={`mailto:${address}`}>{address}</a>;

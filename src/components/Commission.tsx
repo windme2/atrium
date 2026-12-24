@@ -84,7 +84,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
             <div className="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 border-b border-white/30 py-4">
               <dt className="mono-label text-light/80">EMAIL</dt>
               <dd>
-                <a href={`mailto:${brand.email}`} className="underline underline-offset-4 hover:text-mustard">
+                <a href={`mailto:${brand.email}`} className="transition-colors hover:text-mustard">
                   {brand.email}
                 </a>
               </dd>

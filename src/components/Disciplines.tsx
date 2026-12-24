@@ -112,17 +112,18 @@ export function Disciplines({ standalone = false }: { standalone?: boolean }) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.45, ease }}
+                // Leave fast, arrive quickly: with mode="wait" the exit time is added to every switch.
+                exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeIn" } }}
+                transition={{ duration: 0.32, ease }}
                 className="grid items-stretch lg:grid-cols-[1.08fr_1fr]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface lg:aspect-auto lg:min-h-[480px]">
                   <motion.div
-                    initial={{ scale: 1.05 }}
+                    initial={{ scale: 1.03 }}
                     animate={{ scale: 1 }}
-                    transition={{ duration: 0.75, ease }}
+                    transition={{ duration: 0.55, ease }}
                     className="h-full w-full"
                   >
                     <CropImage crop={current.image} sizes="(min-width: 1024px) 660px, 100vw" className="h-full w-full" />

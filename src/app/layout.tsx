@@ -9,7 +9,7 @@ const title = `${brand.displayName} | Architectural Interior Design Studio`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.siteUrl),
-  title: { default: title, template: `%s · ${brand.displayName}` },
+  title: { default: title, template: `%s | ${brand.displayName}` },
   description: brand.description,
   alternates: { canonical: "/" },
   robots: {
