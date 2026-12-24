@@ -8,12 +8,14 @@ import { SaveButton } from "./Collection";
 import { ViewTransition } from "react";
 import { CropImage } from "./CropImage";
 import { SectionHeader } from "./SectionHeader";
-import { projectFilters, projects, sections, type ProjectFilter } from "@/data/studio-content";
+import { projectFilters, projects, type ProjectFilter } from "@/data/studio-content";
+import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) {
   const reducedMotion = useReducedMotion();
+  const { t, c, href } = useLocale();
   const [filter, setFilter] = useState<ProjectFilter>("ALL");
 
   const visible = useMemo(
@@ -26,14 +28,14 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center lg:flex-row lg:items-end">
           <div id="spaces-h">
-            <SectionHeader pageTitle={!preview} eyebrow={sections.spaces.eyebrow} heading={sections.spaces.heading} />
+            <SectionHeader pageTitle={!preview} eyebrow={c.sections.spaces.eyebrow} heading={c.sections.spaces.heading} />
           </div>
           {preview ? (
-            <Link href="/projects" className="more-link">
-              All projects <ArrowRight size={16} />
+            <Link href={href("/projects")} className="more-link">
+              {t.spaces.allProjects} <ArrowRight size={16} />
             </Link>
           ) : (
-            <div role="group" aria-label="Filter spaces by type" className="flex flex-wrap gap-1 self-start lg:self-auto">
+            <div role="group" aria-label={t.spaces.filterLabel} className="flex flex-wrap gap-1 self-start lg:self-auto">
               {projectFilters.map(f => (
                 <button
                   key={f}
@@ -52,7 +54,7 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
                       className="absolute inset-0 rounded-full bg-deep"
                     />
                   )}
-                  <span className="relative z-10">{f}</span>
+                  <span className="relative z-10">{t.spaces.filters[f]}</span>
                 </button>
               ))}
             </div>
@@ -74,7 +76,7 @@ export function SelectedSpaces({ preview = false }: { preview?: boolean } = {}) 
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease }}
               >
-                <Link href={`/projects/${p.id}`} className="group block w-full text-left">
+                <Link href={href(`/projects/${p.id}`)} className="group block w-full text-left">
                   <motion.span
                     className="relative block overflow-hidden [--frame-radius:clamp(18px,2vw,28px)] rounded-[var(--frame-radius)]"
                     initial={false}

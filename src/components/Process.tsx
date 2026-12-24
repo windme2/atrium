@@ -4,11 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { SectionHeader } from "./SectionHeader";
-import { processSteps, sections } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
+import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function Process() {
+  const { t, c } = useLocale();
+  const { processSteps, sections } = c;
   const [active, setActive] = useState(0);
   const step = processSteps[active];
   const move = (delta: number) => setActive(i => (i + delta + processSteps.length) % processSteps.length);
@@ -20,7 +23,7 @@ export function Process() {
           <div id="process-h">
             <SectionHeader eyebrow={sections.process.eyebrow} heading={sections.process.heading} />
           </div>
-          <p className="mono-label text-ink-2">Select a stage to view deliverables</p>
+          <p className="mono-label text-ink-2">{t.process.select}</p>
         </div>
 
         <div className="mt-7 md:mt-14">
@@ -97,7 +100,9 @@ export function Process() {
                       >
                         {s.title}
                       </span>
-                      <span className="mono-label mt-4 block text-ink-3">{on ? "Viewing details" : `View stage · ${s.timeline}`}</span>
+                      <span className="mono-label mt-4 block text-ink-3">
+                        {on ? t.process.viewing : fmt(t.process.viewStage, { timeline: s.timeline })}
+                      </span>
                     </div>
                   </button>
                 </li>
@@ -114,12 +119,16 @@ export function Process() {
         >
           <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3.5 md:px-8 md:py-4">
             <p className="mono-label text-oak">
-              Stage {String(active + 1).padStart(2, "0")} of {String(processSteps.length).padStart(2, "0")} · {step.title}
+              {fmt(t.process.stageOf, {
+                n: String(active + 1).padStart(2, "0"),
+                total: String(processSteps.length).padStart(2, "0"),
+                title: step.title,
+              })}
             </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label="Previous stage"
+                aria-label={t.process.prev}
                 onClick={() => move(-1)}
                 className="grid h-9 w-9 place-items-center rounded-full border border-hairline text-ink transition-colors hover:border-oak hover:text-oak"
               >
@@ -127,7 +136,7 @@ export function Process() {
               </button>
               <button
                 type="button"
-                aria-label="Next stage"
+                aria-label={t.process.next}
                 onClick={() => move(1)}
                 className="grid h-9 w-9 place-items-center rounded-full border border-hairline text-ink transition-colors hover:border-oak hover:text-oak"
               >
@@ -146,11 +155,11 @@ export function Process() {
               className="grid md:grid-cols-[1fr_3fr] md:divide-x md:divide-hairline"
             >
               <div className="p-5 md:p-8">
-                <dt className="mono-label text-ink-3">TYPICAL TIMELINE</dt>
+                <dt className="mono-label text-ink-3">{t.process.timeline}</dt>
                 <dd className="mt-1.5 text-xl text-ink md:mt-2">{step.timeline}</dd>
               </div>
               <div className="border-t border-hairline p-5 md:border-t-0 md:p-8">
-                <dt className="mono-label text-ink-3">DELIVERABLES</dt>
+                <dt className="mono-label text-ink-3">{t.process.deliverables}</dt>
                 <dd>
                   <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                     {step.deliverables.map(d => (

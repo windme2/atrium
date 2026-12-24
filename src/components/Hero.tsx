@@ -9,6 +9,8 @@ import { SaveButton } from "./Collection";
 import { Magnetic } from "./Magnetic";
 import { MonographDrawer } from "./MonographDrawer";
 import { TextReveal } from "./TextReveal";
+import { fmt } from "@/i18n/config";
+import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
 
 const copy = { hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } } };
@@ -28,6 +30,7 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
+  const { t, caption } = useLocale();
   const inView = useInView(ref, { amount: 0.5 });
   const playing = !reduce;
 
@@ -54,7 +57,7 @@ export function Hero() {
         id="top"
         className="hero"
         ref={ref}
-        aria-label="Featured interiors"
+        aria-label={t.hero.region}
         onKeyDown={e => {
           if (e.key === "ArrowRight") move(1);
           if (e.key === "ArrowLeft") move(-1);
@@ -74,7 +77,7 @@ export function Hero() {
               <Image
                 key={preview}
                 src={photo.src}
-                alt={photo.caption}
+                alt={caption(preview)}
                 fill
                 sizes="(max-aspect-ratio: 1/1) 170svh, 100vw"
                 quality={90}
@@ -88,25 +91,25 @@ export function Hero() {
 
         <motion.div className="hero-copy" variants={copy} initial="hidden" animate="show">
           <motion.p variants={copyItem} className="eyebrow">
-            Interior design studio
+            {t.hero.eyebrow}
           </motion.p>
           <TextReveal as="h1" inherit>
-            {"Quiet spaces\nLasting form"}
+            {t.hero.headline}
           </TextReveal>
           <motion.p variants={copyItem} className="hero-sub">
-            Homes, workplaces and restaurants in Bangkok, shaped by natural light and honest materials.
+            {t.hero.sub}
           </motion.p>
           <motion.div variants={copyItem}>
             <Magnetic>
               <a href="#spaces" className="project-link">
-                Explore projects
+                {t.hero.cta}
               </a>
             </Magnetic>
           </motion.div>
         </motion.div>
 
         <div className="hero-controls">
-          <div className="hero-pager" role="group" aria-label="Featured projects">
+          <div className="hero-pager" role="group" aria-label={t.hero.group}>
             <span className="count" aria-hidden>
               {String(index + 1).padStart(2, "0")}
               <i>/</i>
@@ -117,17 +120,17 @@ export function Hero() {
                 <button
                   key={s.id}
                   type="button"
-                  aria-label={`Show ${s.name}`}
+                  aria-label={fmt(t.hero.show, { name: s.name })}
                   aria-current={i === index}
                   className={i === index ? "on" : undefined}
                   onClick={() => setIndex(i)}
                 />
               ))}
             </div>
-            <button type="button" className="step" aria-label="Previous project" onClick={() => move(-1)}>
+            <button type="button" className="step" aria-label={t.hero.prev} onClick={() => move(-1)}>
               <ArrowLeft aria-hidden />
             </button>
-            <button type="button" className="step" aria-label="Next project" onClick={() => move(1)}>
+            <button type="button" className="step" aria-label={t.hero.next} onClick={() => move(1)}>
               <ArrowRight aria-hidden />
             </button>
           </div>

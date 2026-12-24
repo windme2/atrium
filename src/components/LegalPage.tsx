@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { legal } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
+import { getLocale } from "@/i18n/server";
 
 export interface LegalSection {
   id: string;
@@ -17,7 +19,11 @@ interface LegalPageProps {
 }
 
 /** Long-form layout for policy pages: structured header, sticky index and document card. */
-export function LegalPage({ title, intro, sections }: LegalPageProps) {
+export async function LegalPage({ title, intro, sections }: LegalPageProps) {
+  const { lang, t, href } = await getLocale();
+  const labels = t.legalPage.titles;
+  // The body copy is still English-only: say so, and mark it so screen readers and fonts treat it as English.
+  const bodyLang = lang === "en" ? undefined : "en";
   return (
     <div id="top">
       <Navbar page="legal" />
@@ -25,21 +31,24 @@ export function LegalPage({ title, intro, sections }: LegalPageProps) {
         <div className="mx-auto max-w-[1320px] px-6 pb-20 pt-10 md:px-10 md:pb-28 md:pt-16">
           <header className="flex flex-col justify-between gap-6 border-b border-hairline pb-8 md:pb-12 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="mono-label text-ink-2">Legal · Last updated {legal.updated}</p>
+              <p className="mono-label text-ink-2">{fmt(t.legalPage.eyebrow, { date: t.legalPage.updated })}</p>
               <h1 className="font-display-tight mt-4 text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium">{title}</h1>
-              <div className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">{intro}</div>
+              <div lang={bodyLang} className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">
+                {intro}
+              </div>
+              {t.legalPage.notice && <p className="mt-4 text-sm text-ink-3">{t.legalPage.notice}</p>}
             </div>
 
             <nav
-              aria-label="Legal documents"
+              aria-label={t.legalPage.docs}
               className="inline-flex self-start rounded-full bg-plaster p-1 ring-1 ring-hairline lg:self-end"
             >
               {legal.links.map(l => {
-                const active = l.label === title;
+                const active = labels[l.href] === title;
                 return (
                   <Link
                     key={l.href}
-                    href={l.href}
+                    href={href(l.href)}
                     aria-current={active ? "page" : undefined}
                     className={
                       active
@@ -47,7 +56,7 @@ export function LegalPage({ title, intro, sections }: LegalPageProps) {
                         : "rounded-full px-4 py-2 text-xs font-medium text-ink-2 transition-colors hover:text-ink"
                     }
                   >
-                    {l.label}
+                    {labels[l.href]}
                   </Link>
                 );
               })}
@@ -56,8 +65,8 @@ export function LegalPage({ title, intro, sections }: LegalPageProps) {
 
           <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[260px_1fr] lg:gap-14">
             <aside className="lg:sticky lg:top-28 lg:self-start">
-              <nav aria-label="On this page" className="rounded-2xl border border-hairline bg-light/70 p-5">
-                <p className="mono-label text-ink-3">On this page</p>
+              <nav aria-label={t.legalPage.onThisPage} className="rounded-2xl border border-hairline bg-light/70 p-5">
+                <p className="mono-label text-ink-3">{t.legalPage.onThisPage}</p>
                 <ol className="mt-4 grid gap-1">
                   {sections.map((s, i) => (
                     <li key={s.id}>
@@ -74,7 +83,7 @@ export function LegalPage({ title, intro, sections }: LegalPageProps) {
               </nav>
             </aside>
 
-            <div className="legal-prose rounded-3xl bg-light p-6 ring-1 ring-hairline sm:p-10 md:p-12">
+            <div lang={bodyLang} className="legal-prose rounded-3xl bg-light p-6 ring-1 ring-hairline sm:p-10 md:p-12">
               {sections.map((s, i) => (
                 <section
                   key={s.id}

@@ -9,7 +9,9 @@ import { useCollection } from "./Providers";
 import { SaveButton } from "./Collection";
 import { Reveal } from "./Reveal";
 import { TextReveal } from "./TextReveal";
-import { brand, commission } from "@/data/studio-content";
+import { brand, commission as englishCommission } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
+import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -19,13 +21,15 @@ const FIELD =
 const LABEL = "mono-label block text-ink-2";
 
 export function Commission({ standalone = false }: { standalone?: boolean }) {
+  const { t, c, href } = useLocale();
+  const commission = c.commission;
   const Title = standalone ? "h1" : "h2";
   const sectionId = standalone ? "contact" : "commission";
   const [status, setStatus] = useState<Status>("idle");
   const { saved } = useCollection();
   const references = saved.map(project => project.name).join(", ");
   const [preview, setPreview] = useState("");
-  const brief = preview + (references ? "\nInspiration: " + references : "");
+  const brief = preview + (references ? "\n" + t.contact.inspiration + references : "");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,14 +46,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
         if (!res.ok) throw new Error(String(res.status));
       } else {
         setPreview(
-          [
-            "Atrium: Project brief",
-            String(data.name),
-            String(data.email),
-            String(data.projectType),
-            data.area && data.area + " m²",
-            data.note,
-          ]
+          [t.contact.briefTitle, String(data.name), String(data.email), String(data.projectType), data.area && data.area + " m²", data.note]
             .filter(Boolean)
             .join("\n"),
         );
@@ -82,7 +79,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
 
           <dl className="mt-10 max-w-md border-t border-white/30 [overflow-wrap:anywhere]">
             <div className="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 border-b border-white/30 py-4">
-              <dt className="mono-label text-light/80">EMAIL</dt>
+              <dt className="mono-label text-light/80">{t.contact.email}</dt>
               <dd>
                 <a href={`mailto:${brand.email}`} className="transition-colors hover:text-mustard">
                   {brand.email}
@@ -90,12 +87,12 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
               </dd>
             </div>
             <div className="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-4 border-b border-white/30 py-4">
-              <dt className="mono-label text-light/80">STUDIO</dt>
-              <dd>Bangkok, Thailand</dd>
+              <dt className="mono-label text-light/80">{t.contact.studio}</dt>
+              <dd>{t.studioLocation}</dd>
             </div>
             <div className="grid sm:grid-cols-[7rem_1fr] items-center gap-1 sm:gap-4 border-b border-white/30 py-4">
-              <dt className="mono-label text-light/80">HOURS</dt>
-              <dd>{brand.hours}</dd>
+              <dt className="mono-label text-light/80">{t.contact.hours}</dt>
+              <dd>{t.hours}</dd>
             </div>
           </dl>
         </Reveal>
@@ -114,16 +111,14 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                   className="rounded-3xl bg-light p-8 ring-1 ring-hairline md:p-10"
                 >
                   <Check size={22} strokeWidth={1.25} className="text-mustard" aria-hidden />
-                  <h3 className="font-display-tight mt-6 text-3xl font-medium text-ink">Inquiry received.</h3>
-                  <p className="mt-3 max-w-[44ch] text-ink-2">
-                    Thank you. A studio principal will reply within {brand.responseSla.toLowerCase()}.
-                  </p>
+                  <h3 className="font-display-tight mt-6 text-3xl font-medium text-ink">{t.contact.received}</h3>
+                  <p className="mt-3 max-w-[44ch] text-ink-2">{fmt(t.contact.thanks, { sla: t.responseSla })}</p>
                   <button
                     type="button"
                     onClick={() => setStatus("idle")}
                     className="mono-label mt-10 rounded-full border border-deep px-6 py-3 text-ink transition-colors hover:bg-deep hover:text-obsidian"
                   >
-                    SEND ANOTHER BRIEF
+                    {t.contact.another}
                   </button>
                 </motion.div>
               ) : (
@@ -139,7 +134,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                 >
                   {saved.length > 0 && (
                     <div className="sm:col-span-2">
-                      <p className={LABEL}>Inspiration attached</p>
+                      <p className={LABEL}>{t.contact.attached}</p>
                       {saved.map(project => (
                         <div key={project.id} className="flex items-center justify-between border-b border-hairline text-sm">
                           {project.name}
@@ -150,7 +145,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                   )}
                   <div>
                     <label htmlFor={sectionId + "-name"} className={LABEL}>
-                      NAME
+                      {t.contact.name}
                     </label>
                     <input
                       id={sectionId + "-name"}
@@ -159,12 +154,12 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                       maxLength={120}
                       autoComplete="name"
                       className={FIELD}
-                      placeholder="Your full name"
+                      placeholder={t.contact.namePlaceholder}
                     />
                   </div>
                   <div>
                     <label htmlFor={sectionId + "-email"} className={LABEL}>
-                      EMAIL
+                      {t.contact.emailLabel}
                     </label>
                     <input
                       id={sectionId + "-email"}
@@ -174,12 +169,12 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                       maxLength={254}
                       autoComplete="email"
                       className={FIELD}
-                      placeholder="name@company.com"
+                      placeholder={t.contact.emailPlaceholder}
                     />
                   </div>
                   <div>
                     <label htmlFor={sectionId + "-type"} className={LABEL}>
-                      PROJECT TYPE
+                      {t.contact.projectType}
                     </label>
                     <div className="relative">
                       <select
@@ -190,11 +185,11 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                         className={`${FIELD} appearance-none pr-8 invalid:text-ink-3`}
                       >
                         <option value="" disabled>
-                          Select a type
+                          {t.contact.selectType}
                         </option>
-                        {commission.projectTypes.map(t => (
-                          <option key={t} value={t} className="bg-plaster text-ink">
-                            {t}
+                        {commission.projectTypes.map((label, i) => (
+                          <option key={label} value={englishCommission.projectTypes[i]} className="bg-plaster text-ink">
+                            {label}
                           </option>
                         ))}
                       </select>
@@ -207,7 +202,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                   </div>
                   <div>
                     <label htmlFor={sectionId + "-area"} className={LABEL}>
-                      ESTIMATED AREA (SQM)
+                      {t.contact.area}
                     </label>
                     <input
                       id={sectionId + "-area"}
@@ -217,12 +212,12 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                       min={10}
                       max={1000000}
                       className={FIELD}
-                      placeholder="e.g. 250"
+                      placeholder={t.contact.areaPlaceholder}
                     />
                   </div>
                   <div className="sm:col-span-2">
                     <label htmlFor={sectionId + "-note"} className={LABEL}>
-                      BRIEF NOTE
+                      {t.contact.note}
                     </label>
                     <textarea
                       id={sectionId + "-note"}
@@ -230,7 +225,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                       rows={3}
                       maxLength={2000}
                       className={`${FIELD} resize-none`}
-                      placeholder="Location, timeline, ambitions."
+                      placeholder={t.contact.notePlaceholder}
                     />
                   </div>
                   <div className="flex flex-wrap items-center gap-6 sm:col-span-2">
@@ -239,11 +234,11 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                       disabled={status === "sending"}
                       className="mono-label rounded-full bg-deep px-9 py-4 text-obsidian transition-transform duration-300 hover:scale-[1.03] disabled:opacity-60"
                     >
-                      {status === "sending" ? "SENDING…" : brand.inquiryEndpoint ? "SUBMIT INQUIRY" : "PREVIEW INQUIRY"}
+                      {status === "sending" ? t.contact.sending : brand.inquiryEndpoint ? t.contact.submit : t.contact.preview}
                     </button>
                     {!brand.inquiryEndpoint && (
                       <p role="status" className="text-sm text-ink-2 [overflow-wrap:anywhere]">
-                        Demo form. Nothing is sent or stored; your preview stays in this browser.
+                        {t.contact.demo}
                         {preview && (
                           <>
                             <span className="mt-4 block whitespace-pre-line">{brief}</span>
@@ -252,7 +247,7 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                               href={`data:text/plain;charset=utf-8,${encodeURIComponent(brief)}`}
                               download="Atrium-brief.txt"
                             >
-                              Download brief <Download size={14} aria-hidden />
+                              {t.contact.download} <Download size={14} aria-hidden />
                             </a>
                           </>
                         )}
@@ -260,19 +255,19 @@ export function Commission({ standalone = false }: { standalone?: boolean }) {
                     )}
                     {status === "error" && (
                       <p role="alert" className="text-sm text-ink-2">
-                        Something went wrong. Please email {brand.email}.
+                        {fmt(t.contact.error, { email: brand.email })}
                       </p>
                     )}
                     <p className="w-full text-xs leading-relaxed text-ink-3">
-                      By submitting, you agree that Atrium may use these details to respond to your enquiry, as described in our{" "}
-                      <Link href="/privacy" className="text-ink underline underline-offset-4">
-                        Privacy Policy
+                      {t.contact.consentBefore}{" "}
+                      <Link href={href("/privacy")} className="text-ink underline underline-offset-4">
+                        {t.footer.privacy}
                       </Link>{" "}
-                      (PDPA) and{" "}
-                      <Link href="/terms" className="text-ink underline underline-offset-4">
-                        Terms of Service
+                      {t.contact.consentMid}{" "}
+                      <Link href={href("/terms")} className="text-ink underline underline-offset-4">
+                        {t.footer.terms}
                       </Link>
-                      .
+                      {t.contact.consentAfter}
                     </p>
                   </div>
                 </motion.form>

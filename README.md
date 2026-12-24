@@ -10,6 +10,16 @@ Atrium is a demo website for a fictional architectural interior design studio in
 | --- | --- | --- |
 | ![Project index with type filters](docs/projects.jpg) | ![Sathorn Boardroom case study](docs/project.jpg) | ![Services explorer](docs/services.jpg) |
 
+## Languages
+
+The site is bilingual: English (default) and Thai. Every URL carries its language, `/en/…` and `/th/…`, and `/` redirects to `/en`. The header switch (`EN TH`) keeps you on the same page.
+
+- **Headings stay English.** Section titles, project and material names, card and tab titles and the hero line are English on Thai pages. Body copy, labels, buttons and form fields are Thai.
+- **Loan and technical words stay English** where Thai studios use them that way: brief, concept, tender, FF&E, millwork, styling, workshop, hospitality, flagship store, 2700K, NRC and so on.
+- **Phased.** Phase 1 (done): navigation, home, services, process, materials, studio, contact, FAQ, saved-projects drawer, 404 and error pages, tab titles and hreflang. Phase 2: project pages and the six case studies. Phase 3: privacy policy and terms. Until then those pages show English body copy inside a Thai page (marked `lang="en"`), and the legal pages say so.
+- **Where the words live.** UI strings: `src/i18n/dictionaries/en.ts` and `th.ts` (Thai must satisfy the English shape, so a missing key is a type error). Long-form copy: English in `src/data/studio-content.ts`, Thai in `src/data/content.th.ts`, merged by `src/i18n/content.ts`. Server components call `getLocale()`; client components call `useLocale()`.
+- **Thai typography.** Inter lists first so Latin letters match the English pages, with Noto Sans Thai supplying the Thai glyphs. Tracking, line-height and the uppercase label style are reset for Thai in `globals.css` (`:lang(th)`).
+
 ## Features
 
 **Browse the work**
@@ -99,7 +109,7 @@ All variables are optional and read at build time.
 
 ## Where things are
 
-- `src/app/` holds the route folders, shared layout, global styles, `robots.txt`, icon and the error and not-found pages.
+- `src/app/[lang]/` holds the route folders, the root layout and the error and not-found pages; `src/app/` keeps the global styles, `robots.txt` and icons. `src/proxy.ts` sends unprefixed URLs to `/en`. `src/i18n/` holds the language config, dictionaries, content merge and metadata helpers.
 - `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Faq`, `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
 - `src/data/` holds all copy and project data.
 - `src/lib/motion.ts` holds the shared easing curve and swipe-dismiss thresholds; `src/lib/utils.ts` holds the class helper and gallery layout helpers. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/layout.tsx` with its CSS in `globals.css`.

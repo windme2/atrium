@@ -1,18 +1,15 @@
+import type { Metadata } from "next";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Commission } from "@/components/Commission";
 import { Faq } from "@/components/Faq";
 
-export const metadata = {
-  title: "Contact",
-  description: "Contact Atrium and prepare a project brief with your saved spaces.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact | Atrium",
-    url: "/contact",
-    description: "Contact Atrium and prepare a project brief with your saved spaces.",
-  },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "contact", "/contact");
+}
 
 export default function ContactPage() {
   return (

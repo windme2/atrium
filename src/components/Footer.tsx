@@ -1,7 +1,10 @@
+"use client";
+
 import { Wordmark } from "./Wordmark";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { brand, legal, nav } from "@/data/studio-content";
+import { useLocale } from "@/i18n/context";
 
 const icons = {
   Instagram: (
@@ -26,30 +29,29 @@ const icons = {
 };
 
 export function Footer() {
+  const { t, href } = useLocale();
+  const legalLabels: Record<string, string> = { "/privacy": t.footer.privacy, "/terms": t.footer.terms };
   return (
     <footer className="studio-footer bg-deep text-light">
       <div className="mx-auto max-w-[1320px] px-6 pt-10 md:px-10 md:pt-16">
         <div className="grid gap-7 pb-9 md:grid-cols-[2fr_1fr_auto] md:gap-12 md:pb-14">
           <div>
             <Wordmark footer />
-            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-light/80 md:text-base">
-              Interior design studio based in Bangkok, Thailand. We design homes, workplaces and restaurants around natural light, tactile
-              materials and the routines of everyday life.
-            </p>
+            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-light/80 md:text-base">{t.footer.blurb}</p>
             <a className="mt-3 inline-block [overflow-wrap:anywhere]" href={`mailto:${brand.email}`}>
               {brand.email}
             </a>
           </div>
-          <nav aria-label="Footer" className="footer-nav">
-            <p className="mono-label mb-3 hidden text-mustard md:block">Explore</p>
+          <nav aria-label={t.footer.footerNav} className="footer-nav">
+            <p className="mono-label mb-3 hidden text-mustard md:block">{t.footer.explore}</p>
             {nav.map(item => (
-              <Link key={item.href} href={item.route}>
-                {item.label}
+              <Link key={item.href} href={href(item.route)}>
+                {t.nav[item.route]}
               </Link>
             ))}
           </nav>
-          <nav aria-label="Social media">
-            <p className="mono-label mb-4 hidden text-mustard md:block">Connect</p>
+          <nav aria-label={t.footer.social}>
+            <p className="mono-label mb-4 hidden text-mustard md:block">{t.footer.connect}</p>
             <div className="social-row">
               {brand.socials.map(s => (
                 <a key={s.label} href={s.href} aria-label={s.label} title={s.label} target="_blank" rel="noopener noreferrer">
@@ -65,15 +67,15 @@ export function Footer() {
           <p>
             © {brand.year} {brand.displayName} by windyoncloud
           </p>
-          <nav aria-label="Legal" className="flex gap-5">
+          <nav aria-label={t.footer.legal} className="flex gap-5">
             {legal.links.map(l => (
-              <Link key={l.href} href={l.href} className="flex min-h-11 items-center">
-                {l.label}
+              <Link key={l.href} href={href(l.href)} className="flex min-h-11 items-center">
+                {legalLabels[l.href]}
               </Link>
             ))}
           </nav>
-          <a href="#top" aria-label="Back to top" className="flex min-h-11 min-w-11 items-center justify-center gap-3">
-            <span className="hidden sm:inline">Back to top</span>
+          <a href="#top" aria-label={t.backToTop} className="flex min-h-11 min-w-11 items-center justify-center gap-3">
+            <span className="hidden sm:inline">{t.backToTop}</span>
             <ArrowUp size={18} aria-hidden />
           </a>
         </div>

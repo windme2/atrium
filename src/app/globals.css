@@ -211,7 +211,8 @@ button, select { cursor:pointer; }
   font-weight:500;
   transition:color .35s, background .35s;
 }
-.inquire { border-color:color-mix(in srgb, currentColor 70%, transparent); }
+/* Same width in English and Thai, so the language switch beside it never moves when the language changes. */
+.inquire { border-color:color-mix(in srgb, currentColor 70%, transparent); min-width:140px; justify-content:center; }
 .project-link {
   padding:15px 26px;
   gap:32px;
@@ -563,3 +564,61 @@ body:has(dialog[open]) { overflow:hidden; }
     animation-delay: 0s !important;
   }
 }
+
+/* Language switch in the header: "EN TH", the current one marked. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.lang-switch > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 44px;
+  padding-inline: 4px;
+}
+.lang-switch a { opacity: 0.55; transition: opacity 0.3s; }
+.lang-switch a:hover, .lang-switch a:focus-visible { opacity: 1; }
+.lang-switch .lang-on { font-weight: 700; }
+
+/* Fade-in images stay visible when scripts are off. */
+@media (scripting: none) {
+  .fade-img {
+    opacity: 1 !important;
+  }
+}
+
+/* ── Thai ─────────────────────────────────────────────────────────────────────
+   Inter has no Thai glyphs, so Thai pages list it first (Latin letters look the same as on the
+   English pages) and let Noto Sans Thai supply the Thai glyphs. Tight tracking, uppercase labels
+   and unit line-heights are Latin-display habits: Thai stacks vowel and tone marks above and below
+   the line and has no letter case, so those are reset. Thai glyphs are shorter than Latin capitals
+   at the same size (measured: consonant height ≈ 0.56em vs capital ≈ 0.73em), so small labels get
+   a larger size to keep the same visual height. Blocks marked lang="en" (project and legal copy
+   that is still English) switch back to the English values. */
+:lang(th) {
+  --font-display: "Inter Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-display);
+  --font-sans: var(--font-display);
+}
+:lang(en) {
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-display);
+  --font-sans: var(--font-display);
+}
+:lang(th) body { line-height: 1.75; }
+:lang(th) .mono-label,
+:lang(th) .hero-copy .eyebrow {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.8rem;
+}
+:lang(th) .tracking-tight { letter-spacing: 0; }
+:lang(th) .hero-sub { line-height: 1.8; }
+/* Thai words in the mobile menu are labels, not English display headings: no tight tracking. */
+:lang(th) #mobile-menu .font-display-tight { letter-spacing: 0; line-height: 1.3; }

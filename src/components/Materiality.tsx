@@ -2,7 +2,9 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { materials, sections, type Material } from "@/data/studio-content";
+import type { Material } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
+import { useLocale } from "@/i18n/context";
 import { Accordion } from "./Accordion";
 import { CropImage } from "./CropImage";
 import { Reveal } from "./Reveal";
@@ -10,6 +12,7 @@ import { Sample } from "./Sample";
 import { SectionHeader } from "./SectionHeader";
 
 function MaterialRow({ material: m }: { material: Material }) {
+  const { t } = useLocale();
   const rowRef = useRef<HTMLLIElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: rowRef, offset: ["start end", "end start"] });
@@ -33,17 +36,17 @@ function MaterialRow({ material: m }: { material: Material }) {
       <Reveal delay={0.08} className="material-copy">
         <p className="mono-label flex items-center gap-3 text-ink-2">
           <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: m.hex }} />
-          Sample {m.hex}
+          {fmt(t.materials.sample, { hex: m.hex })}
         </p>
         <h3 className="mt-4 font-accent text-[clamp(2.35rem,4vw,4rem)] leading-none tracking-tight">{m.name}</h3>
         <p className="mt-4 text-ink-2">{m.summary}</p>
-        <Accordion label="Material specifications" className="mt-6 border-y border-hairline">
+        <Accordion label={t.materials.specs} className="mt-6 border-y border-hairline">
           <dl className="grid gap-4 pb-6">
             {[
-              ["Origin", m.origin],
-              ["Finish", m.finish],
-              ["Acoustics", m.acoustic],
-              ["Care", m.maintenance],
+              [t.materials.origin, m.origin],
+              [t.materials.finish, m.finish],
+              [t.materials.acoustics, m.acoustic],
+              [t.materials.care, m.maintenance],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="mono-label text-oak">{label}</dt>
@@ -58,6 +61,8 @@ function MaterialRow({ material: m }: { material: Material }) {
 }
 
 export function Materiality() {
+  const { c } = useLocale();
+  const { materials, sections } = c;
   return (
     <section id="materials" className="on-light bg-light py-12 md:py-24" aria-labelledby="materials-h">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">

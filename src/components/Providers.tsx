@@ -3,6 +3,10 @@
 import { MotionConfig } from "framer-motion";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { projects, type Project } from "@/data/studio-content";
+import type { Locale } from "@/i18n/config";
+import type { Content } from "@/i18n/content";
+import { LocaleProvider } from "@/i18n/context";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 const storageKey = "atrium.saved";
 const Collection = createContext<{ saved: Project[]; toggle: (project: Project) => void } | null>(null);
@@ -13,7 +17,7 @@ export function useCollection() {
   return collection;
 }
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children, lang, t, c }: { children: ReactNode; lang: Locale; t: Dictionary; c: Content }) {
   const [saved, setSaved] = useState<Project[]>([]);
 
   useEffect(() => {
@@ -44,7 +48,9 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Collection.Provider value={{ saved, toggle }}>{children}</Collection.Provider>
+      <LocaleProvider lang={lang} t={t} c={c}>
+        <Collection.Provider value={{ saved, toggle }}>{children}</Collection.Provider>
+      </LocaleProvider>
     </MotionConfig>
   );
 }

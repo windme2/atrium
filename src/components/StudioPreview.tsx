@@ -4,9 +4,11 @@ import { ArrowRight } from "lucide-react";
 import { Parallax } from "./Parallax";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
-import { studio } from "@/data/studio-content";
+import { getLocale } from "@/i18n/server";
 
-export function StudioPreview() {
+export async function StudioPreview() {
+  const { t, c, href } = await getLocale();
+  const { studio } = c;
   return (
     <section id="studio" aria-labelledby="studio-h" className="bg-obsidian py-12 md:py-24">
       <div className="mx-auto grid max-w-[1320px] items-center gap-8 px-6 md:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
@@ -14,7 +16,7 @@ export function StudioPreview() {
           <Parallax>
             <Image
               src="/images/pavilion.webp"
-              alt="Ceramics displayed beneath a skylight in an Atrium exhibition space"
+              alt={t.studioPreview.imageAlt}
               fill
               quality={90}
               sizes="(min-width: 1024px) 700px, 100vw"
@@ -36,8 +38,8 @@ export function StudioPreview() {
                 </div>
               ))}
             </dl>
-            <Link href="/studio" className="more-link mt-7 inline-flex md:mt-9">
-              Meet the studio <ArrowRight size={16} />
+            <Link href={href("/studio")} className="more-link mt-7 inline-flex md:mt-9">
+              {t.studioPreview.meet} <ArrowRight size={16} />
             </Link>
           </Reveal>
         </div>

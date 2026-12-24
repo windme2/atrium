@@ -1,19 +1,21 @@
+import type { Metadata } from "next";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import Link from "next/link";
+import { getLocale } from "@/i18n/server";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { brand, legal } from "@/data/studio-content";
 
 const description = "How Atrium collects, uses and protects personal data under Thailand’s Personal Data Protection Act B.E. 2562 (PDPA).";
 
-export const metadata = {
-  title: "Privacy Policy",
-  description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { title: "Privacy Policy | Atrium", url: "/privacy", description },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "privacy", "/privacy", description);
+}
 
 const mail = (address: string) => <a href={`mailto:${address}`}>{address}</a>;
 
-const sections: LegalSection[] = [
+const buildSections = (href: (path: string) => string): LegalSection[] => [
   {
     id: "controller",
     title: "Who we are",
@@ -205,23 +207,24 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We will post any update on this page and change the date above. Significant changes will be highlighted on the site. Please also
-        read our <Link href="/terms">Terms of Service</Link>.
+        read our <Link href={href("/terms")}>Terms of Service</Link>.
       </p>
     ),
   },
 ];
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { t, href } = await getLocale();
   return (
     <LegalPage
-      title="Privacy Policy"
+      title={t.legalPage.titles["/privacy"]}
       intro={
         <p>
           This policy explains what personal data Atrium collects, why, and the choices you have, in line with Thailand’s Personal Data
           Protection Act B.E. 2562 (2019).
         </p>
       }
-      sections={sections}
+      sections={buildSections(href)}
     />
   );
 }

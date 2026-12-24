@@ -8,6 +8,7 @@ import { SaveButton } from "./Collection";
 import { CropImage } from "./CropImage";
 import { ProjectBody } from "./ProjectBody";
 import type { Project } from "@/data/studio-content";
+import { useLocale } from "@/i18n/context";
 import { ease, SWIPE_DISMISS } from "@/lib/motion";
 
 interface MonographDrawerProps {
@@ -18,6 +19,7 @@ interface MonographDrawerProps {
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
+  const { lang, t, href } = useLocale();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dragControls = useDragControls();
@@ -104,7 +106,7 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                aria-label="Close monograph"
+                aria-label={t.drawer.close}
                 className="-mr-2 p-2 text-ink transition-colors hover:text-oak"
               >
                 <X size={22} strokeWidth={1.25} />
@@ -122,13 +124,17 @@ export function MonographDrawer({ project, onClose }: MonographDrawerProps) {
               <h2 id="monograph-title" className="font-display-tight text-[clamp(2.2rem,4.5vw,3.5rem)] font-medium text-ink">
                 {project.name}
               </h2>
-              <ProjectBody project={project} heading="h3" onNavigate={onClose} />
+              <ProjectBody project={project} lang={lang} heading="h3" onNavigate={onClose} />
               <div className="mt-10 flex flex-wrap gap-3">
-                <Link href={`/projects/${project.id}`} onClick={onClose} className="inline-block rounded-full bg-deep px-6 py-3 text-light">
-                  View full project
+                <Link
+                  href={href(`/projects/${project.id}`)}
+                  onClick={onClose}
+                  className="inline-block rounded-full bg-deep px-6 py-3 text-light"
+                >
+                  {t.drawer.viewFull}
                 </Link>
                 <Link href="#commission" onClick={onClose} className="inline-block rounded-full border border-deep px-6 py-3">
-                  Start a project
+                  {t.drawer.start}
                 </Link>
               </div>
             </div>

@@ -3,10 +3,12 @@ import { Accordion } from "./Accordion";
 import { CropImage } from "./CropImage";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, type Project } from "@/data/studio-content";
+import { localizePath, type Locale } from "@/i18n/config";
 import { cn, galleryCols, galleryItemSpan } from "@/lib/utils";
 
 interface ProjectBodyProps {
   project: Project;
+  lang: Locale;
   /** Heading tag for section labels; follows the title level of the host. */
   heading?: "h2" | "h3";
   /** Called before following an internal link (e.g. to close a drawer). */
@@ -27,7 +29,7 @@ export function projectFacts(project: Project) {
 }
 
 /** Specification, concept, palette, lighting and gallery for a project. */
-export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = false }: ProjectBodyProps) {
+export function ProjectBody({ project, lang, heading: H = "h3", onNavigate, wide = false }: ProjectBodyProps) {
   const notes = designNotes[project.preview];
   const threeGalleryColumns = wide && galleryCols(project.gallery.length - 1) === 3;
   return (
@@ -62,7 +64,7 @@ export function ProjectBody({ project, heading: H = "h3", onNavigate, wide = fal
               if (!m) return null;
               return (
                 <li key={id} className="overflow-hidden rounded-2xl bg-light ring-1 ring-hairline">
-                  <Link href={`/materials#${id}`} onClick={onNavigate} className="block hover:text-oak">
+                  <Link href={localizePath(lang, `/materials#${id}`)} onClick={onNavigate} className="block hover:text-oak">
                     <span
                       className="block aspect-[2/1] border-b border-hairline"
                       aria-hidden

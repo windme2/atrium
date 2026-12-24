@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -8,18 +11,18 @@ import { Parallax } from "@/components/Parallax";
 import { Reveal } from "@/components/Reveal";
 import { Stagger, StaggerItem } from "@/components/Stagger";
 import { TextReveal } from "@/components/TextReveal";
-import { brand, projects, studio } from "@/data/studio-content";
+import { brand, projects } from "@/data/studio-content";
+import { fmt } from "@/i18n/config";
+import { getLocale } from "@/i18n/server";
 
-const description = "Meet Atrium, an interior design studio in Bangkok, Thailand: our story, principles, craft workshops and studios.";
+export async function generateMetadata({ params }: PageProps<"/[lang]/studio">): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "studio", "/studio");
+}
 
-export const metadata = {
-  title: "Studio",
-  description,
-  alternates: { canonical: "/studio" },
-  openGraph: { title: "Studio | Atrium", url: "/studio", description },
-};
-
-export default function StudioPage() {
+export default async function StudioPage() {
+  const { t, c: content, href } = await getLocale();
+  const { studio } = content;
   return (
     <div id="top">
       <Navbar page="studio" />
@@ -38,7 +41,7 @@ export default function StudioPage() {
               <Parallax>
                 <Image
                   src="/images/pavilion.webp"
-                  alt="Ceramics displayed beneath a skylight in an Atrium exhibition space"
+                  alt={t.studioPreview.imageAlt}
                   fill
                   preload
                   quality={90}
@@ -65,13 +68,13 @@ export default function StudioPage() {
 
         <section aria-labelledby="principles-h" className="bg-light py-16 md:py-24">
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
-            <p className="mono-label text-ink-2">Principles</p>
+            <p className="mono-label text-ink-2">{t.studioPage.principles}</p>
             <TextReveal
               as="h2"
               id="principles-h"
               className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium"
             >
-              How we work
+              {t.studioPage.howWeWork}
             </TextReveal>
             <Stagger
               as="ol"
@@ -92,13 +95,13 @@ export default function StudioPage() {
           <div className="mx-auto max-w-[1320px] px-6 md:px-10">
             <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
               <div>
-                <p className="mono-label text-ink-2">Craft &amp; workshops</p>
+                <p className="mono-label text-ink-2">{t.studioPage.craftEyebrow}</p>
                 <TextReveal
                   as="h2"
                   id="craft-h"
                   className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium"
                 >
-                  Tested in light before it reaches site
+                  {t.studioPage.craftTitle}
                 </TextReveal>
                 <Stagger as="ul" className="mt-10 grid gap-4">
                   {studio.craft.map(c => (
@@ -114,9 +117,9 @@ export default function StudioPage() {
               </div>
 
               <div>
-                <p className="mono-label text-ink-2">Selected recognition</p>
+                <p className="mono-label text-ink-2">{t.studioPage.recognitionEyebrow}</p>
                 <TextReveal as="h2" className="section-title font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium">
-                  Press &amp; awards
+                  {t.studioPage.recognitionTitle}
                 </TextReveal>
                 <Stagger as="ol" className="mt-10 divide-y divide-hairline border-y border-hairline">
                   {studio.recognition.map(item => (
@@ -142,12 +145,12 @@ export default function StudioPage() {
         <section aria-labelledby="offices-h" className="bg-deep py-16 text-light md:py-24">
           <div className="mx-auto grid max-w-[1320px] gap-12 px-6 md:px-10 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <p className="mono-label text-mustard">Studio</p>
+              <p className="mono-label text-mustard">{t.studioPage.studioEyebrow}</p>
               <TextReveal as="h2" id="offices-h" className="font-display-tight mt-3 text-[clamp(2.2rem,4.5vw,4rem)] font-medium">
-                Bangkok, Thailand
+                {t.studioLocation}
               </TextReveal>
-              <p className="mt-6 max-w-[40ch] text-light/80">We work across Southeast Asia and take on selected projects elsewhere.</p>
-              <h3 className="mono-label mt-10 text-mustard">Sectors</h3>
+              <p className="mt-6 max-w-[40ch] text-light/80">{t.studioPage.reach}</p>
+              <h3 className="mono-label mt-10 text-mustard">{t.studioPage.sectors}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {studio.sectors.map(s => (
                   <li key={s} className="rounded-full border border-white/25 px-4 py-2 text-sm">
@@ -171,7 +174,7 @@ export default function StudioPage() {
                     className="object-cover opacity-35 transition-transform duration-700 group-hover:scale-105"
                   />
                   <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep via-deep/70 to-deep/25" />
-                  <p className="mono-label relative z-10 text-mustard">Head studio</p>
+                  <p className="mono-label relative z-10 text-mustard">{t.studioPage.headStudio}</p>
                   <div className="relative z-10 mt-auto pt-16">
                     <h3 className="font-display-tight text-3xl font-medium text-light md:text-4xl">{o.city}</h3>
                     <address className="mt-4 not-italic text-sm leading-relaxed text-light/85 md:text-base">
@@ -190,18 +193,18 @@ export default function StudioPage() {
         </section>
 
         <section
-          aria-label="Next steps"
+          aria-label={t.studioPage.nextSteps}
           className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-6 px-6 py-16 md:px-10 md:py-20"
         >
           <p className="font-display-tight max-w-2xl text-[clamp(1.9rem,3.6vw,3rem)] font-medium">
-            See {projects.length} selected projects, or tell us about yours.
+            {fmt(t.studioPage.seeProjects, { count: projects.length })}
           </p>
           <div className="flex flex-wrap gap-6">
-            <Link href="/projects" className="more-link">
-              View projects <ArrowRight size={16} />
+            <Link href={href("/projects")} className="more-link">
+              {t.studioPage.viewProjects} <ArrowRight size={16} />
             </Link>
-            <Link href="/contact" className="more-link">
-              Contact {brand.displayName} <ArrowRight size={16} />
+            <Link href={href("/contact")} className="more-link">
+              {fmt(t.studioPage.contactUs, { name: brand.displayName })} <ArrowRight size={16} />
             </Link>
           </div>
         </section>

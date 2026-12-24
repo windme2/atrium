@@ -15,6 +15,9 @@ import { Stagger, StaggerItem } from "@/components/Stagger";
 import { TextReveal } from "@/components/TextReveal";
 import { designNotes } from "@/data/design-notes";
 import { crops, materials, projects } from "@/data/studio-content";
+import { defaultLocale, hasLocale, localizePath } from "@/i18n/config";
+import { alternatesFor } from "@/i18n/metadata";
+import { getLocale } from "@/i18n/server";
 import { cn, galleryCols, galleryItemSpan } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -25,25 +28,28 @@ function findProject(slug: string) {
   return projects.find(p => p.id === slug);
 }
 
-export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const project = findProject((await params).slug);
+export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
+  const { lang: rawLang, slug } = await params;
+  const lang = hasLocale(rawLang) ? rawLang : defaultLocale;
+  const project = findProject(slug);
   if (!project) return { title: "Project not found" };
   const description = project.concept.split(". ")[0] + ".";
   const image = crops[project.preview].src;
   return {
     title: project.name,
     description,
-    alternates: { canonical: `/projects/${project.id}` },
+    alternates: alternatesFor(lang, `/projects/${project.id}`),
     openGraph: {
       title: `${project.name} | Atrium`,
       description,
-      url: `/projects/${project.id}`,
+      url: localizePath(lang, `/projects/${project.id}`),
+      locale: lang === "th" ? "th_TH" : "en_US",
       images: [{ url: image, alt: crops[project.preview].caption }],
     },
   };
 }
 
-export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/[lang]/projects/[slug]">) {
   return (
     <Suspense fallback={<div className="min-h-svh bg-obsidian" aria-hidden />}>
       <ProjectContent params={params} />
@@ -51,8 +57,9 @@ export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   );
 }
 
-async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "params">) {
+async function ProjectContent({ params }: Pick<PageProps<"/[lang]/projects/[slug]">, "params">) {
   const { slug } = await params;
+  const { lang, t, href } = await getLocale();
   const index = projects.findIndex(p => p.id === slug);
   if (index === -1) notFound();
   const project = projects[index];
@@ -64,14 +71,15 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
   return (
     <div id="top">
       <Navbar page="projects" />
-      <main id="main" className="pt-[76px]">
+      {/* Project copy is English-only for now: mark it so screen readers and fonts treat it as English. */}
+      <main id="main" lang={lang === "en" ? undefined : "en"} className="pt-[76px]">
         <article className="mx-auto max-w-[1320px] px-6 pb-16 pt-8 md:px-10 md:pb-24 md:pt-14">
           {/* 01 · Hero & Cover */}
           <nav aria-label="Breadcrumb" className="mono-label text-ink-2">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/projects" className="hover:text-oak">
-                  Projects
+                <Link href={href("/projects")} className="hover:text-oak">
+                  {t.nav["/projects"]}
                 </Link>
               </li>
               <li aria-hidden>/</li>
@@ -198,7 +206,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
                   if (!m) return null;
                   return (
                     <li key={id} className="overflow-hidden rounded-2xl bg-light ring-1 ring-hairline">
-                      <Link href={`/materials#${id}`} className="group block hover:text-oak">
+                      <Link href={href(`/materials#${id}`)} className="group block hover:text-oak">
                         <span
                           className="block aspect-[2/1] border-b border-hairline transition-transform duration-700 group-hover:scale-105"
                           aria-hidden
@@ -318,7 +326,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
             </div>
             <Magnetic>
               <Link
-                href="/contact"
+                href={href("/contact")}
                 className="mono-label inline-flex items-center rounded-full bg-deep px-8 py-4 text-obsidian transition-colors hover:bg-oak"
               >
                 Start a project
@@ -336,7 +344,7 @@ async function ProjectContent({ params }: Pick<PageProps<"/projects/[slug]">, "p
             ].map(({ p, label, Icon }, i) => (
               <Link
                 key={label}
-                href={`/projects/${p.id}`}
+                href={href(`/projects/${p.id}`)}
                 className={`group flex items-center gap-5 px-6 py-8 transition-colors hover:bg-plaster md:px-10 ${i ? "border-t border-hairline sm:flex-row-reverse sm:border-l sm:border-t-0 sm:text-right" : ""}`}
               >
                 <CropImage crop={p.preview} sizes="96px" className="h-20 w-24 shrink-0 rounded-xl" />

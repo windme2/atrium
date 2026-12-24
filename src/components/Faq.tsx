@@ -1,9 +1,11 @@
 import { Accordion } from "./Accordion";
 import { SectionHeader } from "./SectionHeader";
-import { faq } from "@/data/studio-content";
+import { getLocale } from "@/i18n/server";
 
 /** Questions people ask before writing in. Server-rendered list, plus FAQPage structured data. */
-export function Faq({ className = "" }: { className?: string }) {
+export async function Faq({ className = "" }: { className?: string }) {
+  const { t, c } = await getLocale();
+  const faq = c.faq;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -18,7 +20,7 @@ export function Faq({ className = "" }: { className?: string }) {
     <section aria-labelledby="faq-h" className={className}>
       <div className="mx-auto grid max-w-[1320px] gap-10 px-6 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <div id="faq-h">
-          <SectionHeader eyebrow="FAQ" heading="Before you get in touch" />
+          <SectionHeader eyebrow={t.faq.eyebrow} heading={t.faq.heading} />
         </div>
         <div className="border-t border-hairline">
           {faq.map(item => (

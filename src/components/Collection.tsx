@@ -4,6 +4,8 @@ import Link from "next/link";
 import { motion, useDragControls } from "framer-motion";
 import { Bookmark, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { fmt } from "@/i18n/config";
+import { useLocale } from "@/i18n/context";
 import { ease, SWIPE_DISMISS } from "@/lib/motion";
 import type { Project } from "@/data/studio-content";
 import { CropImage } from "./CropImage";
@@ -11,14 +13,15 @@ import { useCollection } from "./Providers";
 
 export function SaveButton({ project, className = "" }: { project: Project; className?: string }) {
   const { saved, toggle } = useCollection();
+  const { t } = useLocale();
   const active = saved.some(p => p.id === project.id);
   return (
     <button
       type="button"
       className={`save-button ${className}`}
       aria-pressed={active}
-      aria-label={`Save ${project.name}`}
-      title={active ? "Remove from saved projects" : "Save project"}
+      aria-label={fmt(t.collection.save, { name: project.name })}
+      title={active ? t.collection.removeTitle : t.collection.saveTitle}
       onClick={() => toggle(project)}
     >
       <motion.span
@@ -36,6 +39,7 @@ export function SaveButton({ project, className = "" }: { project: Project; clas
 
 export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
   const { saved } = useCollection();
+  const { t, href } = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const dragControls = useDragControls();
@@ -49,8 +53,8 @@ export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
         type="button"
         className="save-button relative"
         aria-haspopup="dialog"
-        aria-label={`Saved projects (${saved.length})`}
-        title="Saved projects"
+        aria-label={fmt(t.collection.savedCount, { count: saved.length })}
+        title={t.collection.savedProjects}
         onClick={() => {
           closeNav();
           setOpen(true);
@@ -97,23 +101,19 @@ export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
       >
         <div className="min-h-full p-6 sm:p-9">
           <div className="flex items-center justify-between">
-            <p className="mono-label">Atrium / {saved.length} saved</p>
-            <button className="save-button" aria-label="Close saved projects" onClick={close}>
+            <p className="mono-label">{fmt(t.collection.atriumSaved, { count: saved.length })}</p>
+            <button className="save-button" aria-label={t.collection.close} onClick={close}>
               <X size={21} />
             </button>
           </div>
           <h2 id="collection-title" className="my-6 font-accent text-5xl">
-            Saved projects
+            {t.collection.savedProjects}
           </h2>
-          <p className="mb-6 text-sm text-ink-2">
-            {saved.length
-              ? "These projects will be included as inspiration in your brief."
-              : "Tap the bookmark on a project to keep it here for your brief."}
-          </p>
+          <p className="mb-6 text-sm text-ink-2">{saved.length ? t.collection.withItems : t.collection.empty}</p>
           <ul>
             {saved.map(project => (
               <motion.li layout="position" key={project.id} className="flex items-center gap-4 border-t border-hairline py-4">
-                <Link href={`/projects/${project.id}`} onClick={close} className="group flex flex-1 items-center gap-4">
+                <Link href={href(`/projects/${project.id}`)} onClick={close} className="group flex flex-1 items-center gap-4">
                   <CropImage crop={project.preview} sizes="88px" className="h-20 w-20 shrink-0 rounded-xl" />
                   <div className="flex-1 group-hover:text-oak">
                     {project.name}
@@ -125,11 +125,11 @@ export function CollectionMenu({ closeNav }: { closeNav: () => void }) {
             ))}
           </ul>
           <Link
-            href={saved.length ? "/contact" : "/projects"}
+            href={saved.length ? href("/contact") : href("/projects")}
             onClick={close}
             className="mt-6 flex items-center justify-center rounded-full bg-deep px-6 py-4 text-sm text-light transition-colors hover:bg-oak"
           >
-            {saved.length ? "Start a project" : "Explore projects"}
+            {saved.length ? t.collection.start : t.collection.explore}
           </Link>
         </div>
       </motion.dialog>

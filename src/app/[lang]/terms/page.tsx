@@ -1,17 +1,19 @@
+import type { Metadata } from "next";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
 import Link from "next/link";
+import { getLocale } from "@/i18n/server";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { brand, legal } from "@/data/studio-content";
 
 const description = "The terms that apply when you use the Atrium website.";
 
-export const metadata = {
-  title: "Terms of Service",
-  description,
-  alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service | Atrium", url: "/terms", description },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/terms">): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "terms", "/terms", description);
+}
 
-const sections: LegalSection[] = [
+const buildSections = (href: (path: string) => string): LegalSection[] => [
   {
     id: "acceptance",
     title: "About these terms",
@@ -112,7 +114,7 @@ const sections: LegalSection[] = [
     title: "Privacy",
     body: (
       <p>
-        Our <Link href="/privacy">Privacy Policy</Link> explains how we handle personal data under the PDPA.
+        Our <Link href={href("/privacy")}>Privacy Policy</Link> explains how we handle personal data under the PDPA.
       </p>
     ),
   },
@@ -138,12 +140,13 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { t, href } = await getLocale();
   return (
     <LegalPage
-      title="Terms of Service"
+      title={t.legalPage.titles["/terms"]}
       intro={<p>Please read these terms carefully before using the Atrium website.</p>}
-      sections={sections}
+      sections={buildSections(href)}
     />
   );
 }
