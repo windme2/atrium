@@ -2,8 +2,9 @@
 
 import { motion, type Variants } from "framer-motion";
 import { Fragment } from "react";
-import { useLocale } from "@/i18n/context";
 import { ease } from "@/lib/motion";
+
+const THAI = /[\u0E00-\u0E7F]/;
 
 const container: Variants = {
   hidden: {},
@@ -28,7 +29,8 @@ interface TextRevealProps {
 /** Headline whose words slide up out of a mask. Screen readers get the plain text. */
 export function TextReveal({ as = "h2", id, className, children, inherit }: TextRevealProps) {
   const Tag = motion[as];
-  const thai = useLocale().lang === "th";
+  // Decided by the text itself, not the page language: headings are English even on Thai pages.
+  const thai = THAI.test(children);
   const lines = children.split("\n").map(line => line.split(" "));
   const trigger = inherit ? {} : { initial: "hidden", whileInView: "show", viewport: { once: true, margin: "0px 0px -8% 0px" } };
   return (

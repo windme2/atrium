@@ -20,10 +20,8 @@ interface LegalPageProps {
 
 /** Long-form layout for policy pages: structured header, sticky index and document card. */
 export async function LegalPage({ title, intro, sections }: LegalPageProps) {
-  const { lang, t, href } = await getLocale();
+  const { t, href } = await getLocale();
   const labels = t.legalPage.titles;
-  // The body copy is still English-only: say so, and mark it so screen readers and fonts treat it as English.
-  const bodyLang = lang === "en" ? undefined : "en";
   return (
     <div id="top">
       <Navbar page="legal" />
@@ -33,9 +31,7 @@ export async function LegalPage({ title, intro, sections }: LegalPageProps) {
             <div className="max-w-3xl">
               <p className="mono-label text-ink-2">{fmt(t.legalPage.eyebrow, { date: t.legalPage.updated })}</p>
               <h1 className="font-display-tight mt-4 text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium">{title}</h1>
-              <div lang={bodyLang} className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">
-                {intro}
-              </div>
+              <div className="mt-4 text-base leading-relaxed text-ink-2 md:text-lg">{intro}</div>
               {t.legalPage.notice && <p className="mt-4 text-sm text-ink-3">{t.legalPage.notice}</p>}
             </div>
 
@@ -83,7 +79,7 @@ export async function LegalPage({ title, intro, sections }: LegalPageProps) {
               </nav>
             </aside>
 
-            <div lang={bodyLang} className="legal-prose rounded-3xl bg-light p-6 ring-1 ring-hairline sm:p-10 md:p-12">
+            <div className="legal-prose rounded-3xl bg-light p-6 ring-1 ring-hairline sm:p-10 md:p-12">
               {sections.map((s, i) => (
                 <section
                   key={s.id}

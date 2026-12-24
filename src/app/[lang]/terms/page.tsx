@@ -5,12 +5,11 @@ import Link from "next/link";
 import { getLocale } from "@/i18n/server";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 import { brand, legal } from "@/data/studio-content";
-
-const description = "The terms that apply when you use the Atrium website.";
+import { termsIntroTh, termsSectionsTh } from "@/data/legal.th";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/terms">): Promise<Metadata> {
   const { lang } = await params;
-  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "terms", "/terms", description);
+  return pageMetadata(hasLocale(lang) ? lang : defaultLocale, "terms", "/terms");
 }
 
 const buildSections = (href: (path: string) => string): LegalSection[] => [
@@ -141,12 +140,13 @@ const buildSections = (href: (path: string) => string): LegalSection[] => [
 ];
 
 export default async function TermsPage() {
-  const { t, href } = await getLocale();
+  const { lang, t, href } = await getLocale();
+  const thai = lang === "th";
   return (
     <LegalPage
       title={t.legalPage.titles["/terms"]}
-      intro={<p>Please read these terms carefully before using the Atrium website.</p>}
-      sections={buildSections(href)}
+      intro={thai ? termsIntroTh : <p>Please read these terms carefully before using the Atrium website.</p>}
+      sections={thai ? termsSectionsTh(href) : buildSections(href)}
     />
   );
 }

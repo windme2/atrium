@@ -34,8 +34,11 @@ export const en = {
         description: "Meet Atrium, an interior design studio in Bangkok, Thailand: our story, principles, craft workshops and studios.",
       },
       contact: { title: "Contact", description: "Contact Atrium and prepare a project brief with your saved spaces." },
-      privacy: { title: "Privacy Policy" },
-      terms: { title: "Terms of Service" },
+      privacy: {
+        title: "Privacy Policy",
+        description: "How Atrium collects, uses and protects personal data under Thailand’s Personal Data Protection Act B.E. 2562 (PDPA).",
+      },
+      terms: { title: "Terms of Service", description: "The terms that apply when you use the Atrium website." },
     },
   },
 
