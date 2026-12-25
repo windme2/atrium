@@ -17,7 +17,7 @@ The site is bilingual: English (default) and Thai. Every URL carries its languag
 - **Headings stay English.** Section titles, project and material names, card and tab titles and the hero line are English on Thai pages. Body copy, labels, buttons and form fields are Thai.
 - **Loan and technical words stay English** where Thai studios use them that way: brief, concept, tender, FF&E, millwork, styling, workshop, hospitality, flagship store, 2700K, NRC and so on.
 - **Fully translated.** Navigation, home, services, process, materials, studio, contact, FAQ, the six project pages and their drawer, saved projects, the privacy policy and terms, 404 and error pages, tab titles and hreflang. The Thai legal text is a translation for convenience (the page says the English version prevails) and should be reviewed by counsel before real use.
-- **Where the words live.** UI strings: `src/i18n/dictionaries/en.ts` and `th.ts` (Thai must satisfy the English shape, so a missing key is a type error). Long-form copy: English in `src/data/studio-content.ts`, Thai in `src/data/content.th.ts` (site copy, image captions) and `src/data/projects.th.ts` (the six projects, design notes) and `src/data/legal.th.tsx` (privacy policy and terms), merged by `src/i18n/content.ts` and the pages. Server components call `getLocale()`; client components call `useLocale()`.
+- **Where the words live.** UI strings: `src/i18n/dictionaries/en.ts` and `th.ts` (Thai must satisfy the English shape, so a missing key is a type error). Long-form copy: English in `src/data/studio-content.ts`, Thai in `src/data/content.th.ts` (site copy, image captions) and `src/data/projects.th.ts` (the six projects, design notes), merged by `src/i18n/content.ts`. The privacy policy and terms are English in their page files and Thai in `src/data/legal.th.tsx`. Server components call `getLocale()`; client components call `useLocale()`.
 - **Thai typography.** Inter lists first so Latin letters match the English pages, with Noto Sans Thai supplying the Thai glyphs. Tracking, line-height and the uppercase label style are reset for Thai in `globals.css` (`:lang(th)`).
 
 ## Features
@@ -26,7 +26,7 @@ The site is bilingual: English (default) and Thai. Every URL carries its languag
 
 - The home page opens on a slideshow of four projects that advances on its own and can be paged by hand.
 - The home page runs in order: hero, selected projects, services, process, materials, a short studio introduction and the contact form.
-- **Selected projects** previews three pairs of work; `/projects` lists all six and filters by type (workspace, residential, hospitality, exhibition).
+- **Selected projects** previews three projects; `/projects` lists all six and filters by type (workspace, residential, hospitality, exhibition).
 - Each project has its own statically generated page with key facts, the design concept, annotated design notes, the materials used, a gallery of detail crops and links to the previous and next project.
 - Save any project to your **collection** from a card or its page. The collection persists in the browser and is attached to your enquiry as inspiration.
 
@@ -44,7 +44,7 @@ The site is bilingual: English (default) and Thai. Every URL carries its languag
 
 **Polish**
 
-- A floating glass navbar that tracks the section you are in, plus a scroll-progress bar.
+- A fixed header, transparent over the hero and solid after it, that marks the page you are on, plus a scroll-progress bar.
 - Motion with a purpose, all on slow, non-bouncy easing: staggered reveals, word-by-word headline reveals, gentle image parallax, count-up stats, a page crossfade, a project card that morphs into its cover (View Transitions), subtle magnetic call-to-action buttons (mouse only, 8px at most) and drawers you can swipe closed on touch. The header stays fixed during page changes. `prefers-reduced-motion` switches animation off.
 - Skip link, visible focus rings, keyboard-operable menus and dialogs, and semantic landmarks throughout.
 
@@ -95,24 +95,24 @@ All variables are optional and read at build time.
 
 ## Notes
 
-**Demo, not indexed.** Every page sends `noindex, nofollow` through metadata and an `X-Robots-Tag` header, and `robots.txt` disallows all crawlers. Remove these from `src/app/layout.tsx`, `next.config.ts` and `src/app/robots.ts` before launch. Have the privacy policy and terms reviewed by a lawyer before using them on a real site.
+**Demo, not indexed.** Every page sends `noindex, nofollow` through metadata and an `X-Robots-Tag` header, and `robots.txt` disallows all crawlers. Remove these from `src/app/[lang]/layout.tsx`, `next.config.ts` and `src/app/robots.ts` before launch. Have the privacy policy and terms reviewed by a lawyer before using them on a real site.
 
 **Security headers.** `next.config.ts` sends a Content-Security-Policy (`default-src 'self'`, no framing, no plugins, form posts only to the same origin), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS, and turns off the `X-Powered-By` header. The CSP allows inline scripts because Next.js injects its bootstrap inline; tighten it with nonces if you add a backend. When `NEXT_PUBLIC_INQUIRY_ENDPOINT` is set, its origin is added to `connect-src` automatically. JSON-LD is serialised with `<` escaped, and external links carry `rel="noopener noreferrer"`.
 
 **The form.** Without an endpoint, submitting the form shows the brief as text and offers it as a `.txt` download built from a `data:` URL, so nothing is stored or sent. Fields are length-limited, but that is a convenience, not validation: a real endpoint must validate and rate-limit on the server.
 
-**Content lives in two files.** `src/data/studio-content.ts` holds the brand, navigation, materials, projects, services, process, FAQ, studio and legal copy. `src/data/design-notes.ts` holds the annotated hotspots shown on project pages. To add a project, add an entry to `projects` and, if it needs a new photograph, to `crops`; the index, filters, home preview, slideshow and static project page pick it up.
+**Adding a project.** `src/data/studio-content.ts` holds the brand, navigation, materials, projects, services, process, FAQ, studio copy and legal entity; `src/data/design-notes.ts` holds the annotated hotspots shown on project pages. Add an entry to `projects` and, if it needs a new photograph, to `crops`; the index, filters and static project page pick it up. Add its Thai copy to `src/data/projects.th.ts` (missing text falls back to English). The home preview shows the first three projects, and the slideshow is the `slideIds` list in `src/components/Hero.tsx`.
 
 **The collection.** Saved projects are stored as an array of project ids under `atrium.saved` in `localStorage` and re-resolved against the built-in project list on load, so a tampered or stale value can never inject content. It is kept in a small context provider (`src/components/Providers.tsx`); the server render always starts empty so the pre-rendered HTML and first client render match.
 
-**Rendering.** Most routes are pre-rendered. Project pages are generated from `generateStaticParams`, and unknown slugs fall through to `notFound()`.
+**Rendering.** Most routes are pre-rendered. Project pages are generated from `generateStaticParams`, and `src/proxy.ts` sends unknown slugs to the not-found page so they answer with a real 404 (the page itself streams, which would fix the status at 200).
 
 ## Where things are
 
-- `src/app/[lang]/` holds the route folders, the root layout and the error and not-found pages; `src/app/` keeps the global styles, `robots.txt` and icons. `src/proxy.ts` sends unprefixed URLs to `/en`. `src/i18n/` holds the language config, dictionaries, content merge and metadata helpers.
+- `src/app/[lang]/` holds the route folders, the root layout and the error and not-found pages; `src/app/` keeps the global styles, `robots.txt` and icons. `src/proxy.ts` sends unprefixed URLs to `/en` and unknown projects to the not-found page. `src/i18n/` holds the language config, dictionaries, content merge and metadata helpers.
 - `src/components/` holds the sections and shared pieces: `Hero`, `SelectedSpaces`, `Materiality`, `Disciplines`, `Process`, `Commission` (the contact form), `Faq`, `Navbar`, `Footer`, `MonographDrawer`, `Collection` and the legal page template.
 - `src/data/` holds all copy and project data.
-- `src/lib/motion.ts` holds the shared easing curve and swipe-dismiss thresholds; `src/lib/utils.ts` holds the class helper and gallery layout helpers. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/layout.tsx` with its CSS in `globals.css`.
+- `src/lib/motion.ts` holds the shared easing curve and swipe-dismiss thresholds; `src/lib/utils.ts` holds the class helper and gallery layout helpers. The motion components (`Reveal`, `Stagger`, `TextReveal`, `Parallax`, `CountUp`, `Magnetic`) live in `src/components/`; the page-change crossfade boundary is in `src/app/[lang]/layout.tsx` with its CSS in `globals.css`.
 - `public/images/` holds the project photography and the 1200×630 Open Graph image; `docs/` holds the README screenshots.
 
 ## License
