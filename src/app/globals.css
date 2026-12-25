@@ -379,6 +379,10 @@ body:has(dialog[open]) { overflow:hidden; }
 }
 @media(max-width:359px) {
   .hero-save {display:none;}
+  /* Keep the menu button inside the page margin on 320px screens. */
+  .nav-row > div {gap:4px;}
+  .nav-row .wordmark {font-size:16px;letter-spacing:.14em;}
+  .nav-row .lang-switch > * {min-width:26px;}
 }
 
 .material-row {
