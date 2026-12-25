@@ -42,7 +42,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
-  images: { qualities: [75, 90] },
+  // Images are already sized, compressed WebP files, so serve them as they are instead of
+  // spending Vercel image transformations on every width. `qualities` only applies if this is turned off.
+  images: { unoptimized: true, qualities: [75, 90] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
