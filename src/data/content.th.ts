@@ -29,7 +29,7 @@ export const thMaterials: Record<MaterialId, Pick<Material, "summary" | "origin"
     maintenance: "เช็ดด้วยผ้าไมโครไฟเบอร์ มีชุดแต้มสีซ่อมให้ตอนส่งมอบ ห้ามขัดแว็กซ์",
   },
   wool: {
-    summary: "ผ้าขนสัตว์สีสนิมหุ้มเบาะ banquette โค้งข้างDining counter",
+    summary: "ผ้าขนสัตว์สีสนิมหุ้มเบาะ banquette โค้งข้าง Dining counter",
     origin: "ขนสัตว์เดนมาร์กทอที่ Jutland และย้อมสีให้เข้ากับงานแต่ละชิ้น",
     finish: "ขนสัตว์ 100% ทนการเกิดขุย ผ่านการทดสอบ Martindale มากกว่า 100,000 รอบ",
     acoustic: "NRC 0.30 เมื่อหุ้มบนโฟมความหนาแน่นสูงหนา 30 มม.",
@@ -40,7 +40,7 @@ export const thMaterials: Record<MaterialId, Pick<Material, "summary" | "origin"
 export const thDisciplines: Record<string, Pick<Discipline, "description" | "idealFor" | "items">> = {
   spatial: {
     description: "เราจัดโครงของพื้นที่ใหม่ก่อนจะเลือกเฟอร์นิเจอร์สักชิ้น ทั้งแนวสัญจร ผนังกั้นโครงสร้าง แนวสายตา และงาน built-in ให้สอดคล้องกับวิธีที่ห้องนั้นถูกใช้งานจริง",
-    idealFor: "ออฟฟิศ บ้านพักอาศัย และFlagship store",
+    idealFor: "ออฟฟิศ บ้านพักอาศัย และ Flagship store",
     items: [
       "ศึกษา Test-fit การแบ่งโซน และการไหลของพื้นที่",
       "ผนังกั้นโครงสร้างและกระจกกรอบเหล็กรมดำ",
@@ -51,7 +51,7 @@ export const thDisciplines: Record<string, Pick<Discipline, "description" | "ide
   lighting: {
     description:
       "ห้องที่ดีให้ความรู้สึกลงตัวเพราะแก้ปัญหาแสงจ้าและเสียงก้องตั้งแต่ต้น เราจัดสมดุลระหว่างแสง 2700K สำหรับงานสถาปัตยกรรมกับแสงธรรมชาติ พร้อมวัสดุดูดซับเสียงที่ซ่อนไว้ เพื่อให้บทสนทนายังอบอุ่นและชัดเจน",
-    idealFor: "ห้องประชุม Dining counter และGallery",
+    idealFor: "ห้องประชุม Dining counter และ Gallery",
     items: [
       "ฉากแสง 2700K / blue-hour สำหรับงานสถาปัตยกรรม",
       "จำลองอะคูสติกและซ่อนวัสดุดูดซับเสียง",
@@ -61,8 +61,8 @@ export const thDisciplines: Record<string, Pick<Discipline, "description" | "ide
   },
   furniture: {
     description:
-      "โต๊ะ credenza และ banquette ทุกชิ้นถูกกำหนดขนาดให้พอดีกับห้อง และผลิตกับWorkshopที่เราไว้ใจ ควบคู่กับเก้าอี้ เซรามิก และต้นไม้ที่คัดสรร พร้อมส่งมอบให้ใช้งานได้ตั้งแต่วันแรก",
-    idealFor: "บ้านแบบ turnkey งานHospitality และห้องผู้บริหาร",
+      "โต๊ะ credenza และ banquette ทุกชิ้นถูกกำหนดขนาดให้พอดีกับห้อง และผลิตกับ Workshop ที่เราไว้ใจ ควบคู่กับเก้าอี้ เซรามิก และต้นไม้ที่คัดสรร พร้อมส่งมอบให้ใช้งานได้ตั้งแต่วันแรก",
+    idealFor: "บ้านแบบ turnkey งาน Hospitality และห้องผู้บริหาร",
     items: [
       "โต๊ะ counter และ credenza ไม้ white oak สั่งทำ",
       "เก้าอี้ พรม และเบาะผ้าขนสัตว์เดนมาร์กที่คัดสรร",
@@ -126,7 +126,7 @@ export const thFaq = (hasEndpoint: boolean, sla: string, hours: string): FaqItem
   },
   {
     question: "ออกแบบพื้นที่ประเภทไหนบ้าง",
-    answer: "ออฟฟิศองค์กร บ้านพักอาศัย ร้านอาหารและบาร์ โรงแรมและ members' club Gallery และนิทรรศการ รวมถึงFlagship store",
+    answer: "ออฟฟิศองค์กร บ้านพักอาศัย ร้านอาหารและบาร์ โรงแรมและ members' club Gallery และนิทรรศการ รวมถึง Flagship store",
   },
   {
     question: "รับงานนอกกรุงเทพฯ ไหม",
@@ -199,7 +199,7 @@ export const thStudio = {
       body: "เราวางแผนแสงธรรมชาติ อุณหภูมิสี และเงาก่อนเสมอ ห้องที่มีแสงดีแทบไม่ต้องเพิ่มอะไรก็ให้ความรู้สึกสมบูรณ์",
     },
     {
-      body: "งาน joinery ทุกชิ้นลงรายละเอียดในสตูดิโอ และผลิตกับWorkshopที่เรารู้จักมานาน สิ่งที่เขียนไว้ในแบบจึงเป็นสิ่งที่ถูกสร้างขึ้นจริง",
+      body: "งาน joinery ทุกชิ้นลงรายละเอียดในสตูดิโอ และผลิตกับ Workshop ที่เรารู้จักมานาน สิ่งที่เขียนไว้ในแบบจึงเป็นสิ่งที่ถูกสร้างขึ้นจริง",
     },
     {
       body: "นักออกแบบที่เขียนแบบโครงการนั้นไปดูหน้างานทุกสัปดาห์จนส่งมอบ การตัดสินใจเกิดขึ้นในห้องจริง ไม่ใช่ทางอีเมล",
@@ -220,7 +220,7 @@ export const thStudio = {
     },
   ],
   recognitionCategories: ["ออฟฟิศผู้บริหาร", "บทความบ้านพักอาศัย", "งานตกแต่งภายในHospitality", "นิทรรศการและวัฒนธรรม"],
-  officeNote: "สตูดิโอหลัก ห้องวัสดุ และWorkshopทำโมเดล",
+  officeNote: "สตูดิโอหลัก ห้องวัสดุ และ Workshop ทำโมเดล",
   officeAddress: ["88 ซอยสาทร 12 สีลม", "กรุงเทพฯ 10500"],
   sectors: ["ออฟฟิศองค์กร", "บ้านพักอาศัย", "ร้านอาหารและบาร์", "โรงแรมและ members' club", "Gallery และนิทรรศการ", "Flagship store"],
 };
