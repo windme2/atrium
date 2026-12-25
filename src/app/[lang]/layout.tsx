@@ -6,9 +6,9 @@ import "@fontsource-variable/noto-sans-thai/index.css";
 import { Providers } from "@/components/Providers";
 import { brand, heroImage } from "@/data/studio-content";
 import { getContent } from "@/i18n/content";
-import { hasLocale, localizePath, locales, type Locale } from "@/i18n/config";
+import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { alternatesFor } from "@/i18n/metadata";
+import { alternatesFor, socialMetadata } from "@/i18n/metadata";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -31,21 +31,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       nocache: true,
       googleBot: { index: false, follow: false, noimageindex: true },
     },
-    openGraph: {
-      type: "website",
-      siteName: brand.displayName,
-      title,
-      description: t.meta.description,
-      url: localizePath(lang, "/"),
-      locale: lang === "th" ? "th_TH" : "en_US",
-      images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: heroImage.alt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: t.meta.description,
-      images: ["/images/og.jpg"],
-    },
+    ...socialMetadata(lang, "/", { title, description: t.meta.description }),
   };
 }
 

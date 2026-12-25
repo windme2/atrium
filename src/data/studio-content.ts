@@ -22,7 +22,7 @@ export const brand = {
   tagline: "Quiet spaces, lasting form",
   description:
     "Atrium is an architectural interior design studio crafting minimalist workspaces, hospitality venues and private residences from raw concrete, natural timber and calibrated light.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://atrium.example",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://atrium.example",
   email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "studio@atrium.example",
   address: ["88 Sathorn Soi 12, Silom", "Bangkok 10500, Thailand"],
   hours: "Mon–Fri, 09:00–18:00",

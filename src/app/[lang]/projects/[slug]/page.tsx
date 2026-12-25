@@ -12,12 +12,11 @@ import { Navbar } from "@/components/Navbar";
 import { Reveal } from "@/components/Reveal";
 import { Stagger, StaggerItem } from "@/components/Stagger";
 import { TextReveal } from "@/components/TextReveal";
-import { crops, projects } from "@/data/studio-content";
-import { defaultLocale, hasLocale, localizePath } from "@/i18n/config";
-import { fmt } from "@/i18n/config";
+import { brand, crops, projects } from "@/data/studio-content";
+import { defaultLocale, fmt, hasLocale } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { getDictionary } from "@/i18n/dictionaries";
-import { alternatesFor } from "@/i18n/metadata";
+import { alternatesFor, socialMetadata } from "@/i18n/metadata";
 import { firstSentence, projectFacts } from "@/i18n/project";
 import { getLocale } from "@/i18n/server";
 import { cn, galleryCols, galleryItemSpan } from "@/lib/utils";
@@ -37,13 +36,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
     title: project.name,
     description,
     alternates: alternatesFor(lang, `/projects/${project.id}`),
-    openGraph: {
-      title: `${project.name} | Atrium`,
+    ...socialMetadata(lang, `/projects/${project.id}`, {
+      title: `${project.name} | ${brand.displayName}`,
       description,
-      url: localizePath(lang, `/projects/${project.id}`),
-      locale: lang === "th" ? "th_TH" : "en_US",
-      images: [{ url: image, alt: getContent(lang).captions[project.preview] ?? crops[project.preview].caption }],
-    },
+      image: { url: image, alt: getContent(lang).captions[project.preview] ?? crops[project.preview].caption },
+    }),
   };
 }
 
