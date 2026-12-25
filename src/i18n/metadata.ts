@@ -54,7 +54,7 @@ export function pageMetadata(lang: Locale, key: PageKey, path: string, descripti
     ...(text && { description: text }),
     alternates: alternatesFor(lang, path),
     ...socialMetadata(lang, path, {
-      title: `${page.title} | ${brand.displayName}`,
+      title: `${page.title}, ${brand.displayName}`,
       description: text ?? getDictionary(lang).meta.description,
     }),
   };

@@ -10,7 +10,7 @@ export default function NotFound() {
   const { t, href } = useLocale();
   return (
     <div id="top">
-      <title>{`${t.meta.notFound} | Atrium`}</title>
+      <title>{`${t.meta.notFound}, Atrium`}</title>
       <Navbar page="none" />
       <main id="main" className="grid min-h-[78svh] place-items-center px-6 pt-[76px]">
         <div className="max-w-xl py-24 text-center">

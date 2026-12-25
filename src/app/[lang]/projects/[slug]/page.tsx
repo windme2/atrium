@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
     description,
     alternates: alternatesFor(lang, `/projects/${project.id}`),
     ...socialMetadata(lang, `/projects/${project.id}`, {
-      title: `${project.name} | ${brand.displayName}`,
+      title: `${project.name}, ${brand.displayName}`,
       description,
       image: { url: image, alt: getContent(lang).captions[project.preview] ?? crops[project.preview].caption },
     }),

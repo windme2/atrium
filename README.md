@@ -78,10 +78,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm build` | Build for production |
 | `pnpm start` | Serve the production build |
 | `pnpm lint` | Lint with ESLint |
-| `pnpm typecheck` | Type-check with TypeScript |
-| `pnpm format` | Format with Prettier (`pnpm format:check` only checks) |
 
-There is no test suite yet. `pnpm lint`, `pnpm typecheck`, `pnpm format:check` and `pnpm build` are the checks to run before shipping a change.
+There is no test suite yet. `pnpm lint` and `pnpm build` are the checks to run before shipping a change.
 
 ### Configuration
 

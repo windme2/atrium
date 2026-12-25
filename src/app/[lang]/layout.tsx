@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const title = t.meta.homeTitle;
   return {
     metadataBase: new URL(brand.siteUrl),
-    title: { default: title, template: `%s | ${brand.displayName}` },
+    title: { default: title, template: `%s, ${brand.displayName}` },
     description: t.meta.description,
     alternates: alternatesFor(lang, "/"),
     robots: {
