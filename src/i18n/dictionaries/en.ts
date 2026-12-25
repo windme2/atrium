@@ -4,7 +4,6 @@
  * Strings with {placeholders} are filled in with `fmt` so they can cross the server/client boundary.
  */
 export const en = {
-  langName: "English",
   langGroup: "Language",
   switchTo: "Switch language to {language}",
   languages: { en: "English", th: "Thai" } as Record<string, string>,

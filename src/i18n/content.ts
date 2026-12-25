@@ -46,7 +46,7 @@ type Studio = {
   sectors: readonly string[];
 };
 
-/** Long-form copy for one language. Project and legal copy are still English-only (see phase notes in the README). */
+/** Long-form copy for one language. The legal pages keep their own copy (see src/data/legal.th.tsx). */
 export interface Content {
   materials: readonly Material[];
   disciplines: readonly Discipline[];

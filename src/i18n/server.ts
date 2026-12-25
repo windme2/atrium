@@ -17,5 +17,3 @@ export async function getLocale() {
     caption: (id: CropId) => getContent(value).captions[id] ?? crops[id].caption,
   };
 }
-
-export type ServerLocale = Awaited<ReturnType<typeof getLocale>>;

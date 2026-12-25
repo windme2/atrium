@@ -18,10 +18,6 @@ function safeEndpoint(value: string | undefined): string | null {
 export const brand = {
   name: "ATRIUM",
   displayName: "Atrium",
-  offices: "BKK",
-  tagline: "Quiet spaces, lasting form",
-  description:
-    "Atrium is an architectural interior design studio crafting minimalist workspaces, hospitality venues and private residences from raw concrete, natural timber and calibrated light.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://atrium.example",
   email: process.env.NEXT_PUBLIC_STUDIO_EMAIL || "studio@atrium.example",
   address: ["88 Sathorn Soi 12, Silom", "Bangkok 10500, Thailand"],
@@ -29,7 +25,6 @@ export const brand = {
   responseSla: "2 Business Days",
   founded: 2014,
   year: 2026,
-  refPrefix: "ATR-2026-",
   /** Optional: POST endpoint for the inquiry form. When null the form shows a preview. */
   inquiryEndpoint: safeEndpoint(process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT),
   socials: [
@@ -47,11 +42,11 @@ export const heroImage = {
 } as const;
 
 export const nav = [
-  { label: "Projects", route: "/projects", href: "#spaces" },
-  { label: "Services", route: "/services", href: "#disciplines" },
-  { label: "Materials", route: "/materials", href: "#materials" },
-  { label: "Studio", route: "/studio", href: "#studio" },
-  { label: "Contact", route: "/contact", href: "#commission" },
+  { route: "/projects", href: "#spaces" },
+  { route: "/services", href: "#disciplines" },
+  { route: "/materials", href: "#materials" },
+  { route: "/studio", href: "#studio" },
+  { route: "/contact", href: "#commission" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -811,10 +806,6 @@ export const studio = {
 
 export const legal = {
   company: "Atrium Studio Co., Ltd.",
-  updated: "22 December 2026",
   privacyEmail: "privacy@atrium.example",
-  links: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-  ],
+  links: [{ href: "/privacy" }, { href: "/terms" }],
 } as const;

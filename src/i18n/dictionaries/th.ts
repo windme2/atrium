@@ -5,7 +5,6 @@ import type { Dictionary } from "./en";
  * tender, 2700K, CRI…) stay in English where Thai designers and clients use them that way.
  */
 export const th: Dictionary = {
-  langName: "ไทย",
   langGroup: "ภาษา",
   switchTo: "เปลี่ยนภาษาเป็น{language}",
   languages: { en: "อังกฤษ", th: "ไทย" },

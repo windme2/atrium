@@ -10,16 +10,11 @@
   --bg-surface: #e4e1db;
   --surface-light: #fdfdfc;
   --border-hairline: #dad7d0;
-  --border-light: #dad7d0;
   --text-primary: #161616;
-  --text-primary-on-light: #161616;
   --text-secondary: #5c5a54;
-  --text-secondary-on-light: #5c5a54;
   --text-muted: #706e67;
   --accent-mustard: #c9c5bc; /* warm pewter */
   --accent-oak: #4a4843; /* architectural graphite */
-  --accent-twilight: #2d2c29;
-  --dusk: #dcd9d2;
   --logo-arch: #8f6b47;
   --logo-dome: #161616;
 
@@ -32,16 +27,11 @@
   --color-surface: var(--bg-surface);
   --color-light: var(--surface-light);
   --color-hairline: var(--border-hairline);
-  --color-hairline-light: var(--border-light);
   --color-ink: var(--text-primary);
-  --color-ink-dark: var(--text-primary-on-light);
   --color-ink-2: var(--text-secondary);
-  --color-ink-2-dark: var(--text-secondary-on-light);
   --color-ink-3: var(--text-muted);
   --color-mustard: var(--accent-mustard);
   --color-oak: var(--accent-oak);
-  --color-twilight: var(--accent-twilight);
-  --color-dusk: var(--dusk);
   --color-deep: var(--deep);
 
   --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -89,14 +79,13 @@ section[id] {
   scroll-margin-top: 76px;
 }
 
-
 /* Visible focus ring — mustard */
 :focus-visible {
   outline: 2px solid var(--accent-mustard);
   outline-offset: 3px;
 }
 .on-light :focus-visible {
-  outline-color: var(--text-primary-on-light);
+  outline-color: var(--text-primary);
 }
 
 ::selection {
@@ -121,7 +110,7 @@ section[id] {
   }
 }
 
-/* Hide scrollbars on the drawer gracefully while keeping scroll */
+/* Thin, quiet scrollbar inside the drawer */
 .drawer-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--border-hairline) transparent;
@@ -135,7 +124,6 @@ section[id] {
     transition-duration: 0.001ms !important;
   }
 }
-
 
 :root { --edge: clamp(24px, 5.4vw, 140px); }
 html { scrollbar-gutter: stable; }
@@ -603,8 +591,8 @@ body:has(dialog[open]) { overflow:hidden; }
    and unit line-heights are Latin-display habits: Thai stacks vowel and tone marks above and below
    the line and has no letter case, so those are reset. Thai glyphs are shorter than Latin capitals
    at the same size (measured: consonant height ≈ 0.56em vs capital ≈ 0.73em), so small labels get
-   a larger size to keep the same visual height. Blocks marked lang="en" (project and legal copy
-   that is still English) switch back to the English values. */
+   a larger size to keep the same visual height. Blocks marked lang="en" switch back to the
+   English values. */
 :lang(th) {
   --font-display: "Inter Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui, sans-serif;
   --font-accent: var(--font-display);
